@@ -1,0 +1,120 @@
+import type { Venue } from '@/types/event';
+
+export const SEED_VENUES: Venue[] = [
+  {
+    id: 'theatro-municipal',
+    name: 'Theatro Municipal do Rio de Janeiro',
+    brand: 'petrobras',
+    neighborhood: 'Centro (Cinelândia)',
+    region: 'centro-lapa',
+    address: 'Praça Floriano, s/n — Centro, Rio de Janeiro - RJ',
+    description:
+      'Principal casa de ópera, ballet e música sinfônica do país. Recebe temporadas oficiais, concertos da Orquestra Sinfônica, Coro e Ballet do Theatro Municipal.',
+    websiteUrl: 'https://theatromunicipal.rj.gov.br/',
+    ticketsUrl: 'https://theatromunicipal.rj.gov.br/',
+    sponsorshipNote: 'Patrocínio institucional contínuo da Petrobras à temporada artística e projetos culturais.',
+    scraperId: 'theatro-municipal',
+  },
+  {
+    id: 'sala-cecilia-meireles',
+    name: 'Sala Cecília Meireles',
+    brand: 'petrobras',
+    neighborhood: 'Lapa',
+    region: 'centro-lapa',
+    address: 'Largo da Lapa, 47 — Lapa, Rio de Janeiro - RJ',
+    description:
+      'Referência nacional em acústica e música de concerto, com séries de música de câmara, recitais de piano, festivais internacionais e apresentações sinfônicas.',
+    websiteUrl: 'https://salaceciliameireles.rj.gov.br/',
+    ticketsUrl: 'https://salaceciliameireles.rj.gov.br/',
+    sponsorshipNote: 'Patrocínio fixo Petrobras às temporadas anuais de música clássica e de câmara.',
+    scraperId: 'sala-cecilia',
+  },
+  {
+    id: 'teatro-poeira',
+    name: 'Teatro Poeira / Poeirinha',
+    brand: 'petrobras',
+    neighborhood: 'Botafogo',
+    region: 'zona-sul',
+    address: 'Rua São João Batista, 104 — Botafogo, Rio de Janeiro - RJ',
+    description:
+      'Um dos palcos mais respeitados do teatro contemporâneo brasileiro, conhecido por montagens intimistas, monólogos premiados e grandes elencos.',
+    websiteUrl: 'https://www.teatropoeira.com.br/',
+    ticketsUrl: 'https://www.teatropoeira.com.br/',
+    sponsorshipNote: 'Espaço apoiado de forma recorrente por programas de incentivo Petrobras Cultural.',
+    scraperId: 'teatro-poeira',
+  },
+  {
+    id: 'teatro-rival',
+    name: 'Teatro Rival Petrobras',
+    brand: 'petrobras',
+    neighborhood: 'Centro (Cinelândia)',
+    region: 'centro-lapa',
+    address: 'Rua Álvaro Alvim, 33 — Cinelândia, Rio de Janeiro - RJ',
+    description:
+      'Casa histórica dedicada à MPB, samba, rodas tradicionais, musicais, humor e diversidade cultural no coração da Cinelândia.',
+    websiteUrl: 'https://teatrorivalpetrobras.com.br/',
+    ticketsUrl: 'https://teatrorivalpetrobras.com.br/',
+    sponsorshipNote: 'Naming rights e patrocínio fixo da Petrobras via leis de incentivo à cultura.',
+    scraperId: 'teatro-rival',
+  },
+  {
+    id: 'petrobras-futuros',
+    name: 'Petrobras Futuros – Arte e Tecnologia',
+    brand: 'petrobras',
+    neighborhood: 'Flamengo',
+    region: 'zona-sul',
+    address: 'Rua Dois de Dezembro, 63 — Flamengo, Rio de Janeiro - RJ',
+    description:
+      'Antigo Oi Futuro, rebatizado em 2026 como Petrobras Futuros. Abriga o Teatro Petrobras Futuros, galerias de arte contemporânea e o Musehum.',
+    websiteUrl: 'https://petrobrasfuturos.com.br/',
+    ticketsUrl: 'https://petrobrasfuturos.com.br/',
+    sponsorshipNote: 'Centro cultural patrocinado diretamente pela Petrobras com foco em arte, ciência e tecnologia.',
+    scraperId: 'petrobras-futuros',
+  },
+  {
+    id: 'mam-rio',
+    name: 'MAM Rio – Espaço Petrobras',
+    brand: 'petrobras',
+    neighborhood: 'Parque do Flamengo',
+    region: 'zona-sul',
+    address: 'Av. Infante Dom Henrique, 85 — Parque do Flamengo, Rio de Janeiro - RJ',
+    description:
+      'Museu de Arte Moderna do Rio de Janeiro, com Bloco Expositivo, Bloco Escola, Biblioteca e a Cinemateca do MAM.',
+    websiteUrl: 'https://mam.rio/programacao/',
+    ticketsUrl: 'https://mam.rio/programacao/',
+    sponsorshipNote: 'Patrocínio oficial da Petrobras consolidado em 2026, cobrindo acervo, educativo e Super Sábados.',
+    scraperId: 'mam-rio',
+  },
+  {
+    id: 'orquestra-petrobras',
+    name: 'Orquestra Petrobras Sinfônica',
+    brand: 'petrobras',
+    neighborhood: 'Centro / Variado',
+    region: 'centro-lapa',
+    address: 'Concertos itinerantes (Theatro Municipal, Sala Cecília Meireles, CCBB)',
+    description:
+      'Uma das mais inovadoras orquestras da América Latina, alternando repertório clássico de grandes mestres com projetos especiais de música brasileira e pop.',
+    websiteUrl: 'https://petrobrasinfonica.com.br/',
+    ticketsUrl: 'https://petrobrasinfonica.com.br/',
+    sponsorshipNote: 'Mantida e patrocinada pela Petrobras há décadas em concertos pelo Rio e pelo Brasil.',
+    scraperId: 'opes',
+  },
+  {
+    id: 'teatro-claro-rj',
+    name: 'Teatro Claro MAIS RJ',
+    brand: 'claro',
+    neighborhood: 'Copacabana',
+    region: 'zona-sul',
+    address: 'Rua Siqueira Campos, 143 — Shopping Cidade Copacabana, Rio de Janeiro - RJ',
+    description:
+      'Um dos principais palcos da Zona Sul para grandes musicais brasileiros, shows intimistas, tributos, comédias e stand-ups.',
+    websiteUrl: 'https://teatroclaromaisrj.com.br/',
+    ticketsUrl: 'https://teatroclaromaisrj.com.br/',
+    sponsorshipNote: 'Naming rights da Claro, com descontos recorrentes e ingressos especiais pelo Claro Clube.',
+    scraperId: 'teatro-claro',
+  },
+];
+
+export const VENUE_BY_ID = new Map<string, Venue>(
+  SEED_VENUES.map((venue) => [venue.id, venue]),
+);
