@@ -125,7 +125,7 @@ export function SearchAndFilters({
         <div className="mt-3 flex flex-wrap items-center gap-2">
           {/* Filtro dedicado: Certeza vs. Suposição */}
           <div
-            className="inline-flex h-8 items-center rounded-md border border-[var(--border)] bg-[var(--surface)] p-0.5"
+            className="inline-flex max-w-full h-8 items-center overflow-x-auto rounded-md border border-[var(--border)] bg-[var(--surface)] p-0.5"
             role="group"
             aria-label="Filtrar por nível de certeza"
           >
@@ -137,7 +137,7 @@ export function SearchAndFilters({
                   type="button"
                   onClick={() => onChange({ certainty: opt.id })}
                   aria-pressed={active}
-                  className={`inline-flex h-full items-center gap-1 rounded px-2.5 text-[12px] font-medium transition-colors whitespace-nowrap ${
+                  className={`inline-flex h-full shrink-0 items-center gap-1 rounded px-2 text-[11px] font-medium transition-colors whitespace-nowrap sm:px-2.5 sm:text-[12px] ${
                     active
                       ? 'bg-[var(--bg)] text-[var(--text-primary)] shadow-sm'
                       : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
@@ -159,7 +159,7 @@ export function SearchAndFilters({
 
           {/* Marca */}
           <div
-            className="inline-flex h-8 items-center rounded-md border border-[var(--border)] bg-[var(--surface)] p-0.5"
+            className="inline-flex max-w-full h-8 items-center overflow-x-auto rounded-md border border-[var(--border)] bg-[var(--surface)] p-0.5"
             role="group"
             aria-label="Filtrar por marca"
           >
@@ -196,7 +196,7 @@ export function SearchAndFilters({
 
           {/* Fixo vs Pontual */}
           <div
-            className="inline-flex h-8 items-center rounded-md border border-[var(--border)] bg-[var(--surface)] p-0.5"
+            className="inline-flex max-w-full h-8 items-center overflow-x-auto rounded-md border border-[var(--border)] bg-[var(--surface)] p-0.5"
             role="group"
             aria-label="Filtrar por tipo de patrocínio"
           >

@@ -300,7 +300,7 @@ export function CartazApp({ initialSnapshot }: CartazAppProps) {
   const activeCount = countActiveFilters(filters);
 
   return (
-    <div className="min-h-screen bg-[var(--bg)]">
+    <div className="min-h-screen overflow-x-clip bg-[var(--bg)]">
       <Header
         activeTab={activeTab}
         onTabChange={setActiveTab}
