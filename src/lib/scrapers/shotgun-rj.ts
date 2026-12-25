@@ -1,13 +1,14 @@
 import * as cheerio from 'cheerio';
 import { parseBrazilianDateRange } from '@/lib/date-parser';
 import type { CulturalEvent } from '@/types/event';
-import { verifyEventSponsorship } from './sponsorship-verifier';
+import { isRioDeJaneiroEvent, verifyEventSponsorship } from './sponsorship-verifier';
 import {
   BROWSER_HEADERS,
   buildReport,
+  detectWafBlock,
   fetchWithTimeout,
   inferCategory,
-  inferRegionFromText,
+  inferVenueAndNeighborhoodFromText,
   mapWithConcurrency,
   slugify,
   type ScraperAdapter,
@@ -32,29 +33,51 @@ export const shotgunRjScraper: ScraperAdapter = {
   name: 'Shotgun RJ',
   brand: 'ambas',
   group: 'bilheterias',
+  method: 'HTML / JSON-LD',
+  windowDays: 90,
   async run(context?: ScraperContext) {
     const startedAt = Date.now();
     try {
       const listRes = await fetchWithTimeout(
         'https://shotgun.live/pt-br/cities/rio-de-janeiro',
         BROWSER_HEADERS,
-        7000,
+        9000,
       );
-      if (!listRes.ok) {
-        throw new Error(`HTTP ${listRes.status}`);
-      }
       const listHtml = await listRes.text();
-      const matches = listHtml.match(/\/pt-br\/events\/[a-z0-9-]+/g) ?? [];
-      const slugs = Array.from(new Set(matches)).slice(0, 16);
+
+      if (!listRes.ok) {
+        const wafReason = detectWafBlock(listRes.status, listHtml);
+        return {
+          events: [],
+          report: buildReport({
+            sourceId: this.id,
+            sourceName: this.name,
+            brand: this.brand,
+            group: this.group,
+            method: this.method,
+            windowDays: this.windowDays,
+            startedAt,
+            events: [],
+            statusOverride: wafReason ? 'blocked' : 'error',
+            httpStatus: listRes.status,
+            errorMessage: wafReason
+              ? `${wafReason} — eventos Shotgun são cruzados via portais RJ e SALIC`
+              : `HTTP ${listRes.status}`,
+          }),
+        };
+      }
+
+      const matches = listHtml.match(/\/pt-br\/(?:events|festivals)\/[a-z0-9-]+/g) ?? [];
+      const slugs = Array.from(new Set(matches)).slice(0, 20);
 
       const now = new Date();
       const nowISO = now.toISOString();
       let webLookupBudget = 4;
 
-      const results = await mapWithConcurrency(slugs, 4, async (slug): Promise<CulturalEvent | null> => {
+      const results = await mapWithConcurrency(slugs, 3, async (slug): Promise<CulturalEvent | null> => {
         const url = `https://shotgun.live${slug}`;
         try {
-          const res = await fetchWithTimeout(url, BROWSER_HEADERS, 6000);
+          const res = await fetchWithTimeout(url, BROWSER_HEADERS, 7000);
           if (!res.ok) return null;
           const html = await res.text();
           const $ = cheerio.load(html);
@@ -81,8 +104,20 @@ export const shotgunRjScraper: ScraperAdapter = {
           if (!title || title.length < 3) return null;
 
           const venueName = ld?.location?.name || 'Rio de Janeiro';
-          const description = (ld?.description || $('meta[property="og:description"]').attr('content') || '').trim();
+          const description = (
+            ld?.description ||
+            $('meta[property="og:description"]').attr('content') ||
+            ''
+          ).trim();
           const organizerName = ld?.organizer?.name || '';
+          const combined = `${title} ${venueName} ${organizerName} ${description}`;
+
+          if (!isRioDeJaneiroEvent(combined)) return null;
+
+          const parsedDate =
+            (ld?.startDate ? parseBrazilianDateRange(ld.startDate.slice(0, 10), now) : null) ??
+            parseBrazilianDateRange(description, now);
+          if (!parsedDate) return null;
 
           const allowWebLookup = webLookupBudget > 0;
           if (allowWebLookup) webLookupBudget -= 1;
@@ -91,18 +126,16 @@ export const shotgunRjScraper: ScraperAdapter = {
             title,
             venueName,
             description: `${organizerName} ${description}`,
+            eventStartDate: parsedDate.startDate,
+            eventUrl: url,
             rouanetIndex: context?.rouanetIndex,
+            spcIndex: context?.spcIndex,
             allowWebLookup,
           });
           if (!sponsor) return null;
 
-          const parsedDate =
-            (ld?.startDate ? parseBrazilianDateRange(ld.startDate.slice(0, 10), now) : null) ??
-            parseBrazilianDateRange(description, now);
-          if (!parsedDate) return null;
-
           const endParsed = ld?.endDate ? parseBrazilianDateRange(ld.endDate.slice(0, 10), now) : null;
-          const region = sponsor.venue?.region ?? inferRegionFromText(`${venueName} ${description}`);
+          const loc = inferVenueAndNeighborhoodFromText(combined);
 
           return {
             id: `scraper-shotgun-rj-${slugify(title).slice(0, 32)}-${parsedDate.startDate}`,
@@ -111,9 +144,11 @@ export const shotgunRjScraper: ScraperAdapter = {
             sponsorshipType: sponsor.venue ? 'fixo' : 'pontual',
             category: inferCategory(`${title} ${description}`, 'festival'),
             ...(sponsor.venue ? { venueId: sponsor.venue.id } : {}),
-            venueName: sponsor.venue?.name ?? venueName,
-            neighborhood: sponsor.venue?.neighborhood ?? (ld?.location?.address?.addressLocality || 'Rio de Janeiro'),
-            region: region === 'outra' ? 'centro-lapa' : region,
+            venueName: sponsor.venue?.name ?? (venueName !== 'Rio de Janeiro' ? venueName : loc.venueName),
+            neighborhood:
+              sponsor.venue?.neighborhood ??
+              (ld?.location?.address?.addressLocality || loc.neighborhood),
+            region: sponsor.venue?.region ?? (loc.region === 'outra' ? 'centro-lapa' : loc.region),
             startDate: parsedDate.startDate,
             ...(endParsed && endParsed.startDate > parsedDate.startDate
               ? { endDate: endParsed.startDate }
@@ -121,11 +156,15 @@ export const shotgunRjScraper: ScraperAdapter = {
             priceInfo: 'Ingressos via Shotgun',
             description: description.slice(0, 280) || 'Evento encontrado na Shotgun RJ.',
             url,
+            sponsorshipProofUrl: sponsor.proofUrl ?? url,
             tags: [sponsor.brand, 'shotgun', 'festa'],
             status: 'confirmado',
+            certeza: sponsor.certeza,
+            verifiedAt: nowISO,
             source: 'scraper',
             scrapedAt: nowISO,
             discoverySource: 'Shotgun RJ',
+            discoverySources: ['Shotgun RJ', ...(sponsor.corroboratingSources ?? [])],
             sponsorshipEvidence: sponsor.evidence,
             ...(sponsor.pronac ? { pronac: sponsor.pronac } : {}),
             confidence: sponsor.confidence,
@@ -138,29 +177,32 @@ export const shotgunRjScraper: ScraperAdapter = {
       const events = results.filter((e): e is CulturalEvent => e !== null);
       return {
         events,
-        report: buildReport(
-          this.id,
-          this.name,
-          this.brand,
-          this.group,
+        report: buildReport({
+          sourceId: this.id,
+          sourceName: this.name,
+          brand: this.brand,
+          group: this.group,
+          method: this.method,
+          windowDays: this.windowDays,
           startedAt,
           events,
-          undefined,
-          slugs.length,
-        ),
+          checkedCount: slugs.length,
+        }),
       };
     } catch (error) {
       return {
         events: [],
-        report: buildReport(
-          this.id,
-          this.name,
-          this.brand,
-          this.group,
+        report: buildReport({
+          sourceId: this.id,
+          sourceName: this.name,
+          brand: this.brand,
+          group: this.group,
+          method: this.method,
+          windowDays: this.windowDays,
           startedAt,
-          [],
-          error instanceof Error ? error.message : 'Erro ao vasculhar Shotgun RJ',
-        ),
+          events: [],
+          errorMessage: error instanceof Error ? error.message : 'Erro ao vasculhar Shotgun RJ',
+        }),
       };
     }
   },

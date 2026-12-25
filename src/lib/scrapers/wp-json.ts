@@ -29,6 +29,7 @@ export interface WpScraperConfig {
   defaultCategory: EventCategory;
   defaultPriceInfo?: string;
   baseTags: string[];
+  timeoutMs?: number;
   filterItem?: (item: WpPostItem, title: string, text: string) => boolean;
   extractDateText?: (item: WpPostItem, title: string, text: string) => string;
 }
@@ -40,8 +41,15 @@ function isRecentEnough(dateISO: string, maxDaysPast = 35): boolean {
   return ts >= minTs;
 }
 
-export async function scrapeWpJson(config: WpScraperConfig): Promise<CulturalEvent[]> {
-  const response = await fetchWithTimeout(config.endpoint, JSON_HEADERS, 7000);
+export async function scrapeWpJson(config: WpScraperConfig): Promise<{
+  events: CulturalEvent[];
+  checkedCount: number;
+}> {
+  const response = await fetchWithTimeout(
+    config.endpoint,
+    JSON_HEADERS,
+    config.timeoutMs ?? 12000,
+  );
   if (!response.ok) {
     throw new Error(`HTTP ${response.status} em ${config.endpoint}`);
   }
@@ -60,7 +68,7 @@ export async function scrapeWpJson(config: WpScraperConfig): Promise<CulturalEve
     if (!title || title.length < 4 || title.toLowerCase() === 'teste') continue;
 
     const excerpt = stripHtml(rawItem.excerpt?.rendered ?? '');
-    const contentSnippet = stripHtml((rawItem.content?.rendered ?? '').slice(0, 1200));
+    const contentSnippet = stripHtml((rawItem.content?.rendered ?? '').slice(0, 2400));
     const combinedText = `${title} ${excerpt} ${contentSnippet}`.trim();
     const link = rawItem.link ?? '';
 
@@ -86,6 +94,7 @@ export async function scrapeWpJson(config: WpScraperConfig): Promise<CulturalEve
       parseBrazilianDateRange(acfDate, now) ??
       parseBrazilianDateRange(title, now) ??
       parseBrazilianDateRange(excerpt, now) ??
+      parseBrazilianDateRange(contentSnippet, now) ??
       (rawItem.date ? parseBrazilianDateRange(rawItem.date.slice(0, 10), now) : null);
 
     if (!parsed) continue;
@@ -102,6 +111,8 @@ export async function scrapeWpJson(config: WpScraperConfig): Promise<CulturalEve
     const description =
       rawDesc.slice(0, 280) || `Programação oficial publicada em ${config.venueName}.`;
 
+    const eventUrl = link && link.startsWith('http') ? link : config.endpoint;
+
     events.push({
       id: `scraper-${config.sourceId}-${rawItem.id}-${slugify(title).slice(0, 24)}`,
       title: title.slice(0, 140),
@@ -116,13 +127,20 @@ export async function scrapeWpJson(config: WpScraperConfig): Promise<CulturalEve
       ...(parsed.endDate ? { endDate: parsed.endDate } : {}),
       ...(config.defaultPriceInfo ? { priceInfo: config.defaultPriceInfo } : {}),
       description,
-      url: link && link.startsWith('http') ? link : config.endpoint,
+      url: eventUrl,
+      sponsorshipProofUrl: eventUrl,
       tags: [...config.baseTags, category],
       status: 'confirmado',
+      certeza: 'confirmado',
+      verifiedAt: nowISO,
+      discoverySource: config.venueName,
+      discoverySources: [config.venueName],
+      sponsorshipEvidence: `Espaço com patrocínio fixo: ${config.venueName} (coletado no site oficial).`,
+      confidence: 'alta',
       source: 'scraper',
       scrapedAt: nowISO,
     });
   }
 
-  return events;
+  return { events, checkedCount: data.length };
 }

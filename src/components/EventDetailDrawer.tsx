@@ -5,19 +5,26 @@ import {
   ArrowUpRight,
   Bookmark,
   Calendar,
+  CheckCircle2,
+  Clock3,
+  ExternalLink,
+  HelpCircle,
   MapPin,
   Pencil,
+  ShieldCheck,
   Tag,
   Ticket,
   Trash2,
   X,
 } from 'lucide-react';
-import { formatEventDateFull } from '@/lib/format';
+import { mergeDiscoverySources, normalizeEventCertainty } from '@/lib/certainty';
+import { formatEventDateFull, formatRioDateTime } from '@/lib/format';
 import {
   BRAND_LABELS,
   CATEGORY_LABELS,
+  CERTAINTY_DESCRIPTIONS,
+  CERTAINTY_LABELS,
   REGION_LABELS,
-  STATUS_LABELS,
   type CulturalEvent,
   type Venue,
 } from '@/types/event';
@@ -58,6 +65,10 @@ export function EventDetailDrawer({
   if (!event) return null;
 
   const isClaro = event.brand === 'claro';
+  const certeza = normalizeEventCertainty(event);
+  const sources = mergeDiscoverySources(event.discoverySources, event.discoverySource);
+  const proofUrl = event.sponsorshipProofUrl ?? (event.pronac ? `https://versalic.cultura.gov.br/#/projetos/${event.pronac}` : undefined);
+  const verifiedTimestamp = event.verifiedAt ?? event.scrapedAt ?? event.discoveredAt ?? null;
 
   return (
     <div className="fixed inset-0 z-50 flex justify-end" role="dialog" aria-modal="true">
@@ -70,7 +81,7 @@ export function EventDetailDrawer({
       <aside className="relative z-10 flex h-full w-full max-w-md flex-col border-l border-[var(--border)] bg-[var(--bg)] shadow-2xl">
         {/* Topo */}
         <div className="flex items-center justify-between border-b border-[var(--border)] px-6 py-4">
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <span
               className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-medium"
               style={{
@@ -102,7 +113,7 @@ export function EventDetailDrawer({
         </div>
 
         {/* Corpo */}
-        <div className="flex-1 overflow-y-auto px-6 py-6">
+        <div className="flex-1 overflow-y-auto overscroll-contain px-6 py-6">
           <h2 className="text-[22px] font-semibold leading-[1.2] tracking-[-0.02em] text-[var(--text-primary)]">
             {event.title}
           </h2>
@@ -110,13 +121,69 @@ export function EventDetailDrawer({
             <p className="mt-1.5 text-[14px] text-[var(--text-secondary)]">{event.subtitle}</p>
           )}
 
-          <dl className="mt-6 space-y-3.5 border-y border-[var(--border)] py-5 text-[13px]">
+          {/* Bloco de Certeza & Verificação (obrigatório para distinguir fato vs. suposição) */}
+          <div
+            className={`mt-5 rounded-md border p-3.5 text-[12px] leading-[1.5] ${
+              certeza === 'suposicao' ? 'border-dashed' : ''
+            }`}
+            style={{
+              backgroundColor:
+                certeza === 'confirmado'
+                  ? 'var(--confirmed-bg)'
+                  : certeza === 'provavel'
+                    ? 'var(--probable-bg)'
+                    : 'var(--assumption-bg)',
+              borderColor:
+                certeza === 'confirmado'
+                  ? 'var(--confirmed-border)'
+                  : certeza === 'provavel'
+                    ? 'var(--probable-border)'
+                    : 'var(--assumption-border)',
+            }}
+          >
+            <div className="flex items-center justify-between gap-2">
+              <span
+                className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.06em]"
+                style={{
+                  color:
+                    certeza === 'confirmado'
+                      ? 'var(--confirmed)'
+                      : certeza === 'provavel'
+                        ? 'var(--probable)'
+                        : 'var(--assumption)',
+                }}
+              >
+                {certeza === 'confirmado' && <CheckCircle2 className="h-3.5 w-3.5" strokeWidth={2} />}
+                {certeza === 'provavel' && <Clock3 className="h-3.5 w-3.5" strokeWidth={2} />}
+                {certeza === 'suposicao' && <HelpCircle className="h-3.5 w-3.5" strokeWidth={2} />}
+                {CERTAINTY_LABELS[certeza]}
+                {certeza === 'suposicao' && event.assumptionBaseYear
+                  ? ` (ano-base ${event.assumptionBaseYear})`
+                  : ''}
+              </span>
+
+              {verifiedTimestamp && (
+                <span className="text-[11px] text-[var(--text-secondary)] tabular-nums">
+                  Verificado: {formatRioDateTime(verifiedTimestamp)}
+                </span>
+              )}
+            </div>
+
+            <p className="mt-1.5 text-[var(--text-secondary)]">
+              {certeza === 'suposicao' && event.assumptionNote
+                ? event.assumptionNote
+                : CERTAINTY_DESCRIPTIONS[certeza]}
+            </p>
+          </div>
+
+          <dl className="mt-5 space-y-3.5 border-y border-[var(--border)] py-5 text-[13px]">
             <div className="flex items-start gap-3">
               <Calendar className="mt-0.5 h-4 w-4 shrink-0 text-[var(--text-tertiary)]" strokeWidth={1.6} />
               <div>
                 <dt className="sr-only">Data</dt>
                 <dd className="font-medium text-[var(--text-primary)] tabular-nums">
                   {formatEventDateFull(event.startDate, event.endDate)}
+                  {certeza === 'suposicao' ? ' (estimativa)' : ''}
                 </dd>
                 {event.timeLabel && (
                   <p className="mt-0.5 text-[12px] text-[var(--text-secondary)] tabular-nums">
@@ -150,12 +217,9 @@ export function EventDetailDrawer({
             <div className="flex items-start gap-3">
               <Tag className="mt-0.5 h-4 w-4 shrink-0 text-[var(--text-tertiary)]" strokeWidth={1.6} />
               <div className="flex flex-wrap items-center gap-1.5">
-                <dt className="sr-only">Categoria e status</dt>
+                <dt className="sr-only">Categoria</dt>
                 <dd className="rounded bg-[var(--surface)] px-2 py-0.5 text-[12px] text-[var(--text-secondary)]">
                   {CATEGORY_LABELS[event.category]}
-                </dd>
-                <dd className="rounded border border-[var(--border)] px-2 py-0.5 text-[12px] text-[var(--text-secondary)]">
-                  {STATUS_LABELS[event.status]}
                 </dd>
                 {event.source === 'manual' && (
                   <dd className="rounded border border-[var(--border-strong)] px-2 py-0.5 text-[11px] font-medium text-[var(--text-primary)]">
@@ -175,33 +239,58 @@ export function EventDetailDrawer({
             </p>
           </div>
 
-          {(venue?.sponsorshipNote || event.sponsorshipEvidence || event.discoverySource || event.pronac) && (
-            <div className="mt-5 space-y-1.5 rounded-md bg-[var(--surface)] p-3.5 text-[12px] leading-[1.5] text-[var(--text-secondary)]">
+          {/* Proveniência e Prova de Patrocínio */}
+          <div className="mt-5 space-y-2 rounded-md border border-[var(--border)] bg-[var(--surface)] p-3.5 text-[12px] leading-[1.55] text-[var(--text-secondary)]">
+            <p className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.06em] text-[var(--text-primary)]">
+              <ShieldCheck className="h-3.5 w-3.5" strokeWidth={1.8} />
+              Prova de patrocínio e fontes
+            </p>
+
+            {(event.sponsorshipEvidence || venue?.sponsorshipNote) && (
               <p>
-                <span className="font-medium text-[var(--text-primary)]">Vínculo de patrocínio: </span>
+                <span className="font-medium text-[var(--text-primary)]">Evidência: </span>
                 {event.sponsorshipEvidence ?? venue?.sponsorshipNote}
               </p>
-              {event.discoverySource && (
-                <p>
-                  <span className="font-medium text-[var(--text-primary)]">Fonte: </span>
-                  {event.discoverySource}
-                </p>
-              )}
-              {event.pronac && (
-                <p className="tabular-nums">
-                  <span className="font-medium text-[var(--text-primary)]">Lei Rouanet (PRONAC): </span>
-                  <a
-                    href={`https://versalic.cultura.gov.br/#/projetos/${event.pronac}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="underline underline-offset-2 hover:text-[var(--text-primary)]"
-                  >
-                    {event.pronac}
-                  </a>
-                </p>
-              )}
-            </div>
-          )}
+            )}
+
+            {sources.length > 0 && (
+              <p>
+                <span className="font-medium text-[var(--text-primary)]">
+                  {sources.length > 1 ? 'Fontes de descoberta: ' : 'Fonte de descoberta: '}
+                </span>
+                {sources.join(' · ')}
+              </p>
+            )}
+
+            {event.pronac && (
+              <p className="tabular-nums">
+                <span className="font-medium text-[var(--text-primary)]">Lei Rouanet (PRONAC): </span>
+                <a
+                  href={`https://versalic.cultura.gov.br/#/projetos/${event.pronac}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 font-medium text-[var(--text-primary)] underline underline-offset-2 hover:opacity-80"
+                >
+                  {event.pronac}
+                  <ExternalLink className="h-3 w-3" />
+                </a>
+              </p>
+            )}
+
+            {proofUrl && (
+              <div className="pt-1">
+                <a
+                  href={proofUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 font-medium text-[var(--text-primary)] underline underline-offset-4 hover:opacity-80"
+                >
+                  Abrir prova documental do patrocínio
+                  <ExternalLink className="h-3.5 w-3.5" strokeWidth={1.8} />
+                </a>
+              </div>
+            )}
+          </div>
 
           {event.tags.length > 0 && (
             <div className="mt-5 flex flex-wrap gap-1.5">

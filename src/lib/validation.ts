@@ -26,6 +26,9 @@ export const manualEventSchema = z
     priceInfo: z.string().trim().max(120).optional().or(z.literal('')),
     description: z.string().trim().min(4, 'Adicione uma breve descrição').max(600),
     url: z.string().trim().url('Informe um link válido (https://...)'),
+    sponsorshipProofUrl: z.string().trim().url('Link de prova inválido').optional().or(z.literal('')),
+    sponsorshipEvidence: z.string().trim().max(260).optional().or(z.literal('')),
+    certeza: z.enum(['confirmado', 'provavel', 'suposicao']).optional().default('confirmado'),
     tags: z.array(z.string().trim().min(1).max(32)).max(10).optional().default([]),
     status: z
       .enum(['confirmado', 'temporada-anual', 'em-recesso', 'pausa-2027'])

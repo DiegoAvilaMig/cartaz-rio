@@ -1,10 +1,28 @@
 import { SEED_EVENTS } from '@/data/seed-events';
 import { SEED_VENUES } from '@/data/seed-venues';
-import type { CatalogSnapshot, CulturalEvent, SyncMetadata } from '@/types/event';
+import type {
+  CatalogSnapshot,
+  CulturalEvent,
+  SyncMetadata,
+  SyncRunHistoryEntry,
+  SyncRunIssue,
+} from '@/types/event';
+import {
+  certaintyRank,
+  isPromotion,
+  mergeDiscoverySources,
+  normalizeEventCertainty,
+} from './certainty';
 import { getNextScheduled7amBRT, getTodayCutoff7amBRT } from './date-parser';
 import { runAllScrapers } from './scrapers';
 import { normalizeText } from './search';
-import { readCustomEvents, readSyncCache, writeSyncCache } from './storage';
+import {
+  appendSyncHistory,
+  readCustomEvents,
+  readSyncCache,
+  readSyncHistory,
+  writeSyncCache,
+} from './storage';
 
 const NEW_EVENT_WINDOW_MS = 48 * 60 * 60 * 1000;
 
@@ -29,9 +47,23 @@ export function isNewWithinWindow(discoveredAt: string | undefined, now: Date = 
   return now.getTime() - ts <= NEW_EVENT_WINDOW_MS && now.getTime() >= ts - 60_000;
 }
 
+function hydrateCertainty(ev: CulturalEvent): CulturalEvent {
+  const certeza = normalizeEventCertainty(ev);
+  const sources = mergeDiscoverySources(ev.discoverySources, ev.discoverySource);
+  return {
+    ...ev,
+    certeza,
+    ...(sources.length > 0 ? { discoverySources: sources, discoverySource: ev.discoverySource ?? sources[0] } : {}),
+  };
+}
+
 /**
  * Mescla eventos de seed, scraper e cadastro manual, deduplicando por (espaço, título normalizado, mês).
- * Prioridade: manual > scraper enriquecido com metadados de seed > seed.
+ * Regras:
+ * - Manual tem prioridade máxima.
+ * - Se um scraper confirmar um evento que estava no seed como "suposicao" ou "provavel",
+ *   PROMOVE automaticamente para "confirmado", adotando datas/provas/verificação ao vivo.
+ * - Múltiplos scrapers corroborando o mesmo evento acumulam suas `discoverySources` e melhor prova.
  */
 export function mergeEvents(
   seedEvents: CulturalEvent[],
@@ -41,29 +73,85 @@ export function mergeEvents(
 ): CulturalEvent[] {
   const byKey = new Map<string, CulturalEvent>();
 
-  for (const ev of seedEvents) {
-    byKey.set(buildDedupeKey(ev), { ...ev });
+  for (const rawSeed of seedEvents) {
+    const ev = hydrateCertainty(rawSeed);
+    byKey.set(buildDedupeKey(ev), ev);
   }
 
-  for (const scraped of scrapedEvents) {
+  for (const rawScraped of scrapedEvents) {
+    const scraped = hydrateCertainty(rawScraped);
     const key = buildDedupeKey(scraped);
     const existing = byKey.get(key);
     const isNewToday = isNewWithinWindow(scraped.discoveredAt, now);
 
     if (existing && existing.source === 'seed') {
+      const promoted = isPromotion(existing.certeza, scraped.certeza);
+      const mergedSources = mergeDiscoverySources(
+        existing.discoverySources,
+        existing.discoverySource,
+        scraped.discoverySources,
+        scraped.discoverySource,
+      );
+
+      if (promoted) {
+        const next: CulturalEvent = {
+          ...existing,
+          ...scraped,
+          id: existing.id,
+          title: existing.title,
+          certeza: scraped.certeza,
+          status: 'confirmado',
+          verifiedAt: scraped.verifiedAt ?? scraped.scrapedAt ?? now.toISOString(),
+          scrapedAt: scraped.scrapedAt,
+          discoveredAt: scraped.discoveredAt,
+          discoverySource: mergedSources[0] ?? scraped.discoverySource,
+          discoverySources: mergedSources,
+          sponsorshipProofUrl: scraped.sponsorshipProofUrl ?? existing.sponsorshipProofUrl ?? scraped.url,
+          sponsorshipEvidence: scraped.sponsorshipEvidence ?? existing.sponsorshipEvidence,
+          pronac: scraped.pronac ?? existing.pronac,
+          isNewToday: false,
+        };
+        delete next.assumptionBaseYear;
+        delete next.assumptionNote;
+        byKey.set(key, next);
+      } else {
+        byKey.set(key, {
+          ...existing,
+          scrapedAt: scraped.scrapedAt,
+          discoveredAt: scraped.discoveredAt,
+          verifiedAt: scraped.verifiedAt ?? existing.verifiedAt,
+          discoverySources: mergedSources,
+          ...(mergedSources[0] && !existing.discoverySource
+            ? { discoverySource: mergedSources[0] }
+            : {}),
+          ...(scraped.sponsorshipEvidence && !existing.sponsorshipEvidence
+            ? { sponsorshipEvidence: scraped.sponsorshipEvidence }
+            : {}),
+          ...(scraped.sponsorshipProofUrl && !existing.sponsorshipProofUrl
+            ? { sponsorshipProofUrl: scraped.sponsorshipProofUrl }
+            : {}),
+          ...(scraped.pronac && !existing.pronac ? { pronac: scraped.pronac } : {}),
+          isNewToday: false,
+        });
+      }
+    } else if (existing && existing.source === 'scraper') {
+      const mergedSources = mergeDiscoverySources(
+        existing.discoverySources,
+        existing.discoverySource,
+        scraped.discoverySources,
+        scraped.discoverySource,
+      );
+      const winner =
+        certaintyRank(scraped.certeza) > certaintyRank(existing.certeza) ? scraped : existing;
+      const other = winner === scraped ? existing : scraped;
       byKey.set(key, {
-        ...existing,
-        // Mantém os metadados curados mais limpos e anexa evidências/timestamps do scraper
-        scrapedAt: scraped.scrapedAt,
-        discoveredAt: scraped.discoveredAt,
-        ...(scraped.discoverySource && !existing.discoverySource
-          ? { discoverySource: scraped.discoverySource }
-          : {}),
-        ...(scraped.sponsorshipEvidence && !existing.sponsorshipEvidence
-          ? { sponsorshipEvidence: scraped.sponsorshipEvidence }
-          : {}),
-        ...(scraped.pronac && !existing.pronac ? { pronac: scraped.pronac } : {}),
-        isNewToday: false,
+        ...other,
+        ...winner,
+        discoverySources: mergedSources,
+        discoverySource: mergedSources[0] ?? winner.discoverySource,
+        sponsorshipProofUrl: winner.sponsorshipProofUrl ?? other.sponsorshipProofUrl,
+        pronac: winner.pronac ?? other.pronac,
+        isNewToday: Boolean(existing.isNewToday || isNewToday),
       });
     } else if (!existing) {
       byKey.set(key, {
@@ -73,11 +161,16 @@ export function mergeEvents(
     }
   }
 
-  for (const manual of manualEvents) {
+  for (const rawManual of manualEvents) {
+    const manual = hydrateCertainty({
+      ...rawManual,
+      source: 'manual',
+    });
     const key = buildDedupeKey(manual);
     byKey.set(key, {
       ...manual,
       source: 'manual',
+      verifiedAt: manual.verifiedAt ?? manual.discoveredAt ?? now.toISOString(),
       isNewToday: isNewWithinWindow(manual.discoveredAt, now),
     });
   }
@@ -89,14 +182,18 @@ export function mergeEvents(
   });
 }
 
-function defaultSyncMeta(now: Date = new Date()): SyncMetadata {
+function defaultSyncMeta(now: Date = new Date(), history: SyncRunHistoryEntry[] = []): SyncMetadata {
   return {
     lastSyncAt: null,
     lastScheduledSyncAt: null,
     nextScheduledSyncAt: getNextScheduled7amBRT(now).toISOString(),
     totalScraped: 0,
+    totalChecked: 0,
     newEventsCount: 0,
+    promotedCount: 0,
+    promotedTitles: [],
     sources: [],
+    history,
   };
 }
 
@@ -109,11 +206,15 @@ export async function runFullSync(options?: {
   }
 
   inFlightSyncPromise = (async () => {
+    const runStartedAt = Date.now();
     const now = new Date();
     const nowISO = now.toISOString();
-    const previousCache = await readSyncCache();
+    const [previousCache, existingHistory] = await Promise.all([
+      readSyncCache(),
+      readSyncHistory(),
+    ]);
 
-    // Idempotência para execuções do Vercel Schedules
+    // Idempotência para execuções agendadas
     if (
       options?.executionId &&
       previousCache?.meta.lastExecutionId === options.executionId
@@ -124,51 +225,82 @@ export async function runFullSync(options?: {
         syncMeta: {
           ...previousCache.meta,
           nextScheduledSyncAt: getNextScheduled7amBRT(now).toISOString(),
+          history: existingHistory.slice(0, 10),
         },
       };
     }
 
-    const previousSeedKeys = new Set(SEED_EVENTS.map((e) => buildDedupeKey(e)));
+    const seedByKey = new Map<string, CulturalEvent>();
+    for (const ev of SEED_EVENTS) {
+      seedByKey.set(buildDedupeKey(ev), hydrateCertainty(ev));
+    }
+
     const previousScrapedByKey = new Map<string, CulturalEvent>();
     for (const prev of previousCache?.events ?? []) {
-      previousScrapedByKey.set(buildDedupeKey(prev), prev);
+      previousScrapedByKey.set(buildDedupeKey(prev), hydrateCertainty(prev));
     }
 
     const { scrapedEvents, sources } = await runAllScrapers();
 
     const addedCountBySource = new Map<string, number>();
+    const promotedCountBySource = new Map<string, number>();
+    const promotedTitles: string[] = [];
+    const promotedKeys = new Set<string>();
     let newEventsCount = 0;
 
-    const annotatedScraped: CulturalEvent[] = scrapedEvents.map((ev) => {
+    const findMatchingSourceId = (ev: CulturalEvent): string | undefined => {
+      const matched = sources.find(
+        (s) =>
+          ev.id.startsWith(`scraper-${s.sourceId}-`) ||
+          (s.sourceId === 'salic-rouanet' && ev.id.startsWith('scraper-salic-')) ||
+          (s.sourceId === 'spc-petrobras' && ev.id.startsWith('scraper-spc2026-')) ||
+          (s.sourceId === 'leis-incentivo-rj' && ev.id.startsWith('scraper-secec-')) ||
+          (s.sourceId === 'eventim-rj' && ev.id.startsWith('scraper-ticketing-')) ||
+          (s.sourceId === 'portais-culturais-rj' && ev.id.startsWith('scraper-portal-')),
+      );
+      return matched?.sourceId;
+    };
+
+    const annotatedScraped: CulturalEvent[] = scrapedEvents.map((rawEv) => {
+      const ev = hydrateCertainty(rawEv);
       const key = buildDedupeKey(ev);
-      const prev = previousScrapedByKey.get(key);
-      const alreadyInSeed = previousSeedKeys.has(key);
+      const prevScraped = previousScrapedByKey.get(key);
+      const seedMatch = seedByKey.get(key);
+      const alreadyInSeed = Boolean(seedMatch);
+      const srcId = findMatchingSourceId(ev);
+
+      // Verifica se houve promoção de suposição/provável -> confirmado
+      const priorCertainty = prevScraped?.certeza ?? seedMatch?.certeza;
+      if (
+        priorCertainty &&
+        isPromotion(priorCertainty, ev.certeza) &&
+        ev.certeza === 'confirmado' &&
+        !promotedKeys.has(key)
+      ) {
+        promotedKeys.add(key);
+        promotedTitles.push(seedMatch?.title ?? ev.title);
+        if (srcId) {
+          promotedCountBySource.set(srcId, (promotedCountBySource.get(srcId) ?? 0) + 1);
+        }
+      }
 
       let discoveredAt: string;
-      if (prev?.discoveredAt) {
-        discoveredAt = prev.discoveredAt;
+      if (prevScraped?.discoveredAt) {
+        discoveredAt = prevScraped.discoveredAt;
       } else if (alreadyInSeed) {
         discoveredAt = ev.scrapedAt ?? nowISO;
       } else {
         discoveredAt = nowISO;
         newEventsCount += 1;
-        const matchedSource = sources.find(
-          (s) =>
-            ev.id.startsWith(`scraper-${s.sourceId}-`) ||
-            (s.sourceId === 'salic-rouanet' && ev.id.startsWith('scraper-salic-')) ||
-            (s.sourceId === 'portais-culturais-rj' && ev.id.startsWith('scraper-portal-')),
-        );
-        if (matchedSource) {
-          addedCountBySource.set(
-            matchedSource.sourceId,
-            (addedCountBySource.get(matchedSource.sourceId) ?? 0) + 1,
-          );
+        if (srcId) {
+          addedCountBySource.set(srcId, (addedCountBySource.get(srcId) ?? 0) + 1);
         }
       }
 
       return {
         ...ev,
         discoveredAt,
+        verifiedAt: ev.verifiedAt ?? nowISO,
         isNewToday: !alreadyInSeed && isNewWithinWindow(discoveredAt, now),
       };
     });
@@ -176,7 +308,42 @@ export async function runFullSync(options?: {
     const enrichedSources = sources.map((src) => ({
       ...src,
       addedCount: addedCountBySource.get(src.sourceId) ?? 0,
+      promotedCount: promotedCountBySource.get(src.sourceId) ?? 0,
     }));
+
+    const totalChecked = enrichedSources.reduce((acc, s) => acc + (s.checkedCount ?? 0), 0);
+    const okSources = enrichedSources.filter((s) => s.status === 'ok').length;
+    const emptySources = enrichedSources.filter((s) => s.status === 'empty').length;
+    const blockedSources = enrichedSources.filter((s) => s.status === 'blocked').length;
+    const errorSources = enrichedSources.filter((s) => s.status === 'error').length;
+
+    const issues: SyncRunIssue[] = enrichedSources
+      .filter((s) => s.status === 'blocked' || s.status === 'error')
+      .map((s) => ({
+        sourceId: s.sourceId,
+        sourceName: s.sourceName,
+        status: s.status as 'blocked' | 'error',
+        reason: s.errorMessage ?? (s.status === 'blocked' ? 'Bloqueado (WAF/Geo)' : 'Falha'),
+      }));
+
+    const historyEntry: SyncRunHistoryEntry = {
+      runAt: nowISO,
+      scheduled: Boolean(options?.scheduled),
+      durationMs: Date.now() - runStartedAt,
+      totalSources: enrichedSources.length,
+      okSources,
+      emptySources,
+      blockedSources,
+      errorSources,
+      totalChecked,
+      totalScraped: annotatedScraped.length,
+      newEventsCount,
+      promotedCount: promotedTitles.length,
+      promotedTitles,
+      issues,
+    };
+
+    const updatedHistory = await appendSyncHistory(historyEntry);
 
     const syncMeta: SyncMetadata = {
       lastSyncAt: nowISO,
@@ -190,8 +357,12 @@ export async function runFullSync(options?: {
           ? { lastExecutionId: previousCache.meta.lastExecutionId }
           : {}),
       totalScraped: annotatedScraped.length,
+      totalChecked,
       newEventsCount,
+      promotedCount: promotedTitles.length,
+      promotedTitles,
       sources: enrichedSources,
+      history: updatedHistory.slice(0, 10),
     };
 
     await writeSyncCache({ events: annotatedScraped, meta: syncMeta });
@@ -240,14 +411,19 @@ export async function ensureDailyFreshness(options?: {
 
 export async function getCatalogSnapshot(): Promise<CatalogSnapshot> {
   const now = new Date();
-  const [cache, customEvents] = await Promise.all([readSyncCache(), readCustomEvents()]);
+  const [cache, customEvents, history] = await Promise.all([
+    readSyncCache(),
+    readCustomEvents(),
+    readSyncHistory(),
+  ]);
   const scrapedEvents = cache?.events ?? [];
   const syncMeta: SyncMetadata = cache?.meta
     ? {
         ...cache.meta,
         nextScheduledSyncAt: getNextScheduled7amBRT(now).toISOString(),
+        history: history.slice(0, 10),
       }
-    : defaultSyncMeta(now);
+    : defaultSyncMeta(now, history.slice(0, 10));
 
   return {
     events: mergeEvents(SEED_EVENTS, scrapedEvents, customEvents, now),

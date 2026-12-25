@@ -1,8 +1,8 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import { Bookmark, Search, X } from 'lucide-react';
-import type { SearchFilters } from '@/lib/search';
+import { Bookmark, CheckCircle2, Search, X } from 'lucide-react';
+import type { CertaintyFilterMode, SearchFilters } from '@/lib/search';
 import { countActiveFilters } from '@/lib/search';
 import { CATEGORY_LABELS, REGION_LABELS, type EventCategory, type Venue } from '@/types/event';
 
@@ -13,6 +13,11 @@ interface SearchAndFiltersProps {
   favoritesCount: number;
   selectedVenue?: Venue;
   resultCount: number;
+  certaintyCounts: {
+    confirmado: number;
+    provavel: number;
+    suposicao: number;
+  };
 }
 
 const CATEGORIES = Object.entries(CATEGORY_LABELS) as Array<[EventCategory, string]>;
@@ -27,6 +32,7 @@ export function SearchAndFilters({
   favoritesCount,
   selectedVenue,
   resultCount,
+  certaintyCounts,
 }: SearchAndFiltersProps) {
   const inputRef = useRef<HTMLInputElement>(null);
   const activeCount = countActiveFilters(filters);
@@ -50,6 +56,16 @@ export function SearchAndFilters({
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
 
+  const certaintyOptions: Array<{ id: CertaintyFilterMode; label: string; count?: number }> = [
+    { id: 'all', label: 'Todos', count: certaintyCounts.confirmado + certaintyCounts.provavel },
+    { id: 'only-confirmed', label: 'Só confirmados', count: certaintyCounts.confirmado },
+    {
+      id: 'include-assumptions',
+      label: 'Incluir suposições',
+      count: certaintyCounts.confirmado + certaintyCounts.provavel + certaintyCounts.suposicao,
+    },
+  ];
+
   return (
     <section className="sticky top-0 z-20 border-b border-[var(--border)] bg-[var(--bg)]/95 backdrop-blur-sm">
       <div className="mx-auto max-w-5xl px-4 py-3.5 sm:px-6">
@@ -65,7 +81,7 @@ export function SearchAndFilters({
               type="search"
               value={filters.query}
               onChange={(e) => onChange({ query: e.target.value })}
-              placeholder="Buscar por show, teatro, artista, bairro ou festival…"
+              placeholder="Buscar por show, artista, teatro, bairro, PRONAC ou festival…"
               aria-label="Buscar eventos"
               className="h-10 w-full rounded-lg border border-[var(--border)] bg-[var(--surface)] pl-9 pr-14 text-[14px] text-[var(--text-primary)] placeholder:text-[var(--text-tertiary)] transition-colors focus:border-[var(--border-strong)] focus:bg-[var(--bg)] focus:outline-none"
             />
@@ -105,8 +121,42 @@ export function SearchAndFilters({
           </button>
         </div>
 
-        {/* Linha 2: Pílulas de Marca, Tipo e Selects */}
+        {/* Linha 2: Filtro dedicado de Certeza + Marca + Tipo + Selects */}
         <div className="mt-3 flex flex-wrap items-center gap-2">
+          {/* Filtro dedicado: Certeza vs. Suposição */}
+          <div
+            className="inline-flex h-8 items-center rounded-md border border-[var(--border)] bg-[var(--surface)] p-0.5"
+            role="group"
+            aria-label="Filtrar por nível de certeza"
+          >
+            {certaintyOptions.map((opt) => {
+              const active = filters.certainty === opt.id;
+              return (
+                <button
+                  key={opt.id}
+                  type="button"
+                  onClick={() => onChange({ certainty: opt.id })}
+                  aria-pressed={active}
+                  className={`inline-flex h-full items-center gap-1 rounded px-2.5 text-[12px] font-medium transition-colors whitespace-nowrap ${
+                    active
+                      ? 'bg-[var(--bg)] text-[var(--text-primary)] shadow-sm'
+                      : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                  }`}
+                >
+                  {opt.id === 'only-confirmed' && (
+                    <CheckCircle2 className="h-3 w-3 text-[var(--confirmed)]" strokeWidth={2} />
+                  )}
+                  <span>{opt.label}</span>
+                  {typeof opt.count === 'number' && (
+                    <span className="text-[10px] text-[var(--text-tertiary)] tabular-nums">
+                      {opt.count}
+                    </span>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+
           {/* Marca */}
           <div
             className="inline-flex h-8 items-center rounded-md border border-[var(--border)] bg-[var(--surface)] p-0.5"

@@ -55,4 +55,31 @@ describe('filterAndSortEvents', () => {
     expect(groups.length).toBeGreaterThan(1);
     expect(groups[0].label).toBe('Esta semana');
   });
+
+  it('filters strictly by certainty mode (only-confirmed vs all vs include-assumptions)', () => {
+    const onlyConfirmed = filterAndSortEvents(
+      SEED_EVENTS,
+      { ...DEFAULT_FILTERS, certainty: 'only-confirmed' },
+      new Set(),
+      refDate,
+    );
+    const factual = filterAndSortEvents(
+      SEED_EVENTS,
+      { ...DEFAULT_FILTERS, certainty: 'all' },
+      new Set(),
+      refDate,
+    );
+    const withAssumptions = filterAndSortEvents(
+      SEED_EVENTS,
+      { ...DEFAULT_FILTERS, certainty: 'include-assumptions' },
+      new Set(),
+      refDate,
+    );
+
+    expect(onlyConfirmed.every((e) => e.certeza === 'confirmado')).toBe(true);
+    expect(factual.every((e) => e.certeza !== 'suposicao')).toBe(true);
+    expect(withAssumptions.some((e) => e.certeza === 'suposicao')).toBe(true);
+    expect(withAssumptions.length).toBeGreaterThan(factual.length);
+    expect(factual.length).toBeGreaterThan(onlyConfirmed.length);
+  });
 });

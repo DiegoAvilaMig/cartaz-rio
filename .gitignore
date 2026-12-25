@@ -20,6 +20,7 @@ next-env.d.ts
 # dynamic cache data
 /data/synced-cache.json
 /data/custom-events.json
+/data/sync-history.json
 
 # local agent checkpoints
 /.agents/

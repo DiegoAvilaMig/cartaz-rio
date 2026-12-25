@@ -20,11 +20,15 @@ export type EventStatus =
   | 'em-recesso'
   | 'pausa-2027';
 
+export type EventCertainty = 'confirmado' | 'provavel' | 'suposicao';
+
 export type SyncSourceGroup =
   | 'bilheterias'
   | 'leis-incentivo'
   | 'empresas-portais'
   | 'espacos-fixos';
+
+export type SyncSourceStatus = 'ok' | 'empty' | 'blocked' | 'error';
 
 export interface Venue {
   id: string;
@@ -59,6 +63,12 @@ export interface CulturalEvent {
   url: string;
   tags: string[];
   status: EventStatus;
+  certeza: EventCertainty;
+  verifiedAt?: string;
+  sponsorshipProofUrl?: string;
+  discoverySources?: string[];
+  assumptionBaseYear?: number;
+  assumptionNote?: string;
   source: EventSource;
   scrapedAt?: string;
   discoveredAt?: string;
@@ -74,12 +84,41 @@ export interface SyncSourceReport {
   sourceName: string;
   brand: Brand | 'ambas';
   group: SyncSourceGroup;
-  status: 'ok' | 'empty' | 'error';
+  status: SyncSourceStatus;
+  method?: string;
+  windowDays?: number;
+  httpStatus?: number;
   checkedCount?: number;
   foundCount: number;
   addedCount: number;
+  promotedCount?: number;
   errorMessage?: string;
+  subSourceNotes?: string[];
   durationMs: number;
+}
+
+export interface SyncRunIssue {
+  sourceId: string;
+  sourceName: string;
+  status: 'blocked' | 'error';
+  reason: string;
+}
+
+export interface SyncRunHistoryEntry {
+  runAt: string;
+  scheduled: boolean;
+  durationMs: number;
+  totalSources: number;
+  okSources: number;
+  emptySources: number;
+  blockedSources: number;
+  errorSources: number;
+  totalChecked: number;
+  totalScraped: number;
+  newEventsCount: number;
+  promotedCount: number;
+  promotedTitles: string[];
+  issues: SyncRunIssue[];
 }
 
 export interface SyncMetadata {
@@ -88,8 +127,12 @@ export interface SyncMetadata {
   nextScheduledSyncAt: string;
   lastExecutionId?: string;
   totalScraped: number;
+  totalChecked?: number;
   newEventsCount: number;
+  promotedCount?: number;
+  promotedTitles?: string[];
   sources: SyncSourceReport[];
+  history?: SyncRunHistoryEntry[];
 }
 
 export interface CatalogSnapshot {
@@ -124,6 +167,18 @@ export const STATUS_LABELS: Record<EventStatus, string> = {
   'temporada-anual': 'Temporada anual',
   'em-recesso': 'Em recesso',
   'pausa-2027': 'Pausa em 2027',
+};
+
+export const CERTAINTY_LABELS: Record<EventCertainty, string> = {
+  confirmado: 'Confirmado',
+  provavel: 'Provável',
+  suposicao: 'Suposição',
+};
+
+export const CERTAINTY_DESCRIPTIONS: Record<EventCertainty, string> = {
+  confirmado: 'Data oficial da edição atual + prova verificável de patrocínio Claro ou Petrobras.',
+  provavel: 'Evento na agenda carioca com forte indício de patrocínio em verificação documental.',
+  suposicao: 'Estimativa baseada em edições passadas; edição atual ainda sem data ou patrocínio confirmados.',
 };
 
 export const SYNC_GROUP_LABELS: Record<SyncSourceGroup, string> = {

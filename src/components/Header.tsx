@@ -5,11 +5,13 @@ import {
   AlertCircle,
   Check,
   Clock,
+  History,
   Plus,
   RefreshCw,
+  ShieldAlert,
 } from 'lucide-react';
-import { SYNC_GROUP_LABELS, type SyncMetadata, type SyncSourceGroup } from '@/types/event';
 import { formatRioDateTime } from '@/lib/format';
+import { SYNC_GROUP_LABELS, type SyncMetadata, type SyncSourceGroup } from '@/types/event';
 
 export type ActiveTab = 'agenda' | 'espacos' | 'calendario';
 
@@ -41,6 +43,7 @@ export function Header({
   onOpenNewEvent,
 }: HeaderProps) {
   const [syncOpen, setSyncOpen] = useState(false);
+  const [showHistory, setShowHistory] = useState(false);
   const popoverRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -56,7 +59,16 @@ export function Header({
   }, [syncOpen]);
 
   const okSources = syncMeta.sources.filter((s) => s.status === 'ok').length;
+  const emptySources = syncMeta.sources.filter((s) => s.status === 'empty').length;
+  const blockedSources = syncMeta.sources.filter((s) => s.status === 'blocked').length;
   const errorSources = syncMeta.sources.filter((s) => s.status === 'error').length;
+  const issueSources = syncMeta.sources.filter(
+    (s) => s.status === 'error' || s.status === 'blocked',
+  );
+  const totalChecked =
+    syncMeta.totalChecked ??
+    syncMeta.sources.reduce((acc, s) => acc + (s.checkedCount ?? 0), 0);
+  const history = syncMeta.history ?? [];
 
   return (
     <header className="border-b border-[var(--border)] bg-[var(--bg)]">
@@ -82,14 +94,14 @@ export function Header({
 
           {/* Ações */}
           <div className="flex items-center gap-2">
-            {/* Sync automático diário */}
+            {/* Sync automático diário + auditoria de cobertura */}
             <div className="relative" ref={popoverRef}>
               <button
                 type="button"
                 onClick={() => setSyncOpen((prev) => !prev)}
                 className="inline-flex h-8 items-center gap-1.5 rounded-md border border-[var(--border)] bg-[var(--bg)] px-2.5 text-[12px] font-medium text-[var(--text-secondary)] transition-colors hover:bg-[var(--surface)] hover:text-[var(--text-primary)]"
                 aria-expanded={syncOpen}
-                title="Status da atualização automática diária às 07h"
+                title="Cobertura diária das fontes (07:00 BRT)"
               >
                 <RefreshCw
                   className={`h-3.5 w-3.5 ${isSyncing ? 'animate-spin text-[var(--text-primary)]' : ''}`}
@@ -98,6 +110,12 @@ export function Header({
                 <span className="hidden md:inline tabular-nums">
                   {isSyncing ? 'Atualizando…' : 'Sync 07h'}
                 </span>
+                {!isSyncing && errorSources > 0 && (
+                  <span
+                    className="h-1.5 w-1.5 rounded-full bg-[var(--claro)]"
+                    title={`${errorSources} fonte(s) com erro`}
+                  />
+                )}
                 {!isSyncing && syncMeta.newEventsCount > 0 && (
                   <span className="rounded bg-[var(--petrobras-bg)] px-1.5 py-0.5 text-[10px] font-semibold text-[var(--petrobras-text)] tabular-nums">
                     +{syncMeta.newEventsCount}
@@ -106,20 +124,35 @@ export function Header({
               </button>
 
               {syncOpen && (
-                <div className="absolute right-0 z-40 mt-2 w-80 rounded-lg border border-[var(--border)] bg-[var(--bg)] p-4 shadow-lg">
+                <div className="absolute right-0 z-40 mt-2 w-[380px] max-w-[calc(100vw-2rem)] rounded-lg border border-[var(--border)] bg-[var(--bg)] p-4 shadow-xl overscroll-contain">
                   <div className="flex items-start justify-between gap-2">
                     <div>
                       <p className="text-[13px] font-semibold text-[var(--text-primary)]">
-                        Atualização automática diária
+                        Cobertura diária das fontes
                       </p>
                       <p className="mt-0.5 flex items-center gap-1 text-[12px] text-[var(--text-secondary)]">
                         <Clock className="h-3 w-3" strokeWidth={1.6} />
                         Todo dia às 07:00 (horário de Brasília)
                       </p>
                     </div>
+                    {history.length > 0 && (
+                      <button
+                        type="button"
+                        onClick={() => setShowHistory((prev) => !prev)}
+                        className={`inline-flex items-center gap-1 rounded border px-2 py-1 text-[11px] font-medium transition-colors ${
+                          showHistory
+                            ? 'border-[var(--text-primary)] bg-[var(--surface)] text-[var(--text-primary)]'
+                            : 'border-[var(--border)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                        }`}
+                      >
+                        <History className="h-3 w-3" strokeWidth={1.7} />
+                        Histórico ({history.length})
+                      </button>
+                    )}
                   </div>
 
-                  <dl className="mt-3 space-y-1 border-y border-[var(--border)] py-2.5 text-[12px] tabular-nums">
+                  {/* Métricas de cobertura */}
+                  <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-1 border-y border-[var(--border)] py-2.5 text-[12px] tabular-nums">
                     <div className="flex justify-between gap-2">
                       <dt className="text-[var(--text-tertiary)]">Última busca</dt>
                       <dd className="font-medium text-[var(--text-primary)]">
@@ -127,23 +160,102 @@ export function Header({
                       </dd>
                     </div>
                     <div className="flex justify-between gap-2">
-                      <dt className="text-[var(--text-tertiary)]">Próxima agendada</dt>
+                      <dt className="text-[var(--text-tertiary)]">Próxima 07h</dt>
                       <dd className="font-medium text-[var(--text-primary)]">
                         {formatRioDateTime(syncMeta.nextScheduledSyncAt)}
                       </dd>
                     </div>
                     <div className="flex justify-between gap-2">
+                      <dt className="text-[var(--text-tertiary)]">Checados</dt>
+                      <dd className="font-medium text-[var(--text-primary)]">{totalChecked}</dd>
+                    </div>
+                    <div className="flex justify-between gap-2">
                       <dt className="text-[var(--text-tertiary)]">Coletados / Novos</dt>
                       <dd className="font-medium text-[var(--text-primary)]">
-                        {syncMeta.totalScraped} / {syncMeta.newEventsCount}
+                        {syncMeta.totalScraped} / +{syncMeta.newEventsCount}
                       </dd>
                     </div>
+                    {(syncMeta.promotedCount ?? 0) > 0 && (
+                      <div className="col-span-2 flex justify-between gap-2 pt-0.5 text-[var(--confirmed)]">
+                        <dt>Promovidos a confirmado</dt>
+                        <dd className="font-semibold">+{syncMeta.promotedCount}</dd>
+                      </div>
+                    )}
                   </dl>
 
-                  {syncMeta.sources.length > 0 ? (
+                  {/* Alerta transparente se alguma fonte falhou ou foi bloqueada */}
+                  {issueSources.length > 0 && !showHistory && (
+                    <div
+                      className="mt-2.5 rounded-md border px-2.5 py-2 text-[11px] leading-[1.45]"
+                      style={{
+                        backgroundColor:
+                          errorSources > 0 ? 'var(--claro-bg)' : 'var(--blocked-bg)',
+                        borderColor:
+                          errorSources > 0 ? '#fecaca' : 'var(--blocked-border)',
+                        color:
+                          errorSources > 0 ? 'var(--claro-text)' : 'var(--blocked)',
+                      }}
+                    >
+                      <p className="font-semibold">
+                        {errorSources > 0
+                          ? `${errorSources} fonte(s) com erro`
+                          : `${blockedSources} fonte(s) bloqueada(s) por WAF/Geo`}
+                        {errorSources > 0 && blockedSources > 0
+                          ? ` · ${blockedSources} bloqueada(s)`
+                          : ''}
+                      </p>
+                      <ul className="mt-1 space-y-0.5 opacity-90">
+                        {issueSources.slice(0, 3).map((src) => (
+                          <li key={src.sourceId} className="truncate">
+                            • {src.sourceName}: {src.errorMessage ?? src.status}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+
+                  {showHistory ? (
+                    <div className="mt-2.5 max-h-64 space-y-2 overflow-y-auto pr-1 text-[11px] tabular-nums">
+                      <p className="text-[10px] font-semibold uppercase tracking-[0.06em] text-[var(--text-tertiary)]">
+                        Últimas execuções persistidas (/data)
+                      </p>
+                      {history.slice(0, 8).map((run, idx) => (
+                        <div
+                          key={`${run.runAt}-${idx}`}
+                          className="rounded border border-[var(--border)] bg-[var(--surface)] px-2.5 py-2"
+                        >
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="font-medium text-[var(--text-primary)]">
+                              {formatRioDateTime(run.runAt)}
+                            </span>
+                            <span className="rounded bg-[var(--bg)] px-1.5 py-0.5 text-[10px] uppercase tracking-[0.05em] text-[var(--text-secondary)]">
+                              {run.scheduled ? 'Cron 07h' : 'Manual'}
+                            </span>
+                          </div>
+                          <p className="mt-1 text-[var(--text-secondary)]">
+                            {run.okSources}/{run.totalSources} com dados · {run.totalChecked} checados ·{' '}
+                            +{run.newEventsCount} novos
+                            {run.promotedCount > 0 ? ` · +${run.promotedCount} promovidos` : ''}
+                          </p>
+                          {(run.blockedSources > 0 || run.errorSources > 0) && (
+                            <p className="mt-0.5 text-[10px] text-[var(--blocked)]">
+                              {run.blockedSources > 0 ? `${run.blockedSources} bloqueadas` : ''}
+                              {run.blockedSources > 0 && run.errorSources > 0 ? ' · ' : ''}
+                              {run.errorSources > 0 ? `${run.errorSources} erros` : ''}
+                            </p>
+                          )}
+                        </div>
+                      ))}
+                    </div>
+                  ) : syncMeta.sources.length > 0 ? (
                     <div className="mt-2.5 max-h-64 space-y-3 overflow-y-auto pr-1 text-[12px]">
                       {(
-                        ['bilheterias', 'leis-incentivo', 'empresas-portais', 'espacos-fixos'] as SyncSourceGroup[]
+                        [
+                          'bilheterias',
+                          'leis-incentivo',
+                          'empresas-portais',
+                          'espacos-fixos',
+                        ] as SyncSourceGroup[]
                       ).map((groupKey) => {
                         const groupSources = syncMeta.sources.filter(
                           (s) => (s.group ?? 'espacos-fixos') === groupKey,
@@ -159,6 +271,11 @@ export function Header({
                                 <li
                                   key={src.sourceId}
                                   className="flex items-center justify-between gap-2"
+                                  title={
+                                    src.errorMessage ??
+                                    src.subSourceNotes?.join(' | ') ??
+                                    `${src.method ?? ''} · ${src.durationMs}ms`
+                                  }
                                 >
                                   <span className="flex min-w-0 items-center gap-1.5 text-[var(--text-secondary)]">
                                     <span
@@ -176,7 +293,7 @@ export function Header({
                                   </span>
                                   <span className="flex shrink-0 items-center gap-1 tabular-nums text-[11px]">
                                     {src.status === 'ok' && (
-                                      <span className="inline-flex items-center gap-1 text-[var(--petrobras-text)]">
+                                      <span className="inline-flex items-center gap-1 text-[var(--confirmed)]">
                                         <Check className="h-3 w-3" strokeWidth={2} />
                                         {typeof src.checkedCount === 'number' && src.checkedCount > 0
                                           ? `${src.checkedCount}→${src.foundCount}`
@@ -189,6 +306,15 @@ export function Header({
                                         {typeof src.checkedCount === 'number' && src.checkedCount > 0
                                           ? `${src.checkedCount}→0`
                                           : '0 itens'}
+                                      </span>
+                                    )}
+                                    {src.status === 'blocked' && (
+                                      <span
+                                        className="inline-flex items-center gap-1 text-[var(--blocked)]"
+                                        title={src.errorMessage}
+                                      >
+                                        <ShieldAlert className="h-3 w-3" strokeWidth={1.8} />
+                                        WAF{src.httpStatus ? ` ${src.httpStatus}` : ''}
                                       </span>
                                     )}
                                     {src.status === 'error' && (
@@ -214,9 +340,10 @@ export function Header({
                     </p>
                   )}
 
-                  {syncMeta.sources.length > 0 && (
-                    <p className="mt-2 text-[11px] text-[var(--text-tertiary)] tabular-nums">
-                      {okSources} fontes com dados · {errorSources} com falha
+                  {syncMeta.sources.length > 0 && !showHistory && (
+                    <p className="mt-2.5 text-[11px] text-[var(--text-tertiary)] tabular-nums">
+                      {okSources} com dados · {emptySources} vazias · {blockedSources} WAF ·{' '}
+                      {errorSources} falhas
                     </p>
                   )}
 
@@ -232,7 +359,7 @@ export function Header({
                       className={`h-3.5 w-3.5 ${isSyncing ? 'animate-spin' : ''}`}
                       strokeWidth={1.8}
                     />
-                    {isSyncing ? 'Buscando nos sites…' : 'Atualizar fontes agora'}
+                    {isSyncing ? 'Varrendo todas as fontes…' : 'Atualizar fontes agora'}
                   </button>
                 </div>
               )}

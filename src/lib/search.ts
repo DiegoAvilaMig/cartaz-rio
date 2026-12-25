@@ -1,3 +1,7 @@
+import type { CulturalEvent } from '@/types/event';
+import { certaintyRank, normalizeEventCertainty } from './certainty';
+import { getRioTodayISO } from './date-parser';
+
 export function normalizeText(input: string): string {
   return input
     .toLowerCase()
@@ -7,10 +11,13 @@ export function normalizeText(input: string): string {
     .trim();
 }
 
+export type CertaintyFilterMode = 'all' | 'only-confirmed' | 'include-assumptions';
+
 export interface SearchFilters {
   query: string;
   brand: 'all' | 'claro' | 'petrobras';
   sponsorshipType: 'all' | 'fixo' | 'pontual';
+  certainty: CertaintyFilterMode;
   category:
     | 'all'
     | 'show'
@@ -30,6 +37,7 @@ export const DEFAULT_FILTERS: SearchFilters = {
   query: '',
   brand: 'all',
   sponsorshipType: 'all',
+  certainty: 'include-assumptions',
   category: 'all',
   period: 'all',
   region: 'all',
@@ -37,9 +45,6 @@ export const DEFAULT_FILTERS: SearchFilters = {
   onlyFavorites: false,
   sort: 'date',
 };
-
-import type { CulturalEvent } from '@/types/event';
-import { getRioTodayISO } from './date-parser';
 
 function addDaysISO(baseISO: string, days: number): string {
   const [y, m, d] = baseISO.split('-').map(Number);
@@ -62,9 +67,14 @@ function scoreEvent(event: CulturalEvent, terms: string[]): number {
   const venue = normalizeText(event.venueName);
   const neighborhood = normalizeText(event.neighborhood);
   const tags = normalizeText(
-    [...event.tags, event.discoverySource ?? '', event.sponsorshipEvidence ?? '', event.pronac ?? ''].join(
-      ' ',
-    ),
+    [
+      ...event.tags,
+      ...(event.discoverySources ?? []),
+      event.discoverySource ?? '',
+      event.sponsorshipEvidence ?? '',
+      event.pronac ?? '',
+      event.certeza ?? '',
+    ].join(' '),
   );
   const description = normalizeText(event.description);
 
@@ -120,8 +130,16 @@ export function filterAndSortEvents(
   const scored: Array<{ event: CulturalEvent; score: number }> = [];
 
   for (const event of events) {
+    const certeza = normalizeEventCertainty(event);
     if (filters.brand !== 'all' && event.brand !== filters.brand) continue;
     if (filters.sponsorshipType !== 'all' && event.sponsorshipType !== filters.sponsorshipType) continue;
+
+    // Filtro de certeza:
+    // - 'only-confirmed': apenas certeza === 'confirmado'
+    // - 'all': confirmados + prováveis (exclui suposições por padrão? NÃO: 'all' = confirmados + prováveis, 'include-assumptions' = todos incluindo suposições!)
+    if (filters.certainty === 'only-confirmed' && certeza !== 'confirmado') continue;
+    if (filters.certainty === 'all' && certeza === 'suposicao') continue;
+
     if (filters.category !== 'all' && event.category !== filters.category) continue;
     if (filters.region !== 'all' && event.region !== filters.region) continue;
     if (filters.venueId && event.venueId !== filters.venueId) continue;
@@ -155,6 +173,11 @@ export function filterAndSortEvents(
     }
     const dateCmp = a.event.startDate.localeCompare(b.event.startDate);
     if (dateCmp !== 0) return dateCmp;
+    // Na mesma data, eventos Confirmados aparecem antes de Prováveis e Suposições
+    const certCmp =
+      certaintyRank(normalizeEventCertainty(b.event)) -
+      certaintyRank(normalizeEventCertainty(a.event));
+    if (certCmp !== 0) return certCmp;
     return a.event.title.localeCompare(b.event.title, 'pt-BR');
   });
 
@@ -225,6 +248,7 @@ export function countActiveFilters(filters: SearchFilters): number {
   if (filters.query.trim()) count += 1;
   if (filters.brand !== 'all') count += 1;
   if (filters.sponsorshipType !== 'all') count += 1;
+  if (filters.certainty !== DEFAULT_FILTERS.certainty) count += 1;
   if (filters.category !== 'all') count += 1;
   if (filters.period !== 'all') count += 1;
   if (filters.region !== 'all') count += 1;

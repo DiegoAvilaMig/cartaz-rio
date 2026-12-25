@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { normalizeEventCertainty } from '@/lib/certainty';
 import {
   DEFAULT_FILTERS,
   countActiveFilters,
@@ -41,17 +42,18 @@ export function CartazApp({ initialSnapshot }: CartazAppProps) {
 
   useEffect(() => {
     if (!toastMessage) return;
-    const timer = setTimeout(() => setToastMessage(null), 3500);
+    const timer = setTimeout(() => setToastMessage(null), 3800);
     return () => clearTimeout(timer);
   }, [toastMessage]);
 
-  // Hidrata filtros da URL + favoritos e eventos manuais locais (fallback Vercel serverless)
+  // Hidrata filtros da URL + favoritos e eventos manuais locais
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const nextFilters: Partial<SearchFilters> = {};
     const q = params.get('q');
     const brand = params.get('marca');
     const tipo = params.get('tipo');
+    const certeza = params.get('certeza');
     const cat = params.get('cat');
     const periodo = params.get('periodo');
     const regiao = params.get('regiao');
@@ -62,6 +64,13 @@ export function CartazApp({ initialSnapshot }: CartazAppProps) {
     if (q) nextFilters.query = q;
     if (brand === 'claro' || brand === 'petrobras') nextFilters.brand = brand;
     if (tipo === 'fixo' || tipo === 'pontual') nextFilters.sponsorshipType = tipo;
+    if (
+      certeza === 'all' ||
+      certeza === 'only-confirmed' ||
+      certeza === 'include-assumptions'
+    ) {
+      nextFilters.certainty = certeza;
+    }
     if (
       cat === 'show' ||
       cat === 'teatro' ||
@@ -145,6 +154,7 @@ export function CartazApp({ initialSnapshot }: CartazAppProps) {
     if (filters.query.trim()) params.set('q', filters.query.trim());
     if (filters.brand !== 'all') params.set('marca', filters.brand);
     if (filters.sponsorshipType !== 'all') params.set('tipo', filters.sponsorshipType);
+    if (filters.certainty !== DEFAULT_FILTERS.certainty) params.set('certeza', filters.certainty);
     if (filters.category !== 'all') params.set('cat', filters.category);
     if (filters.period !== 'all') params.set('periodo', filters.period);
     if (filters.region !== 'all') params.set('regiao', filters.region);
@@ -194,11 +204,12 @@ export function CartazApp({ initialSnapshot }: CartazAppProps) {
       });
 
       const news = data.syncMeta.newEventsCount as number;
-      showToast(
-        news > 0
-          ? `Fontes atualizadas · ${news} ${news === 1 ? 'novo evento' : 'novos eventos'}`
-          : 'Fontes atualizadas · Nenhum evento novo no momento',
-      );
+      const promoted = (data.syncMeta.promotedCount as number | undefined) ?? 0;
+      const parts = ['Fontes atualizadas'];
+      if (news > 0) parts.push(`${news} ${news === 1 ? 'novo' : 'novos'}`);
+      if (promoted > 0) parts.push(`${promoted} promovido(s) a confirmado`);
+      if (news === 0 && promoted === 0) parts.push('nenhuma novidade no momento');
+      showToast(parts.join(' · '));
     } catch {
       showToast('Não foi possível concluir a atualização agora.');
     } finally {
@@ -226,11 +237,7 @@ export function CartazApp({ initialSnapshot }: CartazAppProps) {
           const next = existingId
             ? prev.map((e) => (e.id === existingId ? saved : e))
             : [...prev, saved];
-          if (!data.persistedOnServer) {
-            persistLocalManual(next.filter((e) => e.source === 'manual'));
-          } else {
-            persistLocalManual(next.filter((e) => e.source === 'manual'));
-          }
+          persistLocalManual(next.filter((e) => e.source === 'manual'));
           return next;
         });
 
@@ -270,6 +277,15 @@ export function CartazApp({ initialSnapshot }: CartazAppProps) {
     setFilters(DEFAULT_FILTERS);
   }, []);
 
+  const certaintyCounts = useMemo(() => {
+    const counts = { confirmado: 0, provavel: 0, suposicao: 0 };
+    for (const ev of events) {
+      const c = normalizeEventCertainty(ev);
+      counts[c] += 1;
+    }
+    return counts;
+  }, [events]);
+
   const filteredEvents = useMemo(
     () => filterAndSortEvents(events, filters, favorites),
     [events, filters, favorites],
@@ -307,6 +323,7 @@ export function CartazApp({ initialSnapshot }: CartazAppProps) {
           favoritesCount={favorites.size}
           selectedVenue={selectedVenue}
           resultCount={filteredEvents.length}
+          certaintyCounts={certaintyCounts}
         />
       )}
 

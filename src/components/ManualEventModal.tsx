@@ -8,6 +8,7 @@ import {
   type Brand,
   type CulturalEvent,
   type EventCategory,
+  type EventCertainty,
   type Region,
   type SponsorshipType,
   type Venue,
@@ -46,6 +47,8 @@ export function ManualEventModal({
   const [timeLabel, setTimeLabel] = useState('');
   const [priceInfo, setPriceInfo] = useState('');
   const [url, setUrl] = useState('https://');
+  const [sponsorshipProofUrl, setSponsorshipProofUrl] = useState('');
+  const [certeza, setCerteza] = useState<EventCertainty>('confirmado');
   const [description, setDescription] = useState('');
   const [tagsText, setTagsText] = useState('');
   const [submitting, setSubmitting] = useState(false);
@@ -69,6 +72,8 @@ export function ManualEventModal({
       setTimeLabel(editingEvent.timeLabel ?? '');
       setPriceInfo(editingEvent.priceInfo ?? '');
       setUrl(editingEvent.url);
+      setSponsorshipProofUrl(editingEvent.sponsorshipProofUrl ?? '');
+      setCerteza(editingEvent.certeza ?? 'confirmado');
       setDescription(editingEvent.description);
       setTagsText(editingEvent.tags.join(', '));
     } else {
@@ -86,6 +91,8 @@ export function ManualEventModal({
       setTimeLabel('');
       setPriceInfo('');
       setUrl('https://');
+      setSponsorshipProofUrl('');
+      setCerteza('confirmado');
       setDescription('');
       setTagsText('');
     }
@@ -141,6 +148,8 @@ export function ManualEventModal({
         timeLabel,
         priceInfo,
         url,
+        sponsorshipProofUrl,
+        certeza,
         description,
         tags,
         status: 'confirmado',
@@ -168,7 +177,7 @@ export function ManualEventModal({
         aria-hidden="true"
       />
 
-      <div className="relative z-10 flex max-h-[90vh] w-full max-w-lg flex-col rounded-lg border border-[var(--border)] bg-[var(--bg)] shadow-2xl">
+      <div className="relative z-10 flex max-h-[90vh] w-full max-w-lg flex-col rounded-lg border border-[var(--border)] bg-[var(--bg)] shadow-2xl overscroll-contain">
         <div className="flex items-center justify-between border-b border-[var(--border)] px-6 py-4">
           <h2 className="text-[16px] font-semibold text-[var(--text-primary)]">
             {editingEvent ? 'Editar evento' : 'Adicionar evento'}
@@ -370,6 +379,35 @@ export function ManualEventModal({
                 value={priceInfo}
                 onChange={(e) => setPriceInfo(e.target.value)}
                 placeholder="Ex.: Gratuito, Claro Clube…"
+                className="mt-1 h-9 w-full rounded-md border border-[var(--border)] bg-[var(--bg)] px-3 text-[13px] focus:border-[var(--border-strong)] focus:outline-none"
+              />
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <div>
+              <label className="block text-[12px] font-medium text-[var(--text-secondary)]">
+                Nível de certeza *
+              </label>
+              <select
+                value={certeza}
+                onChange={(e) => setCerteza(e.target.value as EventCertainty)}
+                className="mt-1 h-9 w-full rounded-md border border-[var(--border)] bg-[var(--bg)] px-2.5 text-[13px] focus:border-[var(--border-strong)] focus:outline-none"
+              >
+                <option value="confirmado">Confirmado (data + patrocínio)</option>
+                <option value="provavel">Provável (em verificação)</option>
+                <option value="suposicao">Suposição (histórico)</option>
+              </select>
+            </div>
+            <div>
+              <label className="block text-[12px] font-medium text-[var(--text-secondary)]">
+                Link da prova de patrocínio
+              </label>
+              <input
+                type="url"
+                value={sponsorshipProofUrl}
+                onChange={(e) => setSponsorshipProofUrl(e.target.value)}
+                placeholder="PRONAC, site oficial ou notícia…"
                 className="mt-1 h-9 w-full rounded-md border border-[var(--border)] bg-[var(--bg)] px-3 text-[13px] focus:border-[var(--border-strong)] focus:outline-none"
               />
             </div>

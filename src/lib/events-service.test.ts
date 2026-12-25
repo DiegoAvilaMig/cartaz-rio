@@ -17,6 +17,9 @@ const baseEvent = (overrides: Partial<CulturalEvent>): CulturalEvent => ({
   url: 'https://example.com',
   tags: ['petrobras'],
   status: 'confirmado',
+  certeza: 'confirmado',
+  verifiedAt: '2026-12-25T15:00:00.000Z',
+  sponsorshipProofUrl: 'https://example.com',
   source: 'seed',
   ...overrides,
 });
@@ -65,6 +68,44 @@ describe('mergeEvents', () => {
     expect(merged).toHaveLength(1);
     expect(merged[0].source).toBe('manual');
     expect(merged[0].priceInfo).toBe('Gratuito');
+  });
+
+  it('promotes a seed suposicao to confirmado when scraper confirms current edition', () => {
+    const now = new Date('2026-12-25T15:00:00Z');
+    const seed = [
+      baseEvent({
+        id: 'seed-claro-verao',
+        title: 'Claro Verão Rio',
+        venueId: undefined,
+        venueName: 'Ipanema',
+        status: 'temporada-anual',
+        certeza: 'suposicao',
+        assumptionBaseYear: 2025,
+        assumptionNote: 'Estimado pela edição 2025',
+        source: 'seed',
+      }),
+    ];
+    const scraped = [
+      baseEvent({
+        id: 'scraper-claro-verao',
+        title: 'Claro Verão Rio',
+        venueId: undefined,
+        venueName: 'Ipanema',
+        status: 'confirmado',
+        certeza: 'confirmado',
+        verifiedAt: now.toISOString(),
+        sponsorshipProofUrl: 'https://claro.com.br/claro-verao-2027',
+        discoverySource: 'Sopa Cultural',
+        discoverySources: ['Sopa Cultural'],
+        source: 'scraper',
+      }),
+    ];
+
+    const merged = mergeEvents(seed, scraped, [], now);
+    expect(merged).toHaveLength(1);
+    expect(merged[0].certeza).toBe('confirmado');
+    expect(merged[0].assumptionBaseYear).toBeUndefined();
+    expect(merged[0].sponsorshipProofUrl).toBe('https://claro.com.br/claro-verao-2027');
   });
 });
 

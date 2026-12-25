@@ -1,10 +1,12 @@
 'use client';
 
-import { Bookmark } from 'lucide-react';
+import { Bookmark, CheckCircle2, Clock3, HelpCircle } from 'lucide-react';
+import { normalizeEventCertainty } from '@/lib/certainty';
 import { formatEventDateCompact } from '@/lib/format';
 import {
   BRAND_LABELS,
   CATEGORY_LABELS,
+  CERTAINTY_LABELS,
   type CulturalEvent,
 } from '@/types/event';
 
@@ -23,10 +25,15 @@ export function EventRow({
 }: EventRowProps) {
   const dateParts = formatEventDateCompact(event.startDate, event.endDate);
   const isClaro = event.brand === 'claro';
+  const certeza = normalizeEventCertainty(event);
+  const isAssumption = certeza === 'suposicao';
+  const isConfirmed = certeza === 'confirmado';
 
   return (
     <div
-      className="group relative flex items-start gap-4 border-b border-[var(--border)] px-1 py-4 transition-colors hover:bg-[var(--surface-hover)] sm:items-center sm:gap-6 sm:px-2"
+      className={`group relative flex items-start gap-4 border-b border-[var(--border)] px-1 py-4 transition-colors hover:bg-[var(--surface-hover)] sm:items-center sm:gap-6 sm:px-2 ${
+        isAssumption ? 'opacity-80 hover:opacity-100' : ''
+      }`}
     >
       {/* Área clicável da linha */}
       <button
@@ -36,28 +43,84 @@ export function EventRow({
       >
         {/* Coluna de Data (tabular) */}
         <div className="flex shrink-0 items-baseline gap-2 sm:w-28 sm:flex-col sm:gap-0.5 tabular-nums">
-          <span className="text-[13px] font-semibold tracking-[-0.01em] text-[var(--text-primary)] whitespace-nowrap">
+          <span
+            className={`text-[13px] font-semibold tracking-[-0.01em] whitespace-nowrap ${
+              isAssumption ? 'text-[var(--text-secondary)]' : 'text-[var(--text-primary)]'
+            }`}
+          >
             {dateParts.primary}
           </span>
           <span className="text-[12px] text-[var(--text-tertiary)] whitespace-nowrap">
-            {dateParts.secondary}
+            {isAssumption ? `est. · ${dateParts.secondary}` : dateParts.secondary}
           </span>
         </div>
 
         {/* Conteúdo central */}
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
-            <h3 className="text-[15px] font-medium leading-[1.35] text-[var(--text-primary)] group-hover:underline group-hover:underline-offset-4">
+            <h3
+              className={`text-[15px] leading-[1.35] group-hover:underline group-hover:underline-offset-4 ${
+                isConfirmed
+                  ? 'font-semibold text-[var(--text-primary)]'
+                  : isAssumption
+                    ? 'font-normal text-[var(--text-secondary)]'
+                    : 'font-medium text-[var(--text-primary)]'
+              }`}
+            >
               {event.title}
             </h3>
+
+            {/* Badge claro de certeza */}
+            {isConfirmed && (
+              <span
+                className="inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.05em] whitespace-nowrap border"
+                style={{
+                  backgroundColor: 'var(--confirmed-bg)',
+                  color: 'var(--confirmed)',
+                  borderColor: 'var(--confirmed-border)',
+                }}
+              >
+                <CheckCircle2 className="h-2.5 w-2.5" strokeWidth={2.2} />
+                {CERTAINTY_LABELS.confirmado}
+              </span>
+            )}
+
+            {certeza === 'provavel' && (
+              <span
+                className="inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.05em] whitespace-nowrap border"
+                style={{
+                  backgroundColor: 'var(--probable-bg)',
+                  color: 'var(--probable)',
+                  borderColor: 'var(--probable-border)',
+                }}
+                title="Evento na agenda carioca com forte indício de patrocínio em verificação documental"
+              >
+                <Clock3 className="h-2.5 w-2.5" strokeWidth={2.1} />
+                {CERTAINTY_LABELS.provavel}
+              </span>
+            )}
+
+            {isAssumption && (
+              <span
+                className="inline-flex items-center gap-1 rounded border border-dashed px-1.5 py-0.5 text-[10px] font-medium uppercase tracking-[0.05em] whitespace-nowrap"
+                style={{
+                  backgroundColor: 'var(--assumption-bg)',
+                  color: 'var(--assumption)',
+                  borderColor: 'var(--assumption-border)',
+                }}
+                title={
+                  event.assumptionNote ??
+                  'Previsão baseada em edições anteriores; edição atual ainda não confirmada.'
+                }
+              >
+                <HelpCircle className="h-2.5 w-2.5" strokeWidth={2} />
+                Suposição{event.assumptionBaseYear ? ` · base ${event.assumptionBaseYear}` : ''}
+              </span>
+            )}
+
             {event.isNewToday && (
               <span className="rounded px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.06em] bg-[var(--surface)] text-[var(--text-primary)] border border-[var(--border-strong)]">
                 Novo
-              </span>
-            )}
-            {event.status === 'temporada-anual' && (
-              <span className="rounded px-1.5 py-0.5 text-[10px] font-medium uppercase tracking-[0.06em] text-[var(--text-tertiary)] border border-[var(--border)]">
-                Anual
               </span>
             )}
           </div>
@@ -70,6 +133,12 @@ export function EventRow({
               <span className="text-[var(--text-tertiary)] tabular-nums"> · {event.timeLabel}</span>
             ) : null}
           </p>
+
+          {isAssumption && event.assumptionNote && (
+            <p className="mt-1 text-[11px] leading-[1.4] text-[var(--text-tertiary)]">
+              {event.assumptionNote}
+            </p>
+          )}
         </div>
 
         {/* Metadados / Badges à direita */}

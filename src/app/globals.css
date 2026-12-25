@@ -23,6 +23,23 @@
   --petrobras: #008542;
   --petrobras-bg: #ecfdf5;
   --petrobras-text: #047857;
+
+  /* Semantic certainty & sync status tokens (WCAG AA pairs, no indigo/violet) */
+  --confirmed: #047857;
+  --confirmed-bg: #ecfdf5;
+  --confirmed-border: #a7f3d0;
+
+  --probable: #b45309;
+  --probable-bg: #fffbeb;
+  --probable-border: #fde68a;
+
+  --assumption: #52525b;
+  --assumption-bg: #f4f4f5;
+  --assumption-border: #d4d4d8;
+
+  --blocked: #c2410c;
+  --blocked-bg: #fff7ed;
+  --blocked-border: #fed7aa;
 }
 
 * {
@@ -41,6 +58,22 @@ body {
 body {
   margin: 0;
   min-height: 100vh;
+}
+
+button,
+a,
+select,
+input {
+  touch-action: manipulation;
+}
+
+button:focus-visible,
+a:focus-visible,
+select:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--text-primary);
+  outline-offset: 2px;
 }
 
 .tabular-nums {

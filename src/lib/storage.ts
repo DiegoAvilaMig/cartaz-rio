@@ -1,6 +1,6 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
-import type { CulturalEvent, SyncMetadata } from '@/types/event';
+import type { CulturalEvent, SyncMetadata, SyncRunHistoryEntry } from '@/types/event';
 
 export interface SyncCacheFile {
   events: CulturalEvent[];
@@ -9,6 +9,9 @@ export interface SyncCacheFile {
 
 const TMP_SYNC_CACHE_PATH = path.join('/tmp', 'cartaz-rio-synced-cache.json');
 const TMP_CUSTOM_EVENTS_PATH = path.join('/tmp', 'cartaz-rio-custom-events.json');
+const TMP_SYNC_HISTORY_PATH = path.join('/tmp', 'cartaz-rio-sync-history.json');
+
+const MAX_HISTORY_ENTRIES = 30;
 
 export function getDataDir(): string {
   return (
@@ -26,6 +29,10 @@ function getCustomEventsPath(): string {
   return path.join(getDataDir(), 'custom-events.json');
 }
 
+function getSyncHistoryPath(): string {
+  return path.join(getDataDir(), 'sync-history.json');
+}
+
 export function getStorageInfo(): { dataDir: string; persistentVolume: boolean } {
   return {
     dataDir: getDataDir(),
@@ -36,6 +43,7 @@ export function getStorageInfo(): { dataDir: string; persistentVolume: boolean }
 // Cache em memória por instância como fallback
 let memorySyncCache: SyncCacheFile | null = null;
 let memoryCustomEvents: CulturalEvent[] | null = null;
+let memorySyncHistory: SyncRunHistoryEntry[] | null = null;
 
 function isReadOnlyFsError(error: unknown): boolean {
   if (!(error instanceof Error)) return false;
@@ -92,6 +100,28 @@ export async function readSyncCache(): Promise<SyncCacheFile | null> {
 export async function writeSyncCache(cache: SyncCacheFile): Promise<boolean> {
   memorySyncCache = cache;
   return writeJsonFile(getSyncCachePath(), TMP_SYNC_CACHE_PATH, cache);
+}
+
+export async function readSyncHistory(): Promise<SyncRunHistoryEntry[]> {
+  const fromDisk = await readJsonFile<SyncRunHistoryEntry[]>(
+    getSyncHistoryPath(),
+    TMP_SYNC_HISTORY_PATH,
+  );
+  if (Array.isArray(fromDisk)) {
+    memorySyncHistory = fromDisk;
+    return fromDisk;
+  }
+  return memorySyncHistory ?? [];
+}
+
+export async function appendSyncHistory(
+  entry: SyncRunHistoryEntry,
+): Promise<SyncRunHistoryEntry[]> {
+  const current = await readSyncHistory();
+  const next = [entry, ...current].slice(0, MAX_HISTORY_ENTRIES);
+  memorySyncHistory = next;
+  await writeJsonFile(getSyncHistoryPath(), TMP_SYNC_HISTORY_PATH, next);
+  return next;
 }
 
 export async function readCustomEvents(): Promise<CulturalEvent[]> {

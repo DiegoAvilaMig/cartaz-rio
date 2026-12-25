@@ -10,7 +10,7 @@ import {
   decodeEntities,
   fetchWithTimeout,
   inferCategory,
-  inferRegionFromText,
+  inferVenueAndNeighborhoodFromText,
   JSON_HEADERS,
   slugify,
 } from './types';
@@ -22,7 +22,7 @@ export interface RssItem {
   description: string;
 }
 
-export async function fetchGoogleNewsRss(query: string, timeoutMs = 7000): Promise<RssItem[]> {
+export async function fetchGoogleNewsRss(query: string, timeoutMs = 10000): Promise<RssItem[]> {
   const url = `https://news.google.com/rss/search?q=${encodeURIComponent(query)}&hl=pt-BR&gl=BR&ceid=BR:pt-419`;
   const res = await fetchWithTimeout(
     url,
@@ -42,7 +42,13 @@ export async function fetchGoogleNewsRss(query: string, timeoutMs = 7000): Promi
     const extract = (tag: string) => {
       const match = block.match(new RegExp(`<${tag}[^>]*>([\\s\\S]*?)</${tag}>`));
       if (!match) return '';
-      return decodeEntities(match[1].replace(/<!\[CDATA\[|\]\]>/g, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim());
+      return decodeEntities(
+        match[1]
+          .replace(/<!\[CDATA\[|\]\]>/g, '')
+          .replace(/<[^>]+>/g, ' ')
+          .replace(/\s+/g, ' ')
+          .trim(),
+      );
     };
     const title = extract('title').replace(/\s+-\s+.{2,35}$/, '').trim();
     const link = extract('link');
@@ -57,10 +63,10 @@ export async function fetchGoogleNewsRss(query: string, timeoutMs = 7000): Promi
 }
 
 const CORPORATE_NOISE =
-  /\b(acoes?|b3|ibovespa|dividendos?|balanco|lucro|prejuizo|trimestre|petroleo|barril|brent|refinaria|plataforma|lula|bolsonaro|governo|greve|demissao|protesto|sindicato|operadora|banda larga|fibra|5g|anatel|planos? de celular|roaming|fatura|reclamacao|procon)\b/;
+  /\b(acoes?|b3|ibovespa|dividendos?|balanco|lucro|prejuizo|trimestre|petroleo|barril|brent|refinaria|plataforma|lula|bolsonaro|governo|greve|demissao|protesto|sindicato|operadora|banda larga|fibra|5g|anatel|planos? de celular|roaming|fatura|reclamacao|procon|lubrax|camisa do flamengo|manto do mengao|futebol|brasileirao|libertadores)\b/;
 
 const CULTURAL_SIGNAL =
-  /\b(show|festival|festa|teatro|espetaculo|peca|musical|concerto|orquestra|samba|bossa|mpb|rock|bloco|carnaval|exposicao|mostra|cinema|filme|museu|galeria|rio open|rio2c|web summit|gastronomia|edital|selecao|cultural|ingresso|pre-venda|palco|turne|apresenta|temporada)\b/;
+  /\b(show|festival|festa|teatro|espetaculo|peca|musical|concerto|orquestra|samba|bossa|mpb|rock|bloco|carnaval|exposicao|mostra|cinema|filme|museu|galeria|rio open|rio2c|web summit|gastronomia|edital|selecao|cultural|ingresso|pre-venda|palco|turne|apresenta|temporada|casabloco|baianasystem)\b/;
 
 export function rssItemsToEvents(options: {
   items: RssItem[];
@@ -74,7 +80,7 @@ export function rssItemsToEvents(options: {
   const now = new Date();
   const nowISO = now.toISOString();
   const maxAgeMs = (options.maxAgeDays ?? 210) * 24 * 60 * 60 * 1000;
-  const minEventDate = new Date(now.getTime() - 21 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
+  const minEventDate = new Date(now.getTime() - 2 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
 
   const events: CulturalEvent[] = [];
   const seen = new Set<string>();
@@ -85,7 +91,10 @@ export function rssItemsToEvents(options: {
     const combined = `${item.title} ${item.description}`;
     const norm = normalizeForMatch(combined);
 
-    if (CORPORATE_NOISE.test(norm) && !/\b(festival|show|teatro|espetaculo|rio open|selecao petrobras cultural)\b/.test(norm)) {
+    if (
+      CORPORATE_NOISE.test(norm) &&
+      !/\b(festival|show|teatro|espetaculo|rio open|selecao petrobras cultural|casabloco)\b/.test(norm)
+    ) {
       continue;
     }
     if (!CULTURAL_SIGNAL.test(norm)) continue;
@@ -106,9 +115,11 @@ export function rssItemsToEvents(options: {
     if (!brandMatch) continue;
 
     const pubRef = !Number.isNaN(pubTs) ? new Date(pubTs) : now;
-    const parsed =
+    const explicitDate =
       parseBrazilianDateRange(item.title, pubRef) ??
-      parseBrazilianDateRange(item.description, pubRef) ??
+      parseBrazilianDateRange(item.description, pubRef);
+    const parsed =
+      explicitDate ??
       (!Number.isNaN(pubTs) ? parseBrazilianDateRange(pubRef.toISOString().slice(0, 10), now) : null);
     if (!parsed) continue;
 
@@ -120,7 +131,9 @@ export function rssItemsToEvents(options: {
     if (seen.has(key)) continue;
     seen.add(key);
 
-    const region = venue?.region ?? inferRegionFromText(combined);
+    const inferredLocation = inferVenueAndNeighborhoodFromText(combined);
+    const certainty =
+      explicitDate && brandMatch.confidence === 'alta' ? 'confirmado' : 'provavel';
 
     events.push({
       id: `scraper-${options.sourceId}-${slugify(titleClean).slice(0, 32)}-${parsed.startDate}`,
@@ -129,9 +142,9 @@ export function rssItemsToEvents(options: {
       sponsorshipType: venue ? 'fixo' : 'pontual',
       category: inferCategory(combined, 'festival'),
       ...(venue ? { venueId: venue.id } : {}),
-      venueName: venue?.name ?? 'Rio de Janeiro (consulte matéria)',
-      neighborhood: venue?.neighborhood ?? 'Rio de Janeiro',
-      region: region === 'outra' ? 'centro-lapa' : region,
+      venueName: venue?.name ?? inferredLocation.venueName,
+      neighborhood: venue?.neighborhood ?? inferredLocation.neighborhood,
+      region: venue?.region ?? (inferredLocation.region === 'outra' ? 'centro-lapa' : inferredLocation.region),
       startDate: parsed.startDate,
       ...(parsed.endDate ? { endDate: parsed.endDate } : {}),
       priceInfo:
@@ -143,16 +156,20 @@ export function rssItemsToEvents(options: {
           ? item.description.slice(0, 280)
           : `Evento identificado via ${options.discoverySource}.`,
       url: item.link,
+      sponsorshipProofUrl: item.link,
       tags: [brandMatch.brand, slugify(options.discoverySource)],
       status: 'confirmado',
+      certeza: certainty,
+      verifiedAt: nowISO,
       source: 'scraper',
       scrapedAt: nowISO,
       discoverySource: options.discoverySource,
+      discoverySources: [options.discoverySource],
       sponsorshipEvidence: brandMatch.evidence,
       confidence: brandMatch.confidence,
     });
 
-    if (events.length >= (options.maxItems ?? 12)) break;
+    if (events.length >= (options.maxItems ?? 16)) break;
   }
 
   return { events, checkedCount: options.items.length };

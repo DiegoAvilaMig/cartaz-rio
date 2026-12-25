@@ -4,25 +4,44 @@ import type {
   EventCategory,
   SyncSourceGroup,
   SyncSourceReport,
+  SyncSourceStatus,
 } from '@/types/event';
 
 export interface RouanetProjectEntry {
   pronac: string;
   nome: string;
+  coreName: string;
   normalizedTokens: string[];
   brand: Brand;
   valorCaptado: number;
   municipio: string;
+  dataInicio?: string;
+  dataTermino?: string;
+  dataRecibo?: string;
+  doador?: string;
+}
+
+export interface SpcProjectEntry {
+  id: string;
+  title: string;
+  proponente: string;
+  coreName: string;
+  normalizedTokens: string[];
+  modality: string;
+  segmento: string;
+  proofUrl: string;
 }
 
 export interface ScraperContext {
   rouanetIndex: RouanetProjectEntry[];
+  spcIndex: SpcProjectEntry[];
 }
 
 export interface ScraperResult {
   events: CulturalEvent[];
   report: SyncSourceReport;
   rouanetIndex?: RouanetProjectEntry[];
+  spcIndex?: SpcProjectEntry[];
 }
 
 export interface ScraperAdapter {
@@ -30,6 +49,8 @@ export interface ScraperAdapter {
   name: string;
   brand: Brand | 'ambas';
   group: SyncSourceGroup;
+  method: string;
+  windowDays: number;
   run: (context?: ScraperContext) => Promise<ScraperResult>;
 }
 
@@ -83,13 +104,13 @@ export function inferCategory(text: string, fallback: EventCategory = 'show'): E
   if (/(orquestra|sinfonic|concerto|recital|opera|ballet|bale|piano|camara)/.test(lower)) {
     return 'musica-classica';
   }
-  if (/(exposicao|mostra|cinemateca|cinema|filme|galeria|museu|instalacao|acervo|biblioteca)/.test(lower)) {
+  if (/(exposicao|mostra|cinemateca|cinema|filme|galeria|museu|instalacao|acervo|biblioteca|literat)/.test(lower)) {
     return 'exposicao-cinema';
   }
-  if (/(festival|feijoada|bloco|carnaval|festa|baile|reveillon|super sabados|gastronomia|verao|bossa)/.test(lower)) {
+  if (/(festival|feijoada|bloco|carnaval|festa|baile|reveillon|super sabados|gastronomia|verao|bossa|casabloco)/.test(lower)) {
     return 'festival';
   }
-  if (/(esporte|tenis|rio open|summit|rio2c|conferencia|tecnologia|startup)/.test(lower)) {
+  if (/(esporte|tenis|rio open|summit|rio2c|conferencia|tecnologia|startup|hacktudo|games?)/.test(lower)) {
     return 'esporte-tech';
   }
   if (/(teatro|peca|espetaculo|monologo|comedia|stand-up|standup|drama|musical|infantojuvenil|infantil|danca)/.test(lower)) {
@@ -110,16 +131,64 @@ export function inferRegionFromText(text: string): 'centro-lapa' | 'zona-sul' | 
     return 'barra-oeste';
   }
   if (
-    /(copacabana|ipanema|leblon|botafogo|flamengo|laranjeiras|gavea|jockey|lagoa|urca|humaita|catete|cosme velho|arpoador|jardim botanico)/.test(
+    /(copacabana|ipanema|leblon|botafogo|flamengo|laranjeiras|gavea|jockey|lagoa|urca|humaita|catete|cosme velho|arpoador|jardim botanico|vidigal)/.test(
       lower,
     )
   ) {
     return 'zona-sul';
   }
-  if (/(centro|lapa|cinelandia|gloria|marina da gloria|saude|gamboa|caju|praca maua|santa teresa|maracana|tijuca|fundicao|circo voador)/.test(lower)) {
+  if (/(centro|lapa|cinelandia|gloria|marina da gloria|saude|gamboa|caju|praca maua|santa teresa|maracana|tijuca|fundicao|circo voador|oswaldo cruz|madureira)/.test(lower)) {
     return 'centro-lapa';
   }
   return 'outra';
+}
+
+export function inferVenueAndNeighborhoodFromText(text: string): {
+  venueName: string;
+  neighborhood: string;
+  region: 'centro-lapa' | 'zona-sul' | 'barra-oeste' | 'outra';
+} {
+  const lower = text
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '');
+
+  const knownVenues: Array<{ re: RegExp; venueName: string; neighborhood: string; region: 'centro-lapa' | 'zona-sul' | 'barra-oeste' }> = [
+    { re: /\bjockey club\b|\bhipodromo da gavea\b/, venueName: 'Jockey Club Brasileiro', neighborhood: 'Gávea', region: 'zona-sul' },
+    { re: /\bmarina da gloria\b/, venueName: 'Marina da Glória', neighborhood: 'Glória', region: 'centro-lapa' },
+    { re: /\bfundicao progresso\b/, venueName: 'Fundição Progresso', neighborhood: 'Lapa', region: 'centro-lapa' },
+    { re: /\bcirco voador\b/, venueName: 'Circo Voador', neighborhood: 'Lapa', region: 'centro-lapa' },
+    { re: /\bcidade das artes\b/, venueName: 'Cidade das Artes', neighborhood: 'Barra da Tijuca', region: 'barra-oeste' },
+    { re: /\briocentro\b/, venueName: 'Riocentro', neighborhood: 'Barra da Tijuca', region: 'barra-oeste' },
+    { re: /\bvivo rio\b/, venueName: 'Vivo Rio', neighborhood: 'Parque do Flamengo', region: 'zona-sul' },
+    { re: /\bfarmasi arena\b/, venueName: 'Farmasi Arena', neighborhood: 'Barra da Tijuca', region: 'barra-oeste' },
+    { re: /\bqualistage\b/, venueName: 'Qualistage', neighborhood: 'Barra da Tijuca', region: 'barra-oeste' },
+    { re: /\bmuseu do amanha\b/, venueName: 'Museu do Amanhã', neighborhood: 'Praça Mauá (Centro)', region: 'centro-lapa' },
+    { re: /\bmaracana\b/, venueName: 'Estádio do Maracanã', neighborhood: 'Maracanã', region: 'centro-lapa' },
+    { re: /\bpraia de copacabana\b/, venueName: 'Praia de Copacabana', neighborhood: 'Copacabana', region: 'zona-sul' },
+    { re: /\bpraia de ipanema\b/, venueName: 'Praia de Ipanema', neighborhood: 'Ipanema', region: 'zona-sul' },
+    { re: /\bccbb\b/, venueName: 'CCBB Rio de Janeiro', neighborhood: 'Centro', region: 'centro-lapa' },
+    { re: /\bvidigal\b|\bnos do morro\b/, venueName: 'Vidigal / Rio de Janeiro', neighborhood: 'Vidigal', region: 'zona-sul' },
+    { re: /\boswaldo cruz\b|\btrem do samba\b/, venueName: 'Central do Brasil / Oswaldo Cruz', neighborhood: 'Centro / Oswaldo Cruz', region: 'centro-lapa' },
+  ];
+
+  for (const v of knownVenues) {
+    if (v.re.test(lower)) {
+      return { venueName: v.venueName, neighborhood: v.neighborhood, region: v.region };
+    }
+  }
+
+  const region = inferRegionFromText(text);
+  return {
+    venueName: 'Rio de Janeiro',
+    neighborhood:
+      region === 'zona-sul'
+        ? 'Zona Sul'
+        : region === 'barra-oeste'
+          ? 'Barra da Tijuca'
+          : 'Centro / Rio de Janeiro',
+    region: region === 'outra' ? 'centro-lapa' : region,
+  };
 }
 
 export function slugify(text: string): string {
@@ -132,10 +201,33 @@ export function slugify(text: string): string {
     .slice(0, 64);
 }
 
+export function detectWafBlock(status: number, bodySnippet = ''): string | null {
+  const lower = bodySnippet.toLowerCase();
+  if (status === 429 && lower.includes('vercel security checkpoint')) {
+    return 'Bloqueado por Vercel Security Checkpoint (HTTP 429)';
+  }
+  if (status === 429) {
+    return 'Rate limit / bloqueio temporário (HTTP 429)';
+  }
+  if (
+    status === 403 &&
+    (lower.includes('cloudflare') ||
+      lower.includes('just a moment') ||
+      lower.includes('cf-challenge') ||
+      lower.includes('attention required'))
+  ) {
+    return 'Bloqueado por Cloudflare WAF (HTTP 403)';
+  }
+  if (status === 403) {
+    return 'Acesso bloqueado pelo servidor / geo-bloqueio (HTTP 403)';
+  }
+  return null;
+}
+
 export async function fetchWithTimeout(
   url: string,
   headers: Record<string, string>,
-  timeoutMs = 7000,
+  timeoutMs = 12000,
 ): Promise<Response> {
   return fetch(url, {
     headers,
@@ -165,26 +257,68 @@ export async function mapWithConcurrency<T, R>(
   return results;
 }
 
+export interface BuildReportOptions {
+  sourceId: string;
+  sourceName: string;
+  brand: Brand | 'ambas';
+  group: SyncSourceGroup;
+  startedAt: number;
+  events: CulturalEvent[];
+  method?: string;
+  windowDays?: number;
+  statusOverride?: SyncSourceStatus;
+  httpStatus?: number;
+  errorMessage?: string;
+  checkedCount?: number;
+  subSourceNotes?: string[];
+}
+
 export function buildReport(
-  sourceId: string,
-  sourceName: string,
-  brand: Brand | 'ambas',
-  group: SyncSourceGroup,
-  startedAt: number,
-  events: CulturalEvent[],
+  sourceIdOrOptions: string | BuildReportOptions,
+  sourceName?: string,
+  brand?: Brand | 'ambas',
+  group?: SyncSourceGroup,
+  startedAt?: number,
+  events?: CulturalEvent[],
   errorMessage?: string,
   checkedCount?: number,
 ): SyncSourceReport {
+  if (typeof sourceIdOrOptions === 'object') {
+    const o = sourceIdOrOptions;
+    const status: SyncSourceStatus =
+      o.statusOverride ??
+      (o.errorMessage ? 'error' : o.events.length > 0 ? 'ok' : 'empty');
+    return {
+      sourceId: o.sourceId,
+      sourceName: o.sourceName,
+      brand: o.brand,
+      group: o.group,
+      status,
+      ...(o.method ? { method: o.method } : {}),
+      ...(typeof o.windowDays === 'number' ? { windowDays: o.windowDays } : {}),
+      ...(typeof o.httpStatus === 'number' ? { httpStatus: o.httpStatus } : {}),
+      ...(typeof o.checkedCount === 'number' ? { checkedCount: o.checkedCount } : {}),
+      foundCount: o.events.length,
+      addedCount: 0,
+      ...(o.errorMessage ? { errorMessage: o.errorMessage } : {}),
+      ...(o.subSourceNotes && o.subSourceNotes.length > 0
+        ? { subSourceNotes: o.subSourceNotes }
+        : {}),
+      durationMs: Date.now() - o.startedAt,
+    };
+  }
+
+  const evList = events ?? [];
   return {
-    sourceId,
-    sourceName,
-    brand,
-    group,
-    status: errorMessage ? 'error' : events.length > 0 ? 'ok' : 'empty',
+    sourceId: sourceIdOrOptions,
+    sourceName: sourceName ?? sourceIdOrOptions,
+    brand: brand ?? 'ambas',
+    group: group ?? 'espacos-fixos',
+    status: errorMessage ? 'error' : evList.length > 0 ? 'ok' : 'empty',
     ...(typeof checkedCount === 'number' ? { checkedCount } : {}),
-    foundCount: events.length,
+    foundCount: evList.length,
     addedCount: 0,
     ...(errorMessage ? { errorMessage } : {}),
-    durationMs: Date.now() - startedAt,
+    durationMs: Date.now() - (startedAt ?? Date.now()),
   };
 }

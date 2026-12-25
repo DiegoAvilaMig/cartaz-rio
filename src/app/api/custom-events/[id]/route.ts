@@ -23,6 +23,7 @@ export async function PUT(
     const input = parsed.data;
     const current = await readCustomEvents();
     const existing = current.find((e) => e.id === id);
+    const nowISO = new Date().toISOString();
 
     const updated: CulturalEvent = {
       id,
@@ -41,10 +42,19 @@ export async function PUT(
       ...(input.priceInfo ? { priceInfo: input.priceInfo } : {}),
       description: input.description,
       url: input.url,
+      sponsorshipProofUrl: input.sponsorshipProofUrl || input.url,
+      sponsorshipEvidence:
+        input.sponsorshipEvidence ||
+        existing?.sponsorshipEvidence ||
+        'Adicionado manualmente pelo usuário com link de referência.',
       tags: input.tags.length > 0 ? input.tags : [input.brand, input.category],
       status: input.status,
+      certeza: input.certeza,
+      verifiedAt: nowISO,
+      discoverySource: 'Cadastro manual',
+      discoverySources: ['Cadastro manual'],
       source: 'manual',
-      discoveredAt: existing?.discoveredAt ?? new Date().toISOString(),
+      discoveredAt: existing?.discoveredAt ?? nowISO,
     };
 
     const next = existing

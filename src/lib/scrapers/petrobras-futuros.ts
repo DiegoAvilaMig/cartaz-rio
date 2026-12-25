@@ -6,12 +6,14 @@ export const petrobrasFuturosScraper: ScraperAdapter = {
   name: 'Petrobras Futuros',
   brand: 'petrobras',
   group: 'espacos-fixos',
+  method: 'WP-JSON',
+  windowDays: 120,
   async run() {
     const startedAt = Date.now();
     try {
-      const events = await scrapeWpJson({
+      const { events, checkedCount } = await scrapeWpJson({
         sourceId: 'petrobras-futuros',
-        endpoint: 'https://petrobrasfuturos.com.br/wp-json/wp/v2/programacao?per_page=15',
+        endpoint: 'https://petrobrasfuturos.com.br/wp-json/wp/v2/programacao?per_page=30',
         venueId: 'petrobras-futuros',
         venueName: 'Petrobras Futuros – Arte e Tecnologia',
         brand: 'petrobras',
@@ -28,20 +30,32 @@ export const petrobrasFuturosScraper: ScraperAdapter = {
       });
       return {
         events,
-        report: buildReport(this.id, this.name, this.brand, this.group, startedAt, events),
+        report: buildReport({
+          sourceId: this.id,
+          sourceName: this.name,
+          brand: this.brand,
+          group: this.group,
+          method: this.method,
+          windowDays: this.windowDays,
+          startedAt,
+          events,
+          checkedCount,
+        }),
       };
     } catch (error) {
       return {
         events: [],
-        report: buildReport(
-          this.id,
-          this.name,
-          this.brand,
-          this.group,
+        report: buildReport({
+          sourceId: this.id,
+          sourceName: this.name,
+          brand: this.brand,
+          group: this.group,
+          method: this.method,
+          windowDays: this.windowDays,
           startedAt,
-          [],
-          error instanceof Error ? error.message : 'Erro ao coletar Petrobras Futuros',
-        ),
+          events: [],
+          errorMessage: error instanceof Error ? error.message : 'Erro ao coletar Petrobras Futuros',
+        }),
       };
     }
   },

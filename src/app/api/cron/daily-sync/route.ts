@@ -30,10 +30,14 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({
       ok: true,
       syncedAt: syncMeta.lastSyncAt,
+      totalChecked: syncMeta.totalChecked ?? 0,
       totalScraped: syncMeta.totalScraped,
       newEventsCount: syncMeta.newEventsCount,
+      promotedCount: syncMeta.promotedCount ?? 0,
+      promotedTitles: syncMeta.promotedTitles ?? [],
       totalCatalog: events.length,
       sources: syncMeta.sources,
+      historyCount: syncMeta.history?.length ?? 0,
     });
   } catch (error) {
     return NextResponse.json(

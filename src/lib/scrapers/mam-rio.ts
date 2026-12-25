@@ -6,12 +6,14 @@ export const mamRioScraper: ScraperAdapter = {
   name: 'MAM Rio – Espaço Petrobras',
   brand: 'petrobras',
   group: 'espacos-fixos',
+  method: 'WP-JSON',
+  windowDays: 120,
   async run() {
     const startedAt = Date.now();
     try {
-      const events = await scrapeWpJson({
+      const { events, checkedCount } = await scrapeWpJson({
         sourceId: 'mam-rio',
-        endpoint: 'https://mam.rio/wp-json/wp/v2/posts?per_page=15',
+        endpoint: 'https://mam.rio/wp-json/wp/v2/posts?per_page=30',
         venueId: 'mam-rio',
         venueName: 'MAM Rio – Espaço Petrobras',
         brand: 'petrobras',
@@ -37,20 +39,32 @@ export const mamRioScraper: ScraperAdapter = {
       });
       return {
         events,
-        report: buildReport(this.id, this.name, this.brand, this.group, startedAt, events),
+        report: buildReport({
+          sourceId: this.id,
+          sourceName: this.name,
+          brand: this.brand,
+          group: this.group,
+          method: this.method,
+          windowDays: this.windowDays,
+          startedAt,
+          events,
+          checkedCount,
+        }),
       };
     } catch (error) {
       return {
         events: [],
-        report: buildReport(
-          this.id,
-          this.name,
-          this.brand,
-          this.group,
+        report: buildReport({
+          sourceId: this.id,
+          sourceName: this.name,
+          brand: this.brand,
+          group: this.group,
+          method: this.method,
+          windowDays: this.windowDays,
           startedAt,
-          [],
-          error instanceof Error ? error.message : 'Erro ao coletar MAM Rio',
-        ),
+          events: [],
+          errorMessage: error instanceof Error ? error.message : 'Erro ao coletar MAM Rio',
+        }),
       };
     }
   },
