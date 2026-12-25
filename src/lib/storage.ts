@@ -10,6 +10,7 @@ export interface SyncCacheFile {
 const TMP_SYNC_CACHE_PATH = path.join('/tmp', 'cartaz-rio-synced-cache.json');
 const TMP_CUSTOM_EVENTS_PATH = path.join('/tmp', 'cartaz-rio-custom-events.json');
 const TMP_SYNC_HISTORY_PATH = path.join('/tmp', 'cartaz-rio-sync-history.json');
+const TMP_SALIC_INDEX_PATH = path.join('/tmp', 'cartaz-rio-salic-index.json');
 
 const MAX_HISTORY_ENTRIES = 30;
 
@@ -31,6 +32,10 @@ function getCustomEventsPath(): string {
 
 function getSyncHistoryPath(): string {
   return path.join(getDataDir(), 'sync-history.json');
+}
+
+function getSalicIndexPath(): string {
+  return path.join(getDataDir(), 'salic-index-cache.json');
 }
 
 export function getStorageInfo(): { dataDir: string; persistentVolume: boolean } {
@@ -139,4 +144,17 @@ export async function readCustomEvents(): Promise<CulturalEvent[]> {
 export async function writeCustomEvents(events: CulturalEvent[]): Promise<boolean> {
   memoryCustomEvents = events;
   return writeJsonFile(getCustomEventsPath(), TMP_CUSTOM_EVENTS_PATH, events);
+}
+
+export interface PersistedSalicIndex {
+  exportedAt: string;
+  entries: unknown[];
+}
+
+export async function readSalicIndexCache(): Promise<PersistedSalicIndex | null> {
+  return readJsonFile<PersistedSalicIndex>(getSalicIndexPath(), TMP_SALIC_INDEX_PATH);
+}
+
+export async function writeSalicIndexCache(data: PersistedSalicIndex): Promise<boolean> {
+  return writeJsonFile(getSalicIndexPath(), TMP_SALIC_INDEX_PATH, data);
 }

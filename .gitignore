@@ -21,6 +21,7 @@ next-env.d.ts
 /data/synced-cache.json
 /data/custom-events.json
 /data/sync-history.json
+/data/salic-index-cache.json
 
 # local agent checkpoints
 /.agents/

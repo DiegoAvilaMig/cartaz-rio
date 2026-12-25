@@ -16,6 +16,7 @@ export interface SponsorshipMatch {
   confidence: 'alta' | 'media';
   certeza: EventCertainty;
   proofUrl?: string;
+  ticketUrl?: string;
   venue?: Venue;
   pronac?: string;
   corroboratingSources?: string[];
@@ -392,8 +393,11 @@ export function isRioDeJaneiroEvent(rawText: string): boolean {
 
 const officialSiteCache = new Map<
   string,
-  { brand: Brand; proofUrl: string; evidence: string } | null
+  { brand: Brand; proofUrl: string; evidence: string; ticketUrl?: string } | null
 >();
+
+const OFFICIAL_TICKETING_RE =
+  /https?:\/\/(?:www\.)?(?:shotgun\.live|sympla\.com\.br|bileto\.sympla\.com\.br|uhuu\.com|eventim\.com\.br|ingresse\.com|ticketmaster\.com\.br)[^\s"'<>)]+/i;
 
 /**
  * Verifica patrocínio da edição atual no site oficial do evento/festival (genérico, sem hardcode).
@@ -404,7 +408,7 @@ export async function verifyOfficialSiteSponsorship(options: {
   coreName?: string;
   candidateUrls?: string[];
   expectedBrand?: Brand;
-}): Promise<{ brand: Brand; proofUrl: string; evidence: string } | null> {
+}): Promise<{ brand: Brand; proofUrl: string; evidence: string; ticketUrl?: string } | null> {
   const urlsToTry: string[] = [];
 
   for (const rawUrl of options.candidateUrls ?? []) {
@@ -442,9 +446,11 @@ export async function verifyOfficialSiteSponsorship(options: {
       const text = stripHtml(html).slice(0, 12000);
       const hit = detectBrandSponsorshipInText(text);
       if (hit && hit.confidence === 'alta') {
+        const ticketMatch = html.match(OFFICIAL_TICKETING_RE);
         const result = {
           brand: hit.brand,
           proofUrl: res.url || url,
+          ...(ticketMatch ? { ticketUrl: ticketMatch[0].replace(/[.,;!?]+$/, '') } : {}),
           evidence: `Confirmado no site oficial (${new URL(res.url || url).hostname}): ${hit.evidence}`,
         };
         officialSiteCache.set(url, result);
@@ -609,6 +615,7 @@ export async function verifyEventSponsorship(options: {
           confidence: 'alta',
           certeza: 'confirmado',
           proofUrl: officialCheck.proofUrl,
+          ...(officialCheck.ticketUrl ? { ticketUrl: officialCheck.ticketUrl } : {}),
           pronac: project.pronac,
           corroboratingSources: ['Lei Rouanet (SALIC)', `Site oficial (${new URL(officialCheck.proofUrl).hostname})`],
         };

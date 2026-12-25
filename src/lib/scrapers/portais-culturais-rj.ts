@@ -266,6 +266,7 @@ export const portaisCulturaisRjScraper: ScraperAdapter = {
           confidence: 'alta' | 'media';
           certeza: 'confirmado' | 'provavel' | 'suposicao';
           proofUrl?: string;
+          ticketUrl?: string;
           venue?: ReturnType<typeof matchFixedVenue> extends infer V ? Exclude<V, null> : never;
           pronac?: string;
           corroboratingSources: string[];
@@ -304,6 +305,7 @@ export const portaisCulturaisRjScraper: ScraperAdapter = {
               confidence: verified.confidence,
               certeza: explicitDate ? verified.certeza : 'provavel',
               proofUrl: verified.proofUrl ?? item.link,
+              ticketUrl: verified.ticketUrl,
               venue: verified.venue,
               pronac: verified.pronac,
               corroboratingSources: verified.corroboratingSources ?? [],
@@ -344,10 +346,10 @@ export const portaisCulturaisRjScraper: ScraperAdapter = {
 
         const articleUrl =
           item.link && item.link.startsWith('http') ? item.link : 'https://sopacultural.com/';
-        // Se a matéria traz link direto de bilheteria (ex.: Shotgun, Sympla, Uhuu), prioriza para o botão de ingressos
-        const bestTicketUrl = ticketUrls[0] ?? articleUrl;
+        // Se a matéria ou site oficial traz link direto de bilheteria (ex.: Shotgun, Sympla, Uhuu), prioriza para o botão de ingressos
+        const bestTicketUrl = ticketUrls[0] ?? sponsor.ticketUrl ?? articleUrl;
         const ticketPriceLabel =
-          (ticketUrls[0] ? inferTicketPlatformLabel(ticketUrls[0]) : null) ??
+          (bestTicketUrl !== articleUrl ? inferTicketPlatformLabel(bestTicketUrl) : null) ??
           'Consulte ingressos e programação no link oficial';
 
         // Constrói descrição informativa preservando atrações citadas no corpo (ex.: programação/lineup)
@@ -361,8 +363,12 @@ export const portaisCulturaisRjScraper: ScraperAdapter = {
         }
 
         const extraTags: string[] = [sponsor.brand, slugify(portal)];
-        if (ticketUrls.some((u) => /shotgun\.live/i.test(u))) extraTags.push('shotgun');
-        if (ticketUrls.some((u) => /sympla\.com\.br/i.test(u))) extraTags.push('sympla');
+        if (ticketUrls.some((u) => /shotgun\.live/i.test(u)) || /shotgun\.live/i.test(bestTicketUrl)) {
+          extraTags.push('shotgun');
+        }
+        if (ticketUrls.some((u) => /sympla\.com\.br/i.test(u)) || /sympla\.com\.br/i.test(bestTicketUrl)) {
+          extraTags.push('sympla');
+        }
         if (sponsor.pronac) extraTags.push(`pronac ${sponsor.pronac}`);
 
         const discoverySources = Array.from(

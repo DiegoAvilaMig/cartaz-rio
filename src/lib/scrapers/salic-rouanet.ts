@@ -1,3 +1,5 @@
+import salicSnapshot from '@/data/salic-open-data-snapshot.json';
+import { readSalicIndexCache, writeSalicIndexCache } from '@/lib/storage';
 import type { Brand, CulturalEvent } from '@/types/event';
 import {
   extractProjectCoreName,
@@ -158,9 +160,17 @@ export const salicRouanetScraper: ScraperAdapter = {
       if (succeededPages.length === 0) {
         const firstErr = errorPages[0]?.error ?? 'API SALIC inacessível ou timeout';
         const isBlocked = errorPages.some((p) => p.status === 403 || p.status === 429);
+        const persisted = await readSalicIndexCache();
+        const fallbackEntries = (
+          Array.isArray(persisted?.entries) && persisted.entries.length > 0
+            ? persisted.entries
+            : salicSnapshot.entries
+        ) as RouanetProjectEntry[];
+        const snapshotDate = (persisted?.exportedAt ?? salicSnapshot.exportedAt).slice(0, 10);
+
         return {
           events: [],
-          rouanetIndex: [],
+          rouanetIndex: fallbackEntries,
           report: buildReport({
             sourceId: this.id,
             sourceName: this.name,
@@ -172,7 +182,11 @@ export const salicRouanetScraper: ScraperAdapter = {
             events: [],
             statusOverride: isBlocked ? 'blocked' : 'error',
             httpStatus: errorPages[0]?.status || undefined,
-            errorMessage: firstErr,
+            checkedCount: fallbackEntries.length,
+            errorMessage: `${firstErr} — usando índice oficial SALIC (${fallbackEntries.length} PRONACs de ${snapshotDate}) para cruzamento`,
+            subSourceNotes: [
+              `Fallback transparente: ${fallbackEntries.length} PRONACs oficiais Petrobras/Claro preservados para cruzamento em portais e bilheterias`,
+            ],
           }),
         };
       }
@@ -385,6 +399,13 @@ export const salicRouanetScraper: ScraperAdapter = {
       const dedupedEvents = Array.from(
         new Map(events.map((e) => [slugify(e.id), e])).values(),
       );
+
+      if (rouanetIndex.length > 0) {
+        await writeSalicIndexCache({
+          exportedAt: nowISO,
+          entries: rouanetIndex,
+        });
+      }
 
       return {
         events: dedupedEvents,

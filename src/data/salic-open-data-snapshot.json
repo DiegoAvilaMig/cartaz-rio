@@ -1,0 +1,3943 @@
+{
+  "exportedAt": "2026-12-25T22:44:12.532Z",
+  "source": "https://api.salic.cultura.gov.br/api/v1/incentivadores/{33000167000101,40432544000147}/doacoes",
+  "entries": [
+    {
+      "pronac": "2516009",
+      "nome": "Circuito Estação de Cinemas",
+      "coreName": "circuito estacao de cinemas",
+      "normalizedTokens": [
+        "estacao",
+        "cinemas"
+      ],
+      "brand": "claro",
+      "valorCaptado": 1426877.5,
+      "municipio": "Rio de Janeiro",
+      "dataInicio": "2026-08-01",
+      "dataTermino": "2027-06-30",
+      "dataRecibo": "2026-05-29",
+      "doador": "Claro S/A"
+    },
+    {
+      "pronac": "2310569",
+      "nome": "SBORNIA 40 ANOS - CIRCULAÇÃO NACIONAL",
+      "coreName": "sbornia 40 anos",
+      "normalizedTokens": [
+        "sbornia",
+        "nacional"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 710650.3200000001,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-06-11",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "234419",
+      "nome": "GRUPO CORPO 2024/2025 - PLANO BIANUAL",
+      "coreName": "grupo corpo",
+      "normalizedTokens": [
+        "grupo",
+        "corpo"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 2000000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2025-11-21",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "235093",
+      "nome": "Back2Black 2024",
+      "coreName": "back2black",
+      "normalizedTokens": [
+        "back2black"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 300000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-09-10",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "235532",
+      "nome": "Plano Plurianual de Atividades Orquestra Ouro Preto 2024-2026",
+      "coreName": "de atividades orquestra ouro preto",
+      "normalizedTokens": [
+        "orquestra",
+        "ouro",
+        "preto"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 2400000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-06-05",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "248106",
+      "nome": "Plano Anual de Atividades da Panvision Ano 2025",
+      "coreName": "de atividades da panvision ano",
+      "normalizedTokens": [
+        "panvision"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 1200000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-01-15",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "247121",
+      "nome": "HACKTUDO 2025 - Festival de Cultura Digital",
+      "coreName": "hacktudo",
+      "normalizedTokens": [
+        "hacktudo",
+        "digital"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 2250000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2025-12-18",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "251384",
+      "nome": "AQUARIUS 2025 - Festival Aquarius: A Música Clássica como Protagonista de um Novo Tempo",
+      "coreName": "aquarius",
+      "normalizedTokens": [
+        "aquarius",
+        "classica",
+        "como",
+        "protagonista",
+        "novo",
+        "tempo"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 3500000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2025-12-18",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "251488",
+      "nome": "CONEXÃO CULTURAL SP",
+      "coreName": "conexao cultural sp",
+      "normalizedTokens": [
+        "conexao"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 3040000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-01-22",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "251881",
+      "nome": "53º Festival de Cinema de Gramado",
+      "coreName": "53 de cinema de gramado",
+      "normalizedTokens": [
+        "gramado"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 960000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-05-14",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "251276",
+      "nome": "58º Festival de Brasília do Cinema Brasileiro",
+      "coreName": "58 de brasilia do cinema brasileiro",
+      "normalizedTokens": [
+        "brasilia"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 1500000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-07-02",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "251701",
+      "nome": "Cena Contemporânea - Festival Internacional de Teatro de Brasília - 30 anos",
+      "coreName": "cena contemporanea",
+      "normalizedTokens": [
+        "cena",
+        "contemporanea",
+        "internacional",
+        "brasilia"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 1080000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2025-12-26",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "247618",
+      "nome": "Plano Anual IBCA 2025",
+      "coreName": "ibca",
+      "normalizedTokens": [
+        "ibca"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 300000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2025-10-09",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "248846",
+      "nome": "10º Festival Kino Beat",
+      "coreName": "10 kino beat",
+      "normalizedTokens": [
+        "kino",
+        "beat"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 240000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-02-04",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "249787",
+      "nome": "Bonito CineSur – Festival de Cinema Sul-americano de Bonito - 2025",
+      "coreName": "bonito cinesur",
+      "normalizedTokens": [
+        "bonito",
+        "cinesur",
+        "americano"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 180000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2025-10-16",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "249986",
+      "nome": "CARAVANA DO FUTEBOL FEMININO PETROBRÁS",
+      "coreName": "caravana do futebol feminino petrobras",
+      "normalizedTokens": [
+        "caravana",
+        "futebol",
+        "feminino",
+        "petrobras"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 3500000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-01-22",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "250927",
+      "nome": "Festival Zona Mundi - edição de 10 anos",
+      "coreName": "zona mundi",
+      "normalizedTokens": [
+        "zona",
+        "mundi"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 360000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-01-22",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "252231",
+      "nome": "19ª Mostra CineBH",
+      "coreName": "19 mostra cinebh",
+      "normalizedTokens": [
+        "cinebh"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 1000000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-01-15",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "254528",
+      "nome": "Festival Psica Edição 13",
+      "coreName": "psica edicao 13",
+      "normalizedTokens": [
+        "psica"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 2700000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-04-16",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "254663",
+      "nome": "Plano Plurianual 2026/2027 - Museu da Língua Portuguesa",
+      "coreName": "",
+      "normalizedTokens": [
+        "museu",
+        "lingua",
+        "portuguesa"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 3200000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-09-23",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "243687",
+      "nome": "Festival MANA 4ª edição",
+      "coreName": "mana",
+      "normalizedTokens": [
+        "mana"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 1200000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-01-29",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "253181",
+      "nome": "CLARA NUNES, A TAL GUERREIRA - TURNÊ",
+      "coreName": "clara nunes a tal guerreira",
+      "normalizedTokens": [
+        "clara",
+        "nunes",
+        "guerreira",
+        "turne"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 1600000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2025-11-27",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "2413121",
+      "nome": "RIO DE VERSOS Festival Internacional de Poesia - FIP/RIO",
+      "coreName": "rio de versos internacional de poesia",
+      "normalizedTokens": [
+        "versos",
+        "internacional",
+        "poesia"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 868131,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-11-12",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "238704",
+      "nome": "FESTIVAL NACIONAL DE TEATRO CIDADE DE VITÓRIA--20ª. EDIÇÃO - FENATEVI 2024",
+      "coreName": "nacional de teatro cidade de vitoria 20 edicao",
+      "normalizedTokens": [
+        "nacional",
+        "cidade",
+        "vitoria",
+        "fenatevi"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 1400000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-06-16",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "2411211",
+      "nome": "Encontro de Culturas Tradicionais Chapada dos Veadeiros - 24º edição",
+      "coreName": "encontro de culturas tradicionais chapada dos veadeiros",
+      "normalizedTokens": [
+        "encontro",
+        "culturas",
+        "tradicionais",
+        "chapada",
+        "veadeiros"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 1800000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2025-12-19",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "2412277",
+      "nome": "FOCUS CIA DE DANCA / circulação e manutenção 2025",
+      "coreName": "focus cia de danca circulacao e manutencao",
+      "normalizedTokens": [
+        "focus"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 2700000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-04-17",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "247741",
+      "nome": "VARANDA CULTURAL DE NAZARÉ 2025",
+      "coreName": "varanda cultural de nazare",
+      "normalizedTokens": [
+        "varanda",
+        "nazare"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 2000000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-01-23",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "250589",
+      "nome": "Quilombo do Sopapo Sempre! - Manutenção da Ação Sociocultural do Ponto de Cultura Quilombo do Sopapo",
+      "coreName": "quilombo do sopapo sempre",
+      "normalizedTokens": [
+        "quilombo",
+        "sopapo",
+        "sempre",
+        "acao",
+        "sociocultural",
+        "ponto"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 600000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-11-09",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "234844",
+      "nome": "Plano Quadrienal da Sala Cecília Meireles - 2024 a 2027",
+      "coreName": "plano quadrienal da sala cecilia meireles",
+      "normalizedTokens": [
+        "quadrienal",
+        "sala",
+        "cecilia",
+        "meireles"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 1821000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-11-06",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "250928",
+      "nome": "RIO/SP GASTRONOMIA",
+      "coreName": "rio sp gastronomia",
+      "normalizedTokens": [
+        "gastronomia"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 2430000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2025-11-12",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "251920",
+      "nome": "12ª Mostra de Cinema de Gostoso",
+      "coreName": "12 mostra de cinema de gostoso",
+      "normalizedTokens": [
+        "gostoso"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 1100000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-02-05",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "252220",
+      "nome": "perfidiaMAPPING Amapá - Laboratório criativo em projeção mapeada",
+      "coreName": "perfidiamapping amapa",
+      "normalizedTokens": [
+        "perfidiamapping",
+        "amapa",
+        "laboratorio",
+        "criativo",
+        "projecao",
+        "mapeada"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 660000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-10-02",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "250688",
+      "nome": "Pé de Cerrado 25 anos",
+      "coreName": "pe de cerrado 25 anos",
+      "normalizedTokens": [
+        "cerrado"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 1600000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-02-05",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "247558",
+      "nome": "PLANO BIANUAL DAS ATIVIDADES DO THEATRO MUNICIPAL DO RJ - 2025- 2026",
+      "coreName": "das atividades do theatro municipal do rj",
+      "normalizedTokens": [
+        "theatro",
+        "municipal"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 18300000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-10-23",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "247990",
+      "nome": "Rap In Cena",
+      "coreName": "rap in cena",
+      "normalizedTokens": [
+        "cena"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 900000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-06-25",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "252327",
+      "nome": "ANIMAGE - Festival Internacional de Animação de Pernambuco",
+      "coreName": "animage",
+      "normalizedTokens": [
+        "animage",
+        "internacional",
+        "animacao",
+        "pernambuco"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 1504000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-11-19",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "244275",
+      "nome": "GRAND PRIX ANA BOTAFOGO",
+      "coreName": "grand prix ana botafogo",
+      "normalizedTokens": [
+        "grand",
+        "prix",
+        "botafogo"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 593613.9,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-08-27",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "2410478",
+      "nome": "Brasilidades & Futuros - Artes Cênicas",
+      "coreName": "brasilidades futuros",
+      "normalizedTokens": [
+        "brasilidades",
+        "futuros",
+        "artes",
+        "cenicas"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 2468558.95,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-08-20",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "243865",
+      "nome": "Futuração-Navegando Brasis",
+      "coreName": "futuracao navegando brasis",
+      "normalizedTokens": [
+        "futuracao",
+        "navegando",
+        "brasis"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 2433853.76,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-08-20",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "249221",
+      "nome": "Brasilidades e Futuros - Música",
+      "coreName": "brasilidades e futuros",
+      "normalizedTokens": [
+        "brasilidades",
+        "futuros"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 2390615.82,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-08-20",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "249876",
+      "nome": "Brasilidades & Futuros - Artes Visuais",
+      "coreName": "brasilidades futuros",
+      "normalizedTokens": [
+        "brasilidades",
+        "futuros",
+        "artes",
+        "visuais"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 2382404.7600000002,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-08-20",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "251715",
+      "nome": "Ecos da Selva - Romeu e Julieta nas Cores de Parintins",
+      "coreName": "ecos da selva",
+      "normalizedTokens": [
+        "ecos",
+        "selva",
+        "romeu",
+        "julieta",
+        "cores",
+        "parintins"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 560000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2025-12-26",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "251803",
+      "nome": "DOMINGO NO PARQUE",
+      "coreName": "domingo no parque",
+      "normalizedTokens": [
+        "domingo",
+        "parque"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 3144915,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-09-09",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "254331",
+      "nome": "GRUPO DOS DEZ - 15 ANOS DE TEATRO NEGRO (manutenção)",
+      "coreName": "grupo dos dez",
+      "normalizedTokens": [
+        "grupo",
+        "negro"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 2000000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-08-26",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "232023",
+      "nome": "Festival Panorama 2025",
+      "coreName": "panorama",
+      "normalizedTokens": [
+        "panorama"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 600000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-01-02",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "235212",
+      "nome": "Plano Bianual da Orquestra Petrobras Sinfônica - 2024 e 2025",
+      "coreName": "da orquestra petrobras sinfonica",
+      "normalizedTokens": [
+        "orquestra",
+        "petrobras",
+        "sinfonica"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 15180000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2025-12-30",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "235327",
+      "nome": "CHATÔ & DIÁRIOS ASSOCIADOS, 100 ANOS DE PAIXÃO",
+      "coreName": "chato diarios associados 100 anos de paixao",
+      "normalizedTokens": [
+        "chato",
+        "diarios",
+        "associados",
+        "paixao"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 1600000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-08-12",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "2410706",
+      "nome": "Festival Resistência Cultural no Rival",
+      "coreName": "resistencia cultural no rival",
+      "normalizedTokens": [
+        "resistencia",
+        "rival"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 405000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2025-11-06",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "2416037",
+      "nome": "Esquenta Curicaca",
+      "coreName": "esquenta curicaca",
+      "normalizedTokens": [
+        "esquenta",
+        "curicaca"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 3000000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-04-08",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "247489",
+      "nome": "Casa de Cultura Mario Quintana - Plano Bianual 2025 / 2026",
+      "coreName": "casa de cultura mario quintana",
+      "normalizedTokens": [
+        "casa",
+        "mario",
+        "quintana"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 1920000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-08-06",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "252086",
+      "nome": "Curta-Se Festival Ibero-americano de Cinema de Sergipe",
+      "coreName": "curta se ibero americano de cinema de sergipe",
+      "normalizedTokens": [
+        "curta",
+        "ibero",
+        "americano",
+        "sergipe"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 730000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-05-22",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "2412934",
+      "nome": "71ª Feira do Livro de Porto Alegre",
+      "coreName": "71 feira do livro de porto alegre",
+      "normalizedTokens": [
+        "livro",
+        "porto",
+        "alegre"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 700000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-03-10",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "249446",
+      "nome": "Plano Plurianual do Festival RecNplay 2025-2028",
+      "coreName": "do recnplay",
+      "normalizedTokens": [
+        "recnplay"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 900000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2025-12-26",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "235944",
+      "nome": "Orquestra Filarmônica de Minas Gerais – Plano Bianual 2024/2025",
+      "coreName": "orquestra filarmonica de minas gerais",
+      "normalizedTokens": [
+        "orquestra",
+        "filarmonica",
+        "minas",
+        "gerais"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 2000000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2025-12-26",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "2411844",
+      "nome": "CASA BRASIL",
+      "coreName": "casa brasil",
+      "normalizedTokens": [
+        "casa"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 2800000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-10-21",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "244447",
+      "nome": "CIRCUITO CULTURAL REGIONAL DO BARREIRO - 169 ANOS DE HISTÓRIA",
+      "coreName": "circuito cultural regional do barreiro",
+      "normalizedTokens": [
+        "regional",
+        "barreiro",
+        "historia"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 480000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-06-18",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "248731",
+      "nome": "JOSÉ ANTONIO DA SILVA: PINTOR DO BRASIL",
+      "coreName": "jose antonio da silva pintor do brasil",
+      "normalizedTokens": [
+        "jose",
+        "antonio",
+        "silva",
+        "pintor"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 600000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-05-14",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "248735",
+      "nome": "17º Festival de Siriri e Cururu",
+      "coreName": "17 de siriri e cururu",
+      "normalizedTokens": [
+        "siriri",
+        "cururu"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 700000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-09-25",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "252752",
+      "nome": "Bife Seco 15 Anos: Memória, Inovação e Conexão",
+      "coreName": "bife seco 15 anos memoria inovacao e conexao",
+      "normalizedTokens": [
+        "bife",
+        "seco",
+        "memoria",
+        "inovacao",
+        "conexao"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 2816624,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-10-06",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "253141",
+      "nome": "Clássicos do Brasil - Rio de Janeiro 2025",
+      "coreName": "classicos do brasil",
+      "normalizedTokens": [
+        "classicos"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 1400000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2025-12-05",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "254085",
+      "nome": "Companhia Ensaio Aberto - Manutencao, criacao, producao, circulacao, formacao, pesquisa e rede de compartilhamento",
+      "coreName": "companhia ensaio aberto",
+      "normalizedTokens": [
+        "companhia",
+        "ensaio",
+        "aberto",
+        "criacao",
+        "producao",
+        "formacao",
+        "pesquisa",
+        "rede",
+        "compartilhamento"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 3999360,
+      "municipio": "Rio de Janeiro",
+      "dataInicio": "2025-08-01",
+      "dataTermino": "2027-12-31",
+      "dataRecibo": "2026-12-08",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "2410029",
+      "nome": "Instituto Noite dos Museus - Plano Anual 2025",
+      "coreName": "instituto noite dos museus",
+      "normalizedTokens": [
+        "instituto",
+        "noite",
+        "museus"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 2000000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2025-12-29",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "249081",
+      "nome": "TREM DO SAMBA PELAS ESTRADAS",
+      "coreName": "trem do samba pelas estradas",
+      "normalizedTokens": [
+        "trem",
+        "samba",
+        "pelas",
+        "estradas"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 1228137.21,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-08-11",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "250933",
+      "nome": "CARAVANA ÁFRICA DIVERSA",
+      "coreName": "caravana africa diversa",
+      "normalizedTokens": [
+        "caravana",
+        "africa",
+        "diversa"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 500000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-05-22",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "2314503",
+      "nome": "Mamute Festival de Artes Gráficas",
+      "coreName": "mamute de artes graficas",
+      "normalizedTokens": [
+        "mamute",
+        "artes",
+        "graficas"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 180000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-02-19",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "234589",
+      "nome": "Plano Bianual de Atividades do Grupo Galpão - 2024/2025",
+      "coreName": "de atividades do grupo galpao",
+      "normalizedTokens": [
+        "grupo",
+        "galpao"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 1024000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2025-12-26",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "2415908",
+      "nome": "MANDINGAS E MANDINGUEIROS NO CAMINHO DA ANCESTRALIDADE:",
+      "coreName": "mandingas e mandingueiros no caminho da ancestralidade",
+      "normalizedTokens": [
+        "mandingas",
+        "mandingueiros",
+        "caminho",
+        "ancestralidade"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 833000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-10-01",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "244836",
+      "nome": "Tocantins em Concerto",
+      "coreName": "tocantins em concerto",
+      "normalizedTokens": [
+        "tocantins",
+        "concerto"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 533644.2,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-03-13",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "249336",
+      "nome": "Formemus - 7a. edição",
+      "coreName": "formemus",
+      "normalizedTokens": [
+        "formemus"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 465503.36,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-03-05",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "251303",
+      "nome": "FESTIVAL MÚSICA ALIMENTO DA ALMA - MADA 2025",
+      "coreName": "musica alimento da alma",
+      "normalizedTokens": [
+        "alimento",
+        "alma",
+        "mada"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 1500000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-02-05",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "241835",
+      "nome": "Festival Elemento em Movimento - Edição 50 anos de Hip-Hop!",
+      "coreName": "elemento em movimento",
+      "normalizedTokens": [
+        "elemento",
+        "movimento"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 388786.7,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2025-11-21",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "234928",
+      "nome": "DOCUMENTÁRIO: 64/16",
+      "coreName": "documentario 64 16",
+      "normalizedTokens": [
+        "documentario"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 684600,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-09-24",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "255816",
+      "nome": "Cia de Dança Deborah Colker - Montagem e Apresentações Novo Espetáculo",
+      "coreName": "cia de danca deborah colker",
+      "normalizedTokens": [
+        "deborah",
+        "colker",
+        "montagem",
+        "apresentacoes",
+        "novo",
+        "espetaculo"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 2380000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-06-05",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "235372",
+      "nome": "Plano Trienal de Atividades do Museu da Pessoa - 2024-2025-2026",
+      "coreName": "plano trienal de atividades do museu da pessoa",
+      "normalizedTokens": [
+        "trienal",
+        "museu",
+        "pessoa"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 1400000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-03-31",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "2414680",
+      "nome": "Vitor Ramil - Estrela, Estrela",
+      "coreName": "vitor ramil",
+      "normalizedTokens": [
+        "vitor",
+        "ramil",
+        "estrela"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 198360,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-03-25",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "2416199",
+      "nome": "EU CAPITU - Circulação",
+      "coreName": "eu capitu",
+      "normalizedTokens": [
+        "capitu"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 300000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-01-30",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "248274",
+      "nome": "Plano Anual 2025 - Instituto Dragão do Mar",
+      "coreName": "",
+      "normalizedTokens": [
+        "instituto",
+        "dragao"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 800000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2025-11-27",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "240688",
+      "nome": "FAVELINHA NA ESTRADA- circulação 2024",
+      "coreName": "favelinha na estrada circulacao",
+      "normalizedTokens": [
+        "favelinha",
+        "estrada"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 100000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2025-11-28",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "252903",
+      "nome": "Festival Pelourinho Cultural",
+      "coreName": "pelourinho cultural",
+      "normalizedTokens": [
+        "pelourinho"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 3600000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-11-19",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "252687",
+      "nome": "O ADMIRAVEL SERTÃO DE ZÉ RAMALHO",
+      "coreName": "o admiravel sertao de ze ramalho",
+      "normalizedTokens": [
+        "admiravel",
+        "sertao",
+        "ramalho"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 2000000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-03-19",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "247562",
+      "nome": "Plano Anual 2025 do Instituto Vladimir Herzog",
+      "coreName": "do instituto vladimir herzog",
+      "normalizedTokens": [
+        "instituto",
+        "vladimir",
+        "herzog"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 700000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2025-12-26",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "234237",
+      "nome": "Plano Bianual de Atividades MAM Rio 2024/2025",
+      "coreName": "de atividades mam rio",
+      "normalizedTokens": [],
+      "brand": "petrobras",
+      "valorCaptado": 900000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2025-12-18",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "236644",
+      "nome": "Festival Multilinguagens dos Povos da Floresta",
+      "coreName": "multilinguagens dos povos da floresta",
+      "normalizedTokens": [
+        "multilinguagens",
+        "povos",
+        "floresta"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 992400,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2025-12-04",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "250590",
+      "nome": "Festival Vulica de Arte Urbana",
+      "coreName": "vulica de arte urbana",
+      "normalizedTokens": [
+        "vulica",
+        "urbana"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 300000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2025-12-04",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "250867",
+      "nome": "Movimento Cidade 2025: Memórias que movem",
+      "coreName": "movimento cidade memorias que movem",
+      "normalizedTokens": [
+        "movimento",
+        "cidade",
+        "memorias",
+        "movem"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 316500,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2025-12-04",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "253563",
+      "nome": "Festival Teatro Sonora 15 anos de história no Vale do Café - 2025/2026",
+      "coreName": "teatro sonora 15 anos de historia no vale do cafe",
+      "normalizedTokens": [
+        "sonora",
+        "historia",
+        "vale",
+        "cafe"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 1662500,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-08-26",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "258723",
+      "nome": "A Festa da Árvore do Rio 2025",
+      "coreName": "a festa da arvore do rio",
+      "normalizedTokens": [
+        "arvore"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 13415000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-04-22",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "250562",
+      "nome": "BrLab 2025 - 15a edição",
+      "coreName": "brlab",
+      "normalizedTokens": [
+        "brlab"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 610000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-07-23",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "240796",
+      "nome": "Azirai (Circulação)",
+      "coreName": "azirai circulacao",
+      "normalizedTokens": [
+        "azirai"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 852098.94,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-07-03",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "252215",
+      "nome": "JUNTA Festival - Dança e Contemporaneidade. 11ª edição",
+      "coreName": "junta",
+      "normalizedTokens": [
+        "junta",
+        "contemporaneidade"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 1151180,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-06-25",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "256376",
+      "nome": "Plano Anual Espaço Augusta de Cinema - 2026",
+      "coreName": "espaco augusta de cinema",
+      "normalizedTokens": [
+        "espaco",
+        "augusta"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 3711057.78,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-11-12",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "2414185",
+      "nome": "São João Cultural de Caruaru 2025",
+      "coreName": "sao joao cultural de caruaru",
+      "normalizedTokens": [
+        "joao",
+        "caruaru"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 579563,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2025-12-15",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "254345",
+      "nome": "ÓPERA DO MALANDRO NA VISÃO DE JORGE FARJALLA",
+      "coreName": "opera do malandro na visao de jorge farjalla",
+      "normalizedTokens": [
+        "opera",
+        "malandro",
+        "visao",
+        "jorge",
+        "farjalla"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 5000000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-06-11",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "250054",
+      "nome": "Pavilhão Brasil",
+      "coreName": "pavilhao brasil",
+      "normalizedTokens": [
+        "pavilhao"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 800000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2025-12-18",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "2416731",
+      "nome": "São João de Campina Grande 2025",
+      "coreName": "sao joao de campina grande",
+      "normalizedTokens": [
+        "joao",
+        "campina",
+        "grande"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 630000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2025-12-18",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "252218",
+      "nome": "Arrastão do Pavulagem - Cultura da Amazônia na COP-30 e além",
+      "coreName": "arrastao do pavulagem",
+      "normalizedTokens": [
+        "arrastao",
+        "pavulagem",
+        "amazonia",
+        "alem"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 1500000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-07-30",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "256161",
+      "nome": "Expo Favela 2025",
+      "coreName": "expo favela",
+      "normalizedTokens": [
+        "expo",
+        "favela"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 950000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-06-30",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "257440",
+      "nome": "Festival Shekinah 2025 – Arte Sacra e Turismo Religioso em Brasília",
+      "coreName": "shekinah",
+      "normalizedTokens": [
+        "shekinah",
+        "sacra",
+        "turismo",
+        "religioso",
+        "brasilia"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 1200000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2025-12-18",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "248368",
+      "nome": "Plano Bianual de Atividades 2025-2026 da Associação Quatro Cinco Um",
+      "coreName": "de atividades da associacao quatro cinco um",
+      "normalizedTokens": [
+        "associacao",
+        "quatro",
+        "cinco"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 600000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2025-12-22",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "236204",
+      "nome": "Breaking do Verão",
+      "coreName": "breaking do verao",
+      "normalizedTokens": [
+        "breaking",
+        "verao"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 1799219.75,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-04-24",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "251194",
+      "nome": "32 º PORTO ALEGRE EM CENA",
+      "coreName": "32 porto alegre em cena",
+      "normalizedTokens": [
+        "porto",
+        "alegre",
+        "cena"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 400000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2025-12-23",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "257117",
+      "nome": "13ª Festa Literária Internacional de Cachoeira - FLICA",
+      "coreName": "13 festa literaria internacional de cachoeira",
+      "normalizedTokens": [
+        "literaria",
+        "internacional",
+        "cachoeira",
+        "flica"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 1500000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-07-07",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "2410733",
+      "nome": "Programação Artística e Cultural da CIRSOL",
+      "coreName": "programacao artistica e cultural da cirsol",
+      "normalizedTokens": [
+        "programacao",
+        "artistica",
+        "cirsol"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 200000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2025-12-26",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "247478",
+      "nome": "Museu da Cultura Hip Hop do RS - Plano Quadrienal de Atividades",
+      "coreName": "museu da cultura hip hop do rs",
+      "normalizedTokens": [
+        "museu",
+        "quadrienal"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 2752000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-07-02",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "249966",
+      "nome": "49ª Mostra Internacional de Cinema de São Paulo",
+      "coreName": "49 mostra internacional de cinema de sao paulo",
+      "normalizedTokens": [
+        "internacional",
+        "paulo"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 450000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2025-12-26",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "250594",
+      "nome": "Conferência e Seletivas FIMS 2025",
+      "coreName": "conferencia e seletivas fims",
+      "normalizedTokens": [
+        "conferencia",
+        "seletivas",
+        "fims"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 300000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-05-14",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "253553",
+      "nome": "PORTO VERÃO ALEGRE 2026",
+      "coreName": "porto verao alegre",
+      "normalizedTokens": [
+        "porto",
+        "verao",
+        "alegre"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 1100000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-04-30",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "256679",
+      "nome": "Amazônicas: poéticas femininas",
+      "coreName": "amazonicas poeticas femininas",
+      "normalizedTokens": [
+        "amazonicas",
+        "poeticas",
+        "femininas"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 2400000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-04-02",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "248941",
+      "nome": "XV BIENAL INTERNACIONAL DO LIVRO DE PERNAMBUCO",
+      "coreName": "xv bienal internacional do livro de pernambuco",
+      "normalizedTokens": [
+        "bienal",
+        "internacional",
+        "livro",
+        "pernambuco"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 150000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-01-02",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "252326",
+      "nome": "Festival Pan-Amazônico de Cinema - AMAZÔNIA Fi DOC - 11ª edição - 2025",
+      "coreName": "pan amazonico de cinema",
+      "normalizedTokens": [
+        "amazonico",
+        "amazonia"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 720000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-08-13",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "248317",
+      "nome": "PLANO BIANUAL TEATRO NOVA IGUAÇU 2025/2026",
+      "coreName": "teatro nova iguacu",
+      "normalizedTokens": [
+        "nova",
+        "iguacu"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 3200000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-11-19",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "255196",
+      "nome": "REVEILLON DO RIO 2026 – Praia de Copacabana",
+      "coreName": "reveillon do rio",
+      "normalizedTokens": [
+        "reveillon",
+        "praia",
+        "copacabana"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 9950000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-03-12",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "256201",
+      "nome": "CasaBloco 2026",
+      "coreName": "casabloco",
+      "normalizedTokens": [
+        "casabloco"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 3500000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-06-05",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "2411935",
+      "nome": "Mostra Musical e Cultural de Raízes Afro-brasileiras",
+      "coreName": "mostra musical e cultural de raizes afro brasileiras",
+      "normalizedTokens": [
+        "musical",
+        "raizes",
+        "afro",
+        "brasileiras"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 198645,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-04-20",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "2412588",
+      "nome": "TOM NA FAZENDA - Turnê Brasil",
+      "coreName": "tom na fazenda",
+      "normalizedTokens": [
+        "fazenda",
+        "turne"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 824141.43,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-01-08",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "236973",
+      "nome": "XV Bienal Internacional de Dança do Ceará",
+      "coreName": "xv bienal internacional de danca do ceara",
+      "normalizedTokens": [
+        "bienal",
+        "internacional",
+        "ceara"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 80000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-01-15",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "243417",
+      "nome": "FESTIVAL CANAVIAL - A CELEBRAÇÃO DAS MATAS E QUILOMBOS",
+      "coreName": "canavial",
+      "normalizedTokens": [
+        "canavial",
+        "celebracao",
+        "matas",
+        "quilombos"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 800000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-09-17",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "259652",
+      "nome": "34º Animextreme",
+      "coreName": "34 animextreme",
+      "normalizedTokens": [
+        "animextreme"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 280000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-08-20",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "253703",
+      "nome": "6º Tocadores - Encontro de Tradições",
+      "coreName": "6 tocadores",
+      "normalizedTokens": [
+        "tocadores",
+        "encontro",
+        "tradicoes"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 1216999.09,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-07-24",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "247182",
+      "nome": "DiALAB 2024",
+      "coreName": "dialab",
+      "normalizedTokens": [
+        "dialab"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 630000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-11-12",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "255849",
+      "nome": "RIO 2 C 2026",
+      "coreName": "rio 2 c",
+      "normalizedTokens": [],
+      "brand": "petrobras",
+      "valorCaptado": 6815016,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-08-13",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "257230",
+      "nome": "Plano Bianual 2026/2027 - Instituto Dragão do Mar",
+      "coreName": "",
+      "normalizedTokens": [
+        "instituto",
+        "dragao"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 1200000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-01-22",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "247454",
+      "nome": "Museu Nacional da Cultura Afro-brasileira - Plano Bianual 2025-2026",
+      "coreName": "museu nacional da cultura afro brasileira",
+      "normalizedTokens": [
+        "museu",
+        "nacional",
+        "afro"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 2100000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-10-21",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "250592",
+      "nome": "Impressos indígenas - Etnomídia indígena",
+      "coreName": "impressos indigenas",
+      "normalizedTokens": [
+        "impressos",
+        "indigenas",
+        "etnomidia",
+        "indigena"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 340000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-11-09",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "252246",
+      "nome": "Cia Rústica, 21 anos de invenções no sul do mundo: Residências Petrobras",
+      "coreName": "cia rustica 21 anos de invencoes no sul do mundo residencias petrobras",
+      "normalizedTokens": [
+        "rustica",
+        "invencoes",
+        "mundo",
+        "residencias",
+        "petrobras"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 440000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-04-30",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "245514",
+      "nome": "Multi Versos Festival - Circulação",
+      "coreName": "multi versos",
+      "normalizedTokens": [
+        "multi",
+        "versos"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 4735302,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-10-22",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "250925",
+      "nome": "Exposição Itinerante Além dos Verdes",
+      "coreName": "exposicao itinerante alem dos verdes",
+      "normalizedTokens": [
+        "exposicao",
+        "itinerante",
+        "alem",
+        "verdes"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 680000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-08-13",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "252878",
+      "nome": "Suraras do Tapajós - Mulheres indígenas, a voz da resistência",
+      "coreName": "suraras do tapajos",
+      "normalizedTokens": [
+        "suraras",
+        "tapajos",
+        "mulheres",
+        "indigenas",
+        "resistencia"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 1976842,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-10-29",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "251137",
+      "nome": "O Maior São João do Cerrado",
+      "coreName": "o maior sao joao do cerrado",
+      "normalizedTokens": [
+        "maior",
+        "joao",
+        "cerrado"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 900000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-02-02",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "254093",
+      "nome": "LaboratÃ³rio Cultural e Festival +Direitos+Vida",
+      "coreName": "laborata rio cultural e direitos vida",
+      "normalizedTokens": [
+        "laborata",
+        "direitos",
+        "vida"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 394000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-02-02",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "258995",
+      "nome": "Universo Spanta 2026",
+      "coreName": "universo spanta",
+      "normalizedTokens": [
+        "universo",
+        "spanta"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 9800000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-03-24",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "250926",
+      "nome": "8ª Marcha do Orgulho Trans e Feira Trans",
+      "coreName": "8 marcha do orgulho trans e feira trans",
+      "normalizedTokens": [
+        "marcha",
+        "orgulho",
+        "trans"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 596669.12,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-02-12",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "253268",
+      "nome": "INSTITUTO CULTURAL TAMBOR DE RAIZ - PLANO ANUAL 03",
+      "coreName": "instituto cultural tambor de raiz",
+      "normalizedTokens": [
+        "instituto",
+        "tambor",
+        "raiz"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 2005572.7300000002,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-10-08",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "256653",
+      "nome": "29ª Mostra de Cinema de Tiradentes",
+      "coreName": "29 mostra de cinema de tiradentes",
+      "normalizedTokens": [
+        "tiradentes"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 2860000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-05-07",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "247529",
+      "nome": "FESTIVAL MULTICULTURAL PARIS PLAGE BRASIL - TEMPORADA 2025",
+      "coreName": "multicultural paris plage brasil",
+      "normalizedTokens": [
+        "multicultural",
+        "paris",
+        "plage"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 1680000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-02-18",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "250470",
+      "nome": "Festival Casarão 25 anos e Semana da Música Casarão 2025",
+      "coreName": "casarao 25 anos e semana da musica casarao",
+      "normalizedTokens": [
+        "casarao",
+        "semana"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 400000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-04-24",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "249494",
+      "nome": "RENATO BORGHETTI 40 ANOS - CIRCULAÇÃO RS REGIONAL",
+      "coreName": "renato borghetti 40 anos",
+      "normalizedTokens": [
+        "renato",
+        "borghetti",
+        "regional"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 199500,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-05-14",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "258709",
+      "nome": "Infinito Samba - Turnê Diogo Nogueira - 20 anos de Carreira",
+      "coreName": "infinito samba",
+      "normalizedTokens": [
+        "infinito",
+        "samba",
+        "turne",
+        "diogo",
+        "nogueira",
+        "carreira"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 9000000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-06-23",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "242226",
+      "nome": "O NEGUINHO DA BEIJA-FLOR",
+      "coreName": "o neguinho da beija flor",
+      "normalizedTokens": [
+        "neguinho",
+        "beija",
+        "flor"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 2400000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-08-27",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "2516010",
+      "nome": "Sessão Vitrine - 10° Festival/Mostra de Filmes Nacionais",
+      "coreName": "sessao vitrine",
+      "normalizedTokens": [
+        "sessao",
+        "vitrine",
+        "filmes",
+        "nacionais"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 1065000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-02-26",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "2412957",
+      "nome": "JAM no MAM temporada 2025",
+      "coreName": "jam no mam",
+      "normalizedTokens": [],
+      "brand": "petrobras",
+      "valorCaptado": 199746.45,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-03-05",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "254411",
+      "nome": "GAMEPOLITAN",
+      "coreName": "gamepolitan",
+      "normalizedTokens": [
+        "gamepolitan"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 800000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-11-19",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "257826",
+      "nome": "GRUPO CORPO - PLANO ANUAL - 2026",
+      "coreName": "grupo corpo",
+      "normalizedTokens": [
+        "grupo",
+        "corpo"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 4000000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-10-01",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "248715",
+      "nome": "Turnê 2025 - Rita Lee, uma autobiografia musical",
+      "coreName": "turne",
+      "normalizedTokens": [
+        "turne",
+        "rita",
+        "autobiografia",
+        "musical"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 709823.92,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-03-05",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "250465",
+      "nome": "Programa Maritaca",
+      "coreName": "programa maritaca",
+      "normalizedTokens": [
+        "maritaca"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 394212,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-03-06",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "258725",
+      "nome": "Plano Anual de Atividades do Instituto Vladimir Herzog - 2026",
+      "coreName": "de atividades do instituto vladimir herzog",
+      "normalizedTokens": [
+        "instituto",
+        "vladimir",
+        "herzog"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 700000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-07-31",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "2415804",
+      "nome": "Festival Morrostock 16 anos - Recontruir RS",
+      "coreName": "morrostock 16 anos",
+      "normalizedTokens": [
+        "morrostock",
+        "recontruir"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 552000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-05-26",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "2416778",
+      "nome": "Escola de Inovação em Artes Visuais e Tecnologia",
+      "coreName": "escola de inovacao em artes visuais e tecnologia",
+      "normalizedTokens": [
+        "escola",
+        "inovacao",
+        "artes",
+        "visuais",
+        "tecnologia"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 760000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-07-01",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "212659",
+      "nome": "Palácio Itamaraty: Acervo Histórico Diplomático",
+      "coreName": "palacio itamaraty acervo historico diplomatico",
+      "normalizedTokens": [
+        "palacio",
+        "itamaraty",
+        "acervo",
+        "historico",
+        "diplomatico"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 4500000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-03-13",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "249517",
+      "nome": "MIMO FESTIVAL- SÃO PAULO E RIO DE JANEIRO",
+      "coreName": "mimo sao paulo e rio de janeiro",
+      "normalizedTokens": [
+        "mimo",
+        "paulo"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 400000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-03-16",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "252038",
+      "nome": "Rita Lee uma autobiografia musical - Itinerância Norte a Sul",
+      "coreName": "rita lee uma autobiografia musical",
+      "normalizedTokens": [
+        "rita",
+        "autobiografia",
+        "musical",
+        "itinerancia",
+        "norte"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 1093372.5,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-03-16",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "257194",
+      "nome": "Plano Quadrienal de Atividades do Grupo Galpão / 2026-2029",
+      "coreName": "plano quadrienal de atividades do grupo galpao",
+      "normalizedTokens": [
+        "quadrienal",
+        "grupo",
+        "galpao"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 2920000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-06-11",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "230972",
+      "nome": "DANÇANDO QUADRILHA JUNINA PELOS CANTOS DO BRASIL",
+      "coreName": "dancando quadrilha junina pelos cantos do brasil",
+      "normalizedTokens": [
+        "dancando",
+        "quadrilha",
+        "junina",
+        "pelos",
+        "cantos"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 427065.21,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-09-08",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "2414629",
+      "nome": "Mostra Teatro de Bonecos do RS",
+      "coreName": "mostra teatro de bonecos do rs",
+      "normalizedTokens": [
+        "bonecos"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 159772,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-09-24",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "2417157",
+      "nome": "RESTAURO DA BASÍLICA NOSSA SENHORA DAS DORES - 1ª ETAPA",
+      "coreName": "restauro da basilica nossa senhora das dores",
+      "normalizedTokens": [
+        "restauro",
+        "basilica",
+        "nossa",
+        "senhora",
+        "dores",
+        "etapa"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 999817.86,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-03-19",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "252212",
+      "nome": "#conectaMuN",
+      "coreName": "conectamun",
+      "normalizedTokens": [
+        "conectamun"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 400000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-03-19",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "252219",
+      "nome": "V FESTIVAL DIVAS DO SAMBA",
+      "coreName": "v divas do samba",
+      "normalizedTokens": [
+        "divas",
+        "samba"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 376015.42999999993,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-08-13",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "252261",
+      "nome": "São João do Reencontro 2025",
+      "coreName": "sao joao do reencontro",
+      "normalizedTokens": [
+        "joao",
+        "reencontro"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 1000000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-03-26",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "253018",
+      "nome": "Maratona Cultural 2026",
+      "coreName": "maratona cultural",
+      "normalizedTokens": [
+        "maratona"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 500000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-06-25",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "253643",
+      "nome": "Orquestra de Câmara da ULBRA - Plano Anual 2026",
+      "coreName": "orquestra de camara da ulbra",
+      "normalizedTokens": [
+        "orquestra",
+        "camara",
+        "ulbra"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 715433.4,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-09-14",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "256595",
+      "nome": "MAM Rio - Plano Quadrienal de Atividades 2026/2029",
+      "coreName": "mam rio",
+      "normalizedTokens": [
+        "quadrienal"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 8910000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-09-24",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "248015",
+      "nome": "Criação do Centro de memoria e documentação do Instituto Senador Nelson Carneiro",
+      "coreName": "criacao do centro de memoria e documentacao do instituto senador nelson carneiro",
+      "normalizedTokens": [
+        "criacao",
+        "centro",
+        "memoria",
+        "documentacao",
+        "instituto",
+        "senador",
+        "nelson",
+        "carneiro"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 898200,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-10-06",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "258904",
+      "nome": "Cine Favela LGBTQIAPN+",
+      "coreName": "cine favela lgbtqiapn",
+      "normalizedTokens": [
+        "cine",
+        "favela",
+        "lgbtqiapn"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 160000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-09-17",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "249388",
+      "nome": "Coração do Sul: Dança e Superação",
+      "coreName": "coracao do sul danca e superacao",
+      "normalizedTokens": [
+        "coracao",
+        "superacao"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 145920,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-05-14",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "243696",
+      "nome": "MOVE - MÚSICA EM MOVIMENTO - 4ª Edição",
+      "coreName": "move",
+      "normalizedTokens": [
+        "move",
+        "movimento"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 1236664.13,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-04-13",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "256388",
+      "nome": "V Festival de Cinema Negro Zélia Amador de Deus",
+      "coreName": "v de cinema negro zelia amador de deus",
+      "normalizedTokens": [
+        "negro",
+        "zelia",
+        "amador",
+        "deus"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 90000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-04-16",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "250591",
+      "nome": "HISTÓRIA - companhia brasileira de teatro",
+      "coreName": "historia",
+      "normalizedTokens": [
+        "historia",
+        "companhia"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 780000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-04-16",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "252880",
+      "nome": "Cancioneiros do Meio do Mundo - A Ponte Cultural do Amapá",
+      "coreName": "cancioneiros do meio do mundo",
+      "normalizedTokens": [
+        "cancioneiros",
+        "meio",
+        "mundo",
+        "ponte",
+        "amapa"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 1069716.38,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-11-19",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "254077",
+      "nome": "Udigrudi 2024 - 42 anos",
+      "coreName": "udigrudi",
+      "normalizedTokens": [
+        "udigrudi"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 1225000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-04-16",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "254080",
+      "nome": "Encontro com Palmares",
+      "coreName": "encontro com palmares",
+      "normalizedTokens": [
+        "encontro",
+        "palmares"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 1200000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-07-02",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "254612",
+      "nome": "Plano Bianual Cultura ArtÃ­stica 2026/2027",
+      "coreName": "cultura arta stica",
+      "normalizedTokens": [
+        "arta",
+        "stica"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 3000000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-07-02",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "256307",
+      "nome": "Teatro Poeira - Plano Anual 2026",
+      "coreName": "teatro poeira",
+      "normalizedTokens": [
+        "poeira"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 1400000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-11-12",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "256586",
+      "nome": "Usina Cultura Plano Anual 2026",
+      "coreName": "usina cultura",
+      "normalizedTokens": [
+        "usina"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 900000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-08-13",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "247886",
+      "nome": "16º Cine Esquema Novo - Arte Audiovisual Brasileira",
+      "coreName": "16 cine esquema novo",
+      "normalizedTokens": [
+        "cine",
+        "esquema",
+        "novo",
+        "audiovisual"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 391188.01,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-07-23",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "252213",
+      "nome": "Goiânia Noise Festival 2026",
+      "coreName": "goiania noise",
+      "normalizedTokens": [
+        "goiania",
+        "noise"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 691500,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-08-13",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "252879",
+      "nome": "Inovação Tecnológica aplicado ao Museu Casa da Memória de Vila Velha/ES",
+      "coreName": "inovacao tecnologica aplicado ao museu casa da memoria de vila velha es",
+      "normalizedTokens": [
+        "inovacao",
+        "tecnologica",
+        "aplicado",
+        "museu",
+        "casa",
+        "memoria",
+        "vila",
+        "velha"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 399984,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-04-30",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "2513806",
+      "nome": "JAM no MAM temporada 2026",
+      "coreName": "jam no mam",
+      "normalizedTokens": [],
+      "brand": "petrobras",
+      "valorCaptado": 961014.26,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-06-18",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "256774",
+      "nome": "Plano Bianual da Orquestra Petrobras Sinfônica - 2026 e 2027",
+      "coreName": "da orquestra petrobras sinfonica",
+      "normalizedTokens": [
+        "orquestra",
+        "petrobras",
+        "sinfonica"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 8084000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-11-19",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "256987",
+      "nome": "FESTIVAL DIVERCIDADE - O Brasil se encontra no Rio e no Rival",
+      "coreName": "divercidade",
+      "normalizedTokens": [
+        "divercidade",
+        "encontra",
+        "rival"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 1417500,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-11-06",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "257667",
+      "nome": "Tom Jobim Musical Turne",
+      "coreName": "tom jobim musical turne",
+      "normalizedTokens": [
+        "jobim",
+        "musical",
+        "turne"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 6300000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-08-31",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "259565",
+      "nome": "Rio Carnaval",
+      "coreName": "rio carnaval",
+      "normalizedTokens": [
+        "carnaval"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 2880000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-05-08",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "2514731",
+      "nome": "PORTINARI IMENSO",
+      "coreName": "portinari imenso",
+      "normalizedTokens": [
+        "portinari",
+        "imenso"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 1800000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-05-11",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "2515433",
+      "nome": "O BRASIL DE PORTINARI NA CHINA",
+      "coreName": "o brasil de portinari na china",
+      "normalizedTokens": [
+        "portinari",
+        "china"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 5400000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-07-01",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "185962",
+      "nome": "ANTÁRTICA, TERRA DE TODOS.",
+      "coreName": "antartica terra de todos",
+      "normalizedTokens": [
+        "antartica",
+        "terra",
+        "todos"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 225000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-05-11",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "233203",
+      "nome": "Plano Plurianual 2024 - 2027 - Fundação Bienal de São Paulo",
+      "coreName": "",
+      "normalizedTokens": [
+        "fundacao",
+        "bienal",
+        "paulo"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 4620000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-09-30",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "248469",
+      "nome": "FESTIVAL DA VIRADA - DEPOIS DAS AGUAS",
+      "coreName": "da virada",
+      "normalizedTokens": [
+        "virada",
+        "depois",
+        "aguas"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 1963188,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-09-29",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "254101",
+      "nome": "CIRCULAÇÃO 2026 - FAVELINHA NA ESTRADA",
+      "coreName": "circulacao",
+      "normalizedTokens": [
+        "favelinha",
+        "estrada"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 1600000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-05-14",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "258844",
+      "nome": "Festival Elemento em Movimento",
+      "coreName": "elemento em movimento",
+      "normalizedTokens": [
+        "elemento",
+        "movimento"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 3281797.5,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-11-09",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "260371",
+      "nome": "FELIZ ANO VELHO - O MUSICAL",
+      "coreName": "feliz ano velho",
+      "normalizedTokens": [
+        "feliz",
+        "velho",
+        "musical"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 4000000,
+      "municipio": "Rio de Janeiro",
+      "dataInicio": "2026-04-01",
+      "dataTermino": "2027-12-31",
+      "dataRecibo": "2026-07-28",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "243337",
+      "nome": "Caravana Verger",
+      "coreName": "caravana verger",
+      "normalizedTokens": [
+        "caravana",
+        "verger"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 1694000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-09-10",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "240629",
+      "nome": "15º FITA - Festival Internacional de Teatro de Animação",
+      "coreName": "15 fita",
+      "normalizedTokens": [
+        "fita",
+        "internacional",
+        "animacao"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 70000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-05-27",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "2513537",
+      "nome": "Apresentações dos Bois Caprichoso e Garantido em Parintins 2026",
+      "coreName": "apresentacoes dos bois caprichoso e garantido em parintins",
+      "normalizedTokens": [
+        "apresentacoes",
+        "bois",
+        "caprichoso",
+        "garantido",
+        "parintins"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 2680000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-08-27",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "259264",
+      "nome": "Rio Carnaval: O Maior Espetáculo da Terra - Exposição Imersiva",
+      "coreName": "rio carnaval o maior espetaculo da terra",
+      "normalizedTokens": [
+        "carnaval",
+        "maior",
+        "espetaculo",
+        "terra",
+        "exposicao",
+        "imersiva"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 5099993.63,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-09-03",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "2512305",
+      "nome": "MELHORES DO MUNDO 30 ANOS",
+      "coreName": "melhores do mundo 30 anos",
+      "normalizedTokens": [
+        "melhores",
+        "mundo"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 1200000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-06-09",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "245395",
+      "nome": "FAFÁ DE BELÉM, O MUSICAL",
+      "coreName": "fafa de belem o musical",
+      "normalizedTokens": [
+        "fafa",
+        "belem",
+        "musical"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 4273200,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-11-12",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "254662",
+      "nome": "Plano Plurianual 2026-2027 - Museu do Futebol",
+      "coreName": "",
+      "normalizedTokens": [
+        "museu",
+        "futebol"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 2000000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-10-01",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "2414414",
+      "nome": "FotoAtiva 40 Anos-Luz",
+      "coreName": "fotoativa 40 anos luz",
+      "normalizedTokens": [
+        "fotoativa"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 290711.03,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-06-18",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "257590",
+      "nome": "Plano Bianual de Atividades da Associacao Brasileira Mostra Internacional de Cinema - 2026/2027",
+      "coreName": "de atividades da associacao brasileira mostra internacional de cinema",
+      "normalizedTokens": [
+        "associacao",
+        "internacional"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 3610000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-10-01",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "2416164",
+      "nome": "Festival Cultural e Feira Camponesa",
+      "coreName": "cultural e feira camponesa",
+      "normalizedTokens": [
+        "camponesa"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 1200000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-06-19",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "256511",
+      "nome": "Bando de Teatro Olodum - 35 anos de Arte Negra / Plano Bianual",
+      "coreName": "bando de teatro olodum",
+      "normalizedTokens": [
+        "bando",
+        "olodum",
+        "negra"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 1125000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-08-20",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "256585",
+      "nome": "Plano Anual de atividades da Associação Cultura Bloco Carnavalesco Ilê Aiyê - 2026",
+      "coreName": "de atividades da associacao cultura bloco carnavalesco ile aiye",
+      "normalizedTokens": [
+        "associacao",
+        "bloco",
+        "carnavalesco",
+        "aiye"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 2250000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-06-19",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "260315",
+      "nome": "AQUARIUS 2026",
+      "coreName": "aquarius",
+      "normalizedTokens": [
+        "aquarius"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 5855000,
+      "municipio": "Rio de Janeiro",
+      "dataInicio": "2026-06-01",
+      "dataTermino": "2027-02-28",
+      "dataRecibo": "2026-10-01",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "252221",
+      "nome": "Paisagens Imaginárias",
+      "coreName": "paisagens imaginarias",
+      "normalizedTokens": [
+        "paisagens",
+        "imaginarias"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 1560000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-11-23",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "260678",
+      "nome": "Festival Bananada 2026",
+      "coreName": "bananada",
+      "normalizedTokens": [
+        "bananada"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 1700000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-08-13",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "258711",
+      "nome": "RIO DAS OSTRAS JAZZ & BLUES FESTIVAL 2026",
+      "coreName": "rio das ostras jazz blues",
+      "normalizedTokens": [
+        "ostras",
+        "jazz",
+        "blues"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 1400000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-08-20",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "258234",
+      "nome": "CORO HAMORNÍA",
+      "coreName": "coro hamornia",
+      "normalizedTokens": [
+        "coro",
+        "hamornia"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 863479.33,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-07-01",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "2512251",
+      "nome": "FILO - Festival Internacional de Londrina",
+      "coreName": "filo",
+      "normalizedTokens": [
+        "filo",
+        "internacional",
+        "londrina"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 1360000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-07-30",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "2513908",
+      "nome": "54º Festival de Cinema de Gramado",
+      "coreName": "54 de cinema de gramado",
+      "normalizedTokens": [
+        "gramado"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 640000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-07-02",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "262332",
+      "nome": "Cavaleiro de Jorge: Encontros Transformadores na Chapada dos Veadeiros",
+      "coreName": "cavaleiro de jorge encontros transformadores na chapada dos veadeiros",
+      "normalizedTokens": [
+        "cavaleiro",
+        "jorge",
+        "encontros",
+        "transformadores",
+        "chapada",
+        "veadeiros"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 2800000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-10-08",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "262267",
+      "nome": "São João Cultural de Caruaru 2026",
+      "coreName": "sao joao cultural de caruaru",
+      "normalizedTokens": [
+        "joao",
+        "caruaru"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 3150000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-07-28",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "256124",
+      "nome": "Plano Anual de Atividades da Orquestra Sinfônica da Bahia",
+      "coreName": "de atividades da orquestra sinfonica da bahia",
+      "normalizedTokens": [
+        "orquestra",
+        "sinfonica",
+        "bahia"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 350000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-09-10",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "261004",
+      "nome": "São João de Campina Grande 2026",
+      "coreName": "sao joao de campina grande",
+      "normalizedTokens": [
+        "joao",
+        "campina",
+        "grande"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 4000000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-10-28",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "261872",
+      "nome": "Cia de Dança Deborah Colker - Apresentações nacionais e internacionais 2026",
+      "coreName": "cia de danca deborah colker",
+      "normalizedTokens": [
+        "deborah",
+        "colker",
+        "apresentacoes",
+        "nacionais",
+        "internacionais"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 2640000,
+      "municipio": "Rio de Janeiro",
+      "dataInicio": "2026-06-01",
+      "dataTermino": "2026-12-31",
+      "dataRecibo": "2026-09-17",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "245009",
+      "nome": "Feira Diversa",
+      "coreName": "feira diversa",
+      "normalizedTokens": [
+        "diversa"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 250000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-08-10",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "257250",
+      "nome": "21ª CineOP - Mostra de Cinema de Ouro Preto",
+      "coreName": "21 cineop",
+      "normalizedTokens": [
+        "cineop",
+        "ouro",
+        "preto"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 1375000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-09-18",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "2514569",
+      "nome": "FOCUS CIA DE DANCA / circulação e manutenção 2026-2027",
+      "coreName": "focus cia de danca circulacao e manutencao",
+      "normalizedTokens": [
+        "focus"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 2700000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-07-28",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "2510040",
+      "nome": "O Macaco Prego da Macaca Colorida Apronta e Circula",
+      "coreName": "o macaco prego da macaca colorida apronta e circula",
+      "normalizedTokens": [
+        "macaco",
+        "prego",
+        "macaca",
+        "colorida",
+        "apronta",
+        "circula"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 1126792.68,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-07-30",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "261135",
+      "nome": "Samba do Pretinho da Serrinha",
+      "coreName": "samba do pretinho da serrinha",
+      "normalizedTokens": [
+        "samba",
+        "pretinho",
+        "serrinha"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 3084000,
+      "municipio": "Rio de Janeiro",
+      "dataInicio": "2026-04-01",
+      "dataTermino": "2027-12-31",
+      "dataRecibo": "2026-10-08",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "261374",
+      "nome": "PROJETO MAG – MEMORIAL DO AQUÍFERO GUARANI - CAUIM",
+      "coreName": "projeto mag",
+      "normalizedTokens": [
+        "memorial",
+        "aquifero",
+        "guarani",
+        "cauim"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 1200000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-10-22",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "264148",
+      "nome": "FESTIVAL CHORO JAZZ",
+      "coreName": "choro jazz",
+      "normalizedTokens": [
+        "choro",
+        "jazz"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 670000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-07-31",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "2414906",
+      "nome": "Tambo do Bando - Com o pé no galpão e a cabeça na galáxia",
+      "coreName": "tambo do bando",
+      "normalizedTokens": [
+        "tambo",
+        "bando",
+        "galpao",
+        "cabeca",
+        "galaxia"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 79600,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-08-05",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "2414306",
+      "nome": "Negridade Infinita",
+      "coreName": "negridade infinita",
+      "normalizedTokens": [
+        "negridade",
+        "infinita"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 1400000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-08-27",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "255469",
+      "nome": "II Festival Internacional Goitacá de Cinema",
+      "coreName": "ii internacional goitaca de cinema",
+      "normalizedTokens": [
+        "internacional",
+        "goitaca"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 313209.83999999997,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-11-03",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "255481",
+      "nome": "Plano Anual IBCA 2026",
+      "coreName": "ibca",
+      "normalizedTokens": [
+        "ibca"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 1440000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-09-17",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "254078",
+      "nome": "Hemisfério Sol - Manutenção Grupo Grial de Dança",
+      "coreName": "hemisferio sol",
+      "normalizedTokens": [
+        "hemisferio",
+        "grupo",
+        "grial"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 1438296.14,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-08-06",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "252977",
+      "nome": "Planos Pro Futuro 2026",
+      "coreName": "planos pro futuro",
+      "normalizedTokens": [
+        "planos",
+        "futuro"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 1956505.34,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-11-12",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "254657",
+      "nome": "Plano Anual MAC Niterói",
+      "coreName": "mac niteroi",
+      "normalizedTokens": [
+        "niteroi"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 2400000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-11-12",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "2513879",
+      "nome": "Bonito CineSur – Festival de Cinema Sul-americano de Bonito - 2026",
+      "coreName": "bonito cinesur",
+      "normalizedTokens": [
+        "bonito",
+        "cinesur",
+        "americano"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 400000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-11-12",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "252217",
+      "nome": "NFTs da Amazônia - Arte Digital",
+      "coreName": "nfts da amazonia",
+      "normalizedTokens": [
+        "nfts",
+        "amazonia",
+        "digital"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 177633,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-11-05",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "255142",
+      "nome": "INFÂNCIA ROUBADA",
+      "coreName": "infancia roubada",
+      "normalizedTokens": [
+        "infancia",
+        "roubada"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 1397440,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-08-13",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "257480",
+      "nome": "FESTIVAL FAVELA CRIA",
+      "coreName": "favela cria",
+      "normalizedTokens": [
+        "favela",
+        "cria"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 3200000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-10-29",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "264503",
+      "nome": "Corredor Cultural do Centro Histórico de Natal",
+      "coreName": "corredor cultural do centro historico de natal",
+      "normalizedTokens": [
+        "corredor",
+        "centro",
+        "historico",
+        "natal"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 959998,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-08-13",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "264534",
+      "nome": "Opera do Malandro - Rio de Janeiro",
+      "coreName": "opera do malandro",
+      "normalizedTokens": [
+        "opera",
+        "malandro"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 3200000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-10-01",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "2513804",
+      "nome": "MIMO FESTIVAL 2026",
+      "coreName": "mimo",
+      "normalizedTokens": [
+        "mimo"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 3150000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-10-09",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "254963",
+      "nome": "PLANO ANUAL DO CENTRO CULTURAL LÁ DA FAVELINHA - FIKA RYKA FAVELINHA 2026",
+      "coreName": "do centro cultural la da favelinha",
+      "normalizedTokens": [
+        "centro",
+        "favelinha",
+        "fika",
+        "ryka"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 800000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-08-20",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "261034",
+      "nome": "Festival de Cirandas de Manacapuru/ Apresentação Ciranda Guerreiros Mura da Liberdade",
+      "coreName": "de cirandas de manacapuru apresentacao ciranda guerreiros mura da liberdade",
+      "normalizedTokens": [
+        "cirandas",
+        "manacapuru",
+        "apresentacao",
+        "ciranda",
+        "guerreiros",
+        "mura",
+        "liberdade"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 2550000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-10-01",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "2316262",
+      "nome": "2ª Edição - Bons Ventos aos Quatro Cantos do RJ",
+      "coreName": "",
+      "normalizedTokens": [
+        "bons",
+        "ventos",
+        "quatro",
+        "cantos"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 1599200,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-08-27",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "261237",
+      "nome": "Festival Harmonia - 4ª Edição",
+      "coreName": "harmonia",
+      "normalizedTokens": [
+        "harmonia"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 2800000,
+      "municipio": "Rio de Janeiro",
+      "dataInicio": "2026-04-06",
+      "dataTermino": "2027-12-31",
+      "dataRecibo": "2026-09-28",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "2412275",
+      "nome": "Memória Cantada: exposição da vida e obra de Wilson Ney",
+      "coreName": "memoria cantada exposicao da vida e obra de wilson ney",
+      "normalizedTokens": [
+        "memoria",
+        "cantada",
+        "exposicao",
+        "vida",
+        "obra",
+        "wilson"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 131628.24,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-10-28",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "264579",
+      "nome": "O Maior São João do Cerrado",
+      "coreName": "o maior sao joao do cerrado",
+      "normalizedTokens": [
+        "maior",
+        "joao",
+        "cerrado"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 1320000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-09-24",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "254081",
+      "nome": "TRISCA Festival de Arte com Criança",
+      "coreName": "trisca de arte com crianca",
+      "normalizedTokens": [
+        "trisca",
+        "crianca"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 280000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-09-08",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "239272",
+      "nome": "Circuito Cultural: A Música do Rio Grande - 2ª Edição",
+      "coreName": "circuito cultural a musica do rio grande",
+      "normalizedTokens": [
+        "grande"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 165601.85,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-10-08",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "2510130",
+      "nome": "NAÇÃO ZUMBI: REALIDADE ATÔMICA",
+      "coreName": "nacao zumbi realidade atomica",
+      "normalizedTokens": [
+        "nacao",
+        "zumbi",
+        "realidade",
+        "atomica"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 450000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-09-10",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "261911",
+      "nome": "Clássicos do Brasil 2026 - Recife e Rio de Janeiro",
+      "coreName": "classicos do brasil",
+      "normalizedTokens": [
+        "classicos",
+        "recife"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 7286000,
+      "municipio": "Rio de Janeiro",
+      "dataInicio": "2026-03-20",
+      "dataTermino": "2027-03-30",
+      "dataRecibo": "2026-10-26",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "2511332",
+      "nome": "33º PORTO ALEGRE EM CENA",
+      "coreName": "33 porto alegre em cena",
+      "normalizedTokens": [
+        "porto",
+        "alegre",
+        "cena"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 2400000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-09-14",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "262728",
+      "nome": "Trem do Samba pelas Estradas 2026",
+      "coreName": "trem do samba pelas estradas",
+      "normalizedTokens": [
+        "trem",
+        "samba",
+        "pelas",
+        "estradas"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 750000,
+      "municipio": "Rio de Janeiro",
+      "dataInicio": "2026-08-03",
+      "dataTermino": "2027-05-31",
+      "dataRecibo": "2026-09-14",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "246783",
+      "nome": "ARENA FEMINISTA - GIRA RS",
+      "coreName": "arena feminista",
+      "normalizedTokens": [
+        "arena",
+        "feminista",
+        "gira"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 278314.8,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-09-15",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "2514990",
+      "nome": "HackTown 2026",
+      "coreName": "hacktown",
+      "normalizedTokens": [
+        "hacktown"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 950000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-10-15",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "258761",
+      "nome": "RIO/SP GASTRONOMIA 2026",
+      "coreName": "rio sp gastronomia",
+      "normalizedTokens": [
+        "gastronomia"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 2484000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-10-01",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "261665",
+      "nome": "59º Festival de Brasília do Cinema Brasileiro",
+      "coreName": "59 de brasilia do cinema brasileiro",
+      "normalizedTokens": [
+        "brasilia"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 1600000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-10-23",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "234158",
+      "nome": "Cinema, cultura e lazer - 3ª Edição",
+      "coreName": "cinema cultura e lazer",
+      "normalizedTokens": [
+        "lazer"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 380000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-09-23",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "262941",
+      "nome": "1ª MOSTRA DE CINEMA DAS CIDADES DA BACIA DE CAMPOS: O OLHAR DA GERAÇÃO Z SOBRE O SEU MUNDO",
+      "coreName": "1 mostra de cinema das cidades da bacia de campos o olhar da geracao z sobre o seu mundo",
+      "normalizedTokens": [
+        "cidades",
+        "bacia",
+        "campos",
+        "olhar",
+        "geracao",
+        "mundo"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 320000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-09-28",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "247819",
+      "nome": "Festival Ocean Week 2026",
+      "coreName": "ocean week",
+      "normalizedTokens": [
+        "ocean",
+        "week"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 674921,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-11-05",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "255624",
+      "nome": "HACKTUDO 2026 - Festival de Cultura Digital",
+      "coreName": "hacktudo",
+      "normalizedTokens": [
+        "hacktudo",
+        "digital"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 2810000,
+      "municipio": "Rio de Janeiro",
+      "dataInicio": "2026-01-01",
+      "dataTermino": "2027-01-31",
+      "dataRecibo": "2026-12-10",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "264109",
+      "nome": "NOVAS ESTRELAS NEGRAS - DA PERIFERIA AO EMPODERAMENTO MUSICAL NOS PALCOS E NAS TELAS",
+      "coreName": "novas estrelas negras",
+      "normalizedTokens": [
+        "novas",
+        "estrelas",
+        "negras",
+        "periferia",
+        "empoderamento",
+        "musical",
+        "palcos",
+        "telas"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 950000,
+      "municipio": "Rio de Janeiro",
+      "dataInicio": "2026-09-10",
+      "dataTermino": "2028-02-06",
+      "dataRecibo": "2026-10-21",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "252216",
+      "nome": "OCUPACAO CASA NINHO - TERRITORIOS CARIRI - 2026",
+      "coreName": "ocupacao casa ninho",
+      "normalizedTokens": [
+        "ocupacao",
+        "casa",
+        "ninho",
+        "territorios",
+        "cariri"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 197000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-10-22",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "2513761",
+      "nome": "VARANDA CULTURAL DE NAZARÉ 2026",
+      "coreName": "varanda cultural de nazare",
+      "normalizedTokens": [
+        "varanda",
+        "nazare"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 200000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-10-26",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "2510146",
+      "nome": "20ª Mostra CineBH",
+      "coreName": "20 mostra cinebh",
+      "normalizedTokens": [
+        "cinebh"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 715000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-10-27",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "254079",
+      "nome": "Língua em Re[vista][volta]",
+      "coreName": "lingua em re vista volta",
+      "normalizedTokens": [
+        "lingua",
+        "vista",
+        "volta"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 91434.84,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-10-30",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "243313",
+      "nome": "ENARTINHO",
+      "coreName": "enartinho",
+      "normalizedTokens": [
+        "enartinho"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 266166,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-10-30",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "265583",
+      "nome": "PLANO PLURIANUAL DE ATIVIDADES ORQUESTRA OURO PRETO 2027 – 2030",
+      "coreName": "de atividades orquestra ouro preto",
+      "normalizedTokens": [
+        "orquestra",
+        "ouro",
+        "preto",
+        "2030"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 200000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-11-05",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "262677",
+      "nome": "Nós do Morro 40 anos",
+      "coreName": "nos do morro 40 anos",
+      "normalizedTokens": [
+        "morro"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 201280,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-11-06",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "2510850",
+      "nome": "Circulação In-Cena - 20 anos de estrada.",
+      "coreName": "circulacao in cena",
+      "normalizedTokens": [
+        "cena",
+        "estrada"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 28591.35,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-11-12",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "2515338",
+      "nome": "Festival de Circo do Brasil - 20ª Edição",
+      "coreName": "de circo do brasil",
+      "normalizedTokens": [
+        "circo"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 240000,
+      "municipio": "Rio de Janeiro",
+      "dataRecibo": "2026-11-19",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "268909",
+      "nome": "Cia de Dança Deborah Colker - Apresentações Sudeste e Nordeste",
+      "coreName": "cia de danca deborah colker",
+      "normalizedTokens": [
+        "deborah",
+        "colker",
+        "apresentacoes",
+        "sudeste",
+        "nordeste"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 880000,
+      "municipio": "Rio de Janeiro",
+      "dataInicio": "2027-01-04",
+      "dataTermino": "2027-09-01",
+      "dataRecibo": "2026-11-19",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    },
+    {
+      "pronac": "267174",
+      "nome": "A Festa da Arvore do Rio 2026",
+      "coreName": "a festa da arvore do rio",
+      "normalizedTokens": [
+        "arvore"
+      ],
+      "brand": "petrobras",
+      "valorCaptado": 150000,
+      "municipio": "Rio de Janeiro",
+      "dataInicio": "2026-07-01",
+      "dataTermino": "2028-05-31",
+      "dataRecibo": "2026-12-23",
+      "doador": "PETROLEO BRASILEIRO S A PETROBRAS"
+    }
+  ]
+}
