@@ -61,7 +61,11 @@ function scoreEvent(event: CulturalEvent, terms: string[]): number {
   const subtitle = normalizeText(event.subtitle ?? '');
   const venue = normalizeText(event.venueName);
   const neighborhood = normalizeText(event.neighborhood);
-  const tags = normalizeText(event.tags.join(' '));
+  const tags = normalizeText(
+    [...event.tags, event.discoverySource ?? '', event.sponsorshipEvidence ?? '', event.pronac ?? ''].join(
+      ' ',
+    ),
+  );
   const description = normalizeText(event.description);
 
   let total = 0;

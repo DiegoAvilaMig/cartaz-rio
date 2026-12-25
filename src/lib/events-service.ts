@@ -53,9 +53,16 @@ export function mergeEvents(
     if (existing && existing.source === 'seed') {
       byKey.set(key, {
         ...existing,
-        // Mantém os metadados curados mais limpos e anexa timestamp de confirmação do scraper
+        // Mantém os metadados curados mais limpos e anexa evidências/timestamps do scraper
         scrapedAt: scraped.scrapedAt,
         discoveredAt: scraped.discoveredAt,
+        ...(scraped.discoverySource && !existing.discoverySource
+          ? { discoverySource: scraped.discoverySource }
+          : {}),
+        ...(scraped.sponsorshipEvidence && !existing.sponsorshipEvidence
+          ? { sponsorshipEvidence: scraped.sponsorshipEvidence }
+          : {}),
+        ...(scraped.pronac && !existing.pronac ? { pronac: scraped.pronac } : {}),
         isNewToday: false,
       });
     } else if (!existing) {
@@ -145,9 +152,11 @@ export async function runFullSync(options?: {
       } else {
         discoveredAt = nowISO;
         newEventsCount += 1;
-        const sourceIdMatch = ev.id.split('-').slice(1, 3).join('-');
         const matchedSource = sources.find(
-          (s) => ev.id.startsWith(`scraper-${s.sourceId}-`) || s.sourceId === sourceIdMatch,
+          (s) =>
+            ev.id.startsWith(`scraper-${s.sourceId}-`) ||
+            (s.sourceId === 'salic-rouanet' && ev.id.startsWith('scraper-salic-')) ||
+            (s.sourceId === 'portais-culturais-rj' && ev.id.startsWith('scraper-portal-')),
         );
         if (matchedSource) {
           addedCountBySource.set(

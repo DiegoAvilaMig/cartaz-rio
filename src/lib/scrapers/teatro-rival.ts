@@ -61,6 +61,7 @@ export const teatroRivalScraper: ScraperAdapter = {
   id: 'teatro-rival',
   name: 'Teatro Rival Petrobras',
   brand: 'petrobras',
+  group: 'espacos-fixos',
   async run() {
     const startedAt = Date.now();
     try {
@@ -81,7 +82,7 @@ export const teatroRivalScraper: ScraperAdapter = {
       }
       return {
         events,
-        report: buildReport(this.id, this.name, this.brand, startedAt, events),
+        report: buildReport(this.id, this.name, this.brand, this.group, startedAt, events),
       };
     } catch (error) {
       return {
@@ -90,6 +91,7 @@ export const teatroRivalScraper: ScraperAdapter = {
           this.id,
           this.name,
           this.brand,
+          this.group,
           startedAt,
           [],
           error instanceof Error ? error.message : 'Erro ao coletar Teatro Rival',

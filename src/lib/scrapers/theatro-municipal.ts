@@ -14,6 +14,7 @@ export const theatroMunicipalScraper: ScraperAdapter = {
   id: 'theatro-municipal',
   name: 'Theatro Municipal RJ',
   brand: 'petrobras',
+  group: 'espacos-fixos',
   async run() {
     const startedAt = Date.now();
     try {
@@ -68,7 +69,7 @@ export const theatroMunicipalScraper: ScraperAdapter = {
 
       return {
         events: events.slice(0, 15),
-        report: buildReport(this.id, this.name, this.brand, startedAt, events.slice(0, 15)),
+        report: buildReport(this.id, this.name, this.brand, this.group, startedAt, events.slice(0, 15)),
       };
     } catch (error) {
       return {
@@ -77,6 +78,7 @@ export const theatroMunicipalScraper: ScraperAdapter = {
           this.id,
           this.name,
           this.brand,
+          this.group,
           startedAt,
           [],
           error instanceof Error ? error.message : 'Erro ao coletar Theatro Municipal',

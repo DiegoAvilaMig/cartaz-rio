@@ -13,6 +13,7 @@ export const opesScraper: ScraperAdapter = {
   id: 'opes',
   name: 'Orquestra Petrobras Sinfônica',
   brand: 'petrobras',
+  group: 'espacos-fixos',
   async run() {
     const startedAt = Date.now();
     try {
@@ -73,7 +74,7 @@ export const opesScraper: ScraperAdapter = {
 
       return {
         events: events.slice(0, 12),
-        report: buildReport(this.id, this.name, this.brand, startedAt, events.slice(0, 12)),
+        report: buildReport(this.id, this.name, this.brand, this.group, startedAt, events.slice(0, 12)),
       };
     } catch (error) {
       return {
@@ -82,6 +83,7 @@ export const opesScraper: ScraperAdapter = {
           this.id,
           this.name,
           this.brand,
+          this.group,
           startedAt,
           [],
           error instanceof Error ? error.message : 'Erro ao coletar OPES',

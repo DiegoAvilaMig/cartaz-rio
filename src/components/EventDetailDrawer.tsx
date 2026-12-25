@@ -175,10 +175,31 @@ export function EventDetailDrawer({
             </p>
           </div>
 
-          {venue?.sponsorshipNote && (
-            <div className="mt-5 rounded-md bg-[var(--surface)] p-3.5 text-[12px] leading-[1.5] text-[var(--text-secondary)]">
-              <span className="font-medium text-[var(--text-primary)]">Vínculo de patrocínio: </span>
-              {venue.sponsorshipNote}
+          {(venue?.sponsorshipNote || event.sponsorshipEvidence || event.discoverySource || event.pronac) && (
+            <div className="mt-5 space-y-1.5 rounded-md bg-[var(--surface)] p-3.5 text-[12px] leading-[1.5] text-[var(--text-secondary)]">
+              <p>
+                <span className="font-medium text-[var(--text-primary)]">Vínculo de patrocínio: </span>
+                {event.sponsorshipEvidence ?? venue?.sponsorshipNote}
+              </p>
+              {event.discoverySource && (
+                <p>
+                  <span className="font-medium text-[var(--text-primary)]">Fonte: </span>
+                  {event.discoverySource}
+                </p>
+              )}
+              {event.pronac && (
+                <p className="tabular-nums">
+                  <span className="font-medium text-[var(--text-primary)]">Lei Rouanet (PRONAC): </span>
+                  <a
+                    href={`https://versalic.cultura.gov.br/#/projetos/${event.pronac}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline underline-offset-2 hover:text-[var(--text-primary)]"
+                  >
+                    {event.pronac}
+                  </a>
+                </p>
+              )}
             </div>
           )}
 

@@ -8,7 +8,7 @@ import {
   Plus,
   RefreshCw,
 } from 'lucide-react';
-import type { SyncMetadata } from '@/types/event';
+import { SYNC_GROUP_LABELS, type SyncMetadata, type SyncSourceGroup } from '@/types/event';
 import { formatRioDateTime } from '@/lib/format';
 
 export type ActiveTab = 'agenda' | 'espacos' | 'calendario';
@@ -141,46 +141,73 @@ export function Header({
                   </dl>
 
                   {syncMeta.sources.length > 0 ? (
-                    <ul className="mt-2.5 max-h-48 space-y-1.5 overflow-y-auto pr-1 text-[12px]">
-                      {syncMeta.sources.map((src) => (
-                        <li
-                          key={src.sourceId}
-                          className="flex items-center justify-between gap-2"
-                        >
-                          <span className="flex min-w-0 items-center gap-1.5 text-[var(--text-secondary)]">
-                            <span
-                              className="h-1.5 w-1.5 shrink-0 rounded-full"
-                              style={{
-                                backgroundColor:
-                                  src.brand === 'claro' ? 'var(--claro)' : 'var(--petrobras)',
-                              }}
-                            />
-                            <span className="truncate">{src.sourceName}</span>
-                          </span>
-                          <span className="flex shrink-0 items-center gap-1 tabular-nums text-[11px]">
-                            {src.status === 'ok' && (
-                              <span className="inline-flex items-center gap-1 text-[var(--petrobras-text)]">
-                                <Check className="h-3 w-3" strokeWidth={2} />
-                                {src.foundCount}
-                                {src.addedCount > 0 ? ` (+${src.addedCount})` : ''}
-                              </span>
-                            )}
-                            {src.status === 'empty' && (
-                              <span className="text-[var(--text-tertiary)]">0 itens</span>
-                            )}
-                            {src.status === 'error' && (
-                              <span
-                                className="inline-flex items-center gap-1 text-[var(--claro-text)]"
-                                title={src.errorMessage}
-                              >
-                                <AlertCircle className="h-3 w-3" strokeWidth={1.8} />
-                                falha
-                              </span>
-                            )}
-                          </span>
-                        </li>
-                      ))}
-                    </ul>
+                    <div className="mt-2.5 max-h-64 space-y-3 overflow-y-auto pr-1 text-[12px]">
+                      {(
+                        ['bilheterias', 'leis-incentivo', 'empresas-portais', 'espacos-fixos'] as SyncSourceGroup[]
+                      ).map((groupKey) => {
+                        const groupSources = syncMeta.sources.filter(
+                          (s) => (s.group ?? 'espacos-fixos') === groupKey,
+                        );
+                        if (groupSources.length === 0) return null;
+                        return (
+                          <div key={groupKey}>
+                            <p className="mb-1 text-[10px] font-semibold uppercase tracking-[0.06em] text-[var(--text-tertiary)]">
+                              {SYNC_GROUP_LABELS[groupKey]}
+                            </p>
+                            <ul className="space-y-1">
+                              {groupSources.map((src) => (
+                                <li
+                                  key={src.sourceId}
+                                  className="flex items-center justify-between gap-2"
+                                >
+                                  <span className="flex min-w-0 items-center gap-1.5 text-[var(--text-secondary)]">
+                                    <span
+                                      className="h-1.5 w-1.5 shrink-0 rounded-full"
+                                      style={{
+                                        backgroundColor:
+                                          src.brand === 'claro'
+                                            ? 'var(--claro)'
+                                            : src.brand === 'petrobras'
+                                              ? 'var(--petrobras)'
+                                              : 'var(--border-strong)',
+                                      }}
+                                    />
+                                    <span className="truncate">{src.sourceName}</span>
+                                  </span>
+                                  <span className="flex shrink-0 items-center gap-1 tabular-nums text-[11px]">
+                                    {src.status === 'ok' && (
+                                      <span className="inline-flex items-center gap-1 text-[var(--petrobras-text)]">
+                                        <Check className="h-3 w-3" strokeWidth={2} />
+                                        {typeof src.checkedCount === 'number' && src.checkedCount > 0
+                                          ? `${src.checkedCount}→${src.foundCount}`
+                                          : src.foundCount}
+                                        {src.addedCount > 0 ? ` (+${src.addedCount})` : ''}
+                                      </span>
+                                    )}
+                                    {src.status === 'empty' && (
+                                      <span className="text-[var(--text-tertiary)]">
+                                        {typeof src.checkedCount === 'number' && src.checkedCount > 0
+                                          ? `${src.checkedCount}→0`
+                                          : '0 itens'}
+                                      </span>
+                                    )}
+                                    {src.status === 'error' && (
+                                      <span
+                                        className="inline-flex items-center gap-1 text-[var(--claro-text)]"
+                                        title={src.errorMessage}
+                                      >
+                                        <AlertCircle className="h-3 w-3" strokeWidth={1.8} />
+                                        falha
+                                      </span>
+                                    )}
+                                  </span>
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                        );
+                      })}
+                    </div>
                   ) : (
                     <p className="mt-2.5 text-[12px] text-[var(--text-tertiary)]">
                       Nenhuma busca ao vivo executada ainda nesta sessão.

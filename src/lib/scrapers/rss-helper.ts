@@ -1,0 +1,159 @@
+import { parseBrazilianDateRange } from '@/lib/date-parser';
+import type { CulturalEvent } from '@/types/event';
+import {
+  detectBrandSponsorshipInText,
+  isRioDeJaneiroEvent,
+  matchFixedVenue,
+  normalizeForMatch,
+} from './sponsorship-verifier';
+import {
+  decodeEntities,
+  fetchWithTimeout,
+  inferCategory,
+  inferRegionFromText,
+  JSON_HEADERS,
+  slugify,
+} from './types';
+
+export interface RssItem {
+  title: string;
+  link: string;
+  pubDate: string;
+  description: string;
+}
+
+export async function fetchGoogleNewsRss(query: string, timeoutMs = 7000): Promise<RssItem[]> {
+  const url = `https://news.google.com/rss/search?q=${encodeURIComponent(query)}&hl=pt-BR&gl=BR&ceid=BR:pt-419`;
+  const res = await fetchWithTimeout(
+    url,
+    { ...JSON_HEADERS, Accept: 'application/xml,text/xml;q=0.9,*/*;q=0.8' },
+    timeoutMs,
+  );
+  if (!res.ok) {
+    throw new Error(`HTTP ${res.status} Google News RSS`);
+  }
+  const xml = await res.text();
+  const items: RssItem[] = [];
+  const itemRegex = /<item>([\s\S]*?)<\/item>/g;
+  let m: RegExpExecArray | null;
+
+  while ((m = itemRegex.exec(xml)) !== null) {
+    const block = m[1];
+    const extract = (tag: string) => {
+      const match = block.match(new RegExp(`<${tag}[^>]*>([\\s\\S]*?)</${tag}>`));
+      if (!match) return '';
+      return decodeEntities(match[1].replace(/<!\[CDATA\[|\]\]>/g, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim());
+    };
+    const title = extract('title').replace(/\s+-\s+.{2,35}$/, '').trim();
+    const link = extract('link');
+    const pubDate = extract('pubDate');
+    const description = extract('description');
+    if (title && link) {
+      items.push({ title, link, pubDate, description });
+    }
+  }
+
+  return items;
+}
+
+const CORPORATE_NOISE =
+  /\b(acoes?|b3|ibovespa|dividendos?|balanco|lucro|prejuizo|trimestre|petroleo|barril|brent|refinaria|plataforma|lula|bolsonaro|governo|greve|demissao|protesto|sindicato|operadora|banda larga|fibra|5g|anatel|planos? de celular|roaming|fatura|reclamacao|procon)\b/;
+
+const CULTURAL_SIGNAL =
+  /\b(show|festival|festa|teatro|espetaculo|peca|musical|concerto|orquestra|samba|bossa|mpb|rock|bloco|carnaval|exposicao|mostra|cinema|filme|museu|galeria|rio open|rio2c|web summit|gastronomia|edital|selecao|cultural|ingresso|pre-venda|palco|turne|apresenta|temporada)\b/;
+
+export function rssItemsToEvents(options: {
+  items: RssItem[];
+  sourceId: string;
+  discoverySource: string;
+  maxAgeDays?: number;
+  maxItems?: number;
+  requireRio?: boolean;
+  extraFilter?: (item: RssItem) => boolean;
+}): { events: CulturalEvent[]; checkedCount: number } {
+  const now = new Date();
+  const nowISO = now.toISOString();
+  const maxAgeMs = (options.maxAgeDays ?? 210) * 24 * 60 * 60 * 1000;
+  const minEventDate = new Date(now.getTime() - 21 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
+
+  const events: CulturalEvent[] = [];
+  const seen = new Set<string>();
+
+  for (const item of options.items) {
+    if (options.extraFilter && !options.extraFilter(item)) continue;
+
+    const combined = `${item.title} ${item.description}`;
+    const norm = normalizeForMatch(combined);
+
+    if (CORPORATE_NOISE.test(norm) && !/\b(festival|show|teatro|espetaculo|rio open|selecao petrobras cultural)\b/.test(norm)) {
+      continue;
+    }
+    if (!CULTURAL_SIGNAL.test(norm)) continue;
+
+    const pubTs = Date.parse(item.pubDate);
+    if (!Number.isNaN(pubTs) && now.getTime() - pubTs > maxAgeMs) continue;
+
+    if ((options.requireRio ?? true) && !isRioDeJaneiroEvent(combined)) continue;
+
+    const venue = matchFixedVenue(combined);
+    const brandMatch = venue
+      ? {
+          brand: venue.brand,
+          evidence: `Espaço com patrocínio fixo: ${venue.name}`,
+          confidence: 'alta' as const,
+        }
+      : detectBrandSponsorshipInText(combined);
+    if (!brandMatch) continue;
+
+    const pubRef = !Number.isNaN(pubTs) ? new Date(pubTs) : now;
+    const parsed =
+      parseBrazilianDateRange(item.title, pubRef) ??
+      parseBrazilianDateRange(item.description, pubRef) ??
+      (!Number.isNaN(pubTs) ? parseBrazilianDateRange(pubRef.toISOString().slice(0, 10), now) : null);
+    if (!parsed) continue;
+
+    const endCheck = parsed.endDate ?? parsed.startDate;
+    if (endCheck < minEventDate) continue;
+
+    const titleClean = item.title.slice(0, 140);
+    const key = `${brandMatch.brand}-${slugify(titleClean).slice(0, 32)}-${parsed.startDate.slice(0, 7)}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+
+    const region = venue?.region ?? inferRegionFromText(combined);
+
+    events.push({
+      id: `scraper-${options.sourceId}-${slugify(titleClean).slice(0, 32)}-${parsed.startDate}`,
+      title: titleClean,
+      brand: brandMatch.brand,
+      sponsorshipType: venue ? 'fixo' : 'pontual',
+      category: inferCategory(combined, 'festival'),
+      ...(venue ? { venueId: venue.id } : {}),
+      venueName: venue?.name ?? 'Rio de Janeiro (consulte matéria)',
+      neighborhood: venue?.neighborhood ?? 'Rio de Janeiro',
+      region: region === 'outra' ? 'centro-lapa' : region,
+      startDate: parsed.startDate,
+      ...(parsed.endDate ? { endDate: parsed.endDate } : {}),
+      priceInfo:
+        brandMatch.brand === 'claro'
+          ? 'Consulte benefícios Claro Clube / link oficial'
+          : 'Consulte bilheteria ou gratuidade no link',
+      description:
+        item.description && item.description.length > 25 && item.description !== item.title
+          ? item.description.slice(0, 280)
+          : `Evento identificado via ${options.discoverySource}.`,
+      url: item.link,
+      tags: [brandMatch.brand, slugify(options.discoverySource)],
+      status: 'confirmado',
+      source: 'scraper',
+      scrapedAt: nowISO,
+      discoverySource: options.discoverySource,
+      sponsorshipEvidence: brandMatch.evidence,
+      confidence: brandMatch.confidence,
+    });
+
+    if (events.length >= (options.maxItems ?? 12)) break;
+  }
+
+  return { events, checkedCount: options.items.length };
+}

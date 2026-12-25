@@ -1,15 +1,36 @@
-import type { Brand, CulturalEvent, EventCategory, SyncSourceReport } from '@/types/event';
+import type {
+  Brand,
+  CulturalEvent,
+  EventCategory,
+  SyncSourceGroup,
+  SyncSourceReport,
+} from '@/types/event';
+
+export interface RouanetProjectEntry {
+  pronac: string;
+  nome: string;
+  normalizedTokens: string[];
+  brand: Brand;
+  valorCaptado: number;
+  municipio: string;
+}
+
+export interface ScraperContext {
+  rouanetIndex: RouanetProjectEntry[];
+}
 
 export interface ScraperResult {
   events: CulturalEvent[];
   report: SyncSourceReport;
+  rouanetIndex?: RouanetProjectEntry[];
 }
 
 export interface ScraperAdapter {
   id: string;
   name: string;
-  brand: Brand;
-  run: () => Promise<ScraperResult>;
+  brand: Brand | 'ambas';
+  group: SyncSourceGroup;
+  run: (context?: ScraperContext) => Promise<ScraperResult>;
 }
 
 export const BROWSER_HEADERS: Record<string, string> = {
@@ -65,7 +86,7 @@ export function inferCategory(text: string, fallback: EventCategory = 'show'): E
   if (/(exposicao|mostra|cinemateca|cinema|filme|galeria|museu|instalacao|acervo|biblioteca)/.test(lower)) {
     return 'exposicao-cinema';
   }
-  if (/(festival|feijoada|bloco|carnaval|festa|super sabados|gastronomia|verao)/.test(lower)) {
+  if (/(festival|feijoada|bloco|carnaval|festa|baile|reveillon|super sabados|gastronomia|verao|bossa)/.test(lower)) {
     return 'festival';
   }
   if (/(esporte|tenis|rio open|summit|rio2c|conferencia|tecnologia|startup)/.test(lower)) {
@@ -74,10 +95,31 @@ export function inferCategory(text: string, fallback: EventCategory = 'show'): E
   if (/(teatro|peca|espetaculo|monologo|comedia|stand-up|standup|drama|musical|infantojuvenil|infantil|danca)/.test(lower)) {
     return 'teatro';
   }
-  if (/(show|samba|roda|mpb|rock|jazz|pop|tributo|banda|canta|turne)/.test(lower)) {
+  if (/(show|samba|roda|mpb|rock|jazz|pop|tributo|banda|canta|turne|pagode)/.test(lower)) {
     return 'show';
   }
   return fallback;
+}
+
+export function inferRegionFromText(text: string): 'centro-lapa' | 'zona-sul' | 'barra-oeste' | 'outra' {
+  const lower = text
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '');
+  if (/(barra|recreio|jacarepagua|riocentro|cidade das artes|farmasi arena|jeunesse)/.test(lower)) {
+    return 'barra-oeste';
+  }
+  if (
+    /(copacabana|ipanema|leblon|botafogo|flamengo|laranjeiras|gavea|jockey|lagoa|urca|humaita|catete|cosme velho|arpoador|jardim botanico)/.test(
+      lower,
+    )
+  ) {
+    return 'zona-sul';
+  }
+  if (/(centro|lapa|cinelandia|gloria|marina da gloria|saude|gamboa|caju|praca maua|santa teresa|maracana|tijuca|fundicao|circo voador)/.test(lower)) {
+    return 'centro-lapa';
+  }
+  return 'outra';
 }
 
 export function slugify(text: string): string {
@@ -102,19 +144,44 @@ export async function fetchWithTimeout(
   });
 }
 
+export async function mapWithConcurrency<T, R>(
+  items: T[],
+  limit: number,
+  fn: (item: T, index: number) => Promise<R>,
+): Promise<R[]> {
+  const results: R[] = new Array(items.length);
+  let cursor = 0;
+
+  async function worker() {
+    while (cursor < items.length) {
+      const idx = cursor;
+      cursor += 1;
+      results[idx] = await fn(items[idx], idx);
+    }
+  }
+
+  const workers = Array.from({ length: Math.min(limit, items.length) }, () => worker());
+  await Promise.all(workers);
+  return results;
+}
+
 export function buildReport(
   sourceId: string,
   sourceName: string,
-  brand: Brand,
+  brand: Brand | 'ambas',
+  group: SyncSourceGroup,
   startedAt: number,
   events: CulturalEvent[],
   errorMessage?: string,
+  checkedCount?: number,
 ): SyncSourceReport {
   return {
     sourceId,
     sourceName,
     brand,
+    group,
     status: errorMessage ? 'error' : events.length > 0 ? 'ok' : 'empty',
+    ...(typeof checkedCount === 'number' ? { checkedCount } : {}),
     foundCount: events.length,
     addedCount: 0,
     ...(errorMessage ? { errorMessage } : {}),

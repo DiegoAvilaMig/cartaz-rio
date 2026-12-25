@@ -6,14 +6,24 @@ import {
   buildReport,
   fetchWithTimeout,
   inferCategory,
+  mapWithConcurrency,
   slugify,
   type ScraperAdapter,
 } from './types';
 
+function cleanUhuuTitle(rawTitle: string): string {
+  return rawTitle
+    .replace(/\s*\|\s*Uhuu.*$/i, '')
+    .replace(/\s*-\s*\d{1,2}\s*(?:a|e|-)\s*\d{1,2}\s*de\s+[a-zç]+.*$/i, '')
+    .replace(/\s*-\s*\d{1,2}\s*de\s+[a-zç]+.*$/i, '')
+    .trim();
+}
+
 export const teatroClaroScraper: ScraperAdapter = {
   id: 'teatro-claro',
-  name: 'Teatro Claro MAIS RJ',
+  name: 'Teatro Claro MAIS RJ (Uhuu)',
   brand: 'claro',
+  group: 'espacos-fixos',
   async run() {
     const startedAt = Date.now();
     try {
@@ -25,59 +35,92 @@ export const teatroClaroScraper: ScraperAdapter = {
       const $ = cheerio.load(html);
       const now = new Date();
       const nowISO = now.toISOString();
-      const seen = new Set<string>();
-      const events: CulturalEvent[] = [];
 
-      $('article, .event, .espetaculo, .card, .slide, a[href*="/evento/"], a[href*="/espetaculo/"]').each(
-        (_, el) => {
-          const $el = $(el);
-          const title = ($el.find('h1, h2, h3, h4, .title').first().text() || $el.attr('title') || '')
-            .replace(/\s+/g, ' ')
-            .trim();
-          if (!title || title.length < 4 || title.length > 110) return;
+      const uhuuUrls = new Set<string>();
+      $('a[href*="uhuu.com/evento/"]').each((_, el) => {
+        const href = $(el).attr('href');
+        if (href && href.includes('/rj/rio-de-janeiro/')) {
+          uhuuUrls.add(href.split('?')[0]);
+        }
+      });
 
-          const blockText = $el.text().replace(/\s+/g, ' ').trim();
-          const parsed = parseBrazilianDateRange(title, now) ?? parseBrazilianDateRange(blockText, now);
-          if (!parsed) return;
+      const urls = Array.from(uhuuUrls).slice(0, 16);
+      const fetched = await mapWithConcurrency(urls, 4, async (url): Promise<CulturalEvent | null> => {
+        try {
+          const evRes = await fetchWithTimeout(url, BROWSER_HEADERS, 6000);
+          if (!evRes.ok) return null;
+          const evHtml = await evRes.text();
+          const $ev = cheerio.load(evHtml);
 
-          const key = `${slugify(title)}-${parsed.startDate}`;
-          if (seen.has(key)) return;
-          seen.add(key);
+          const rawTitle =
+            $ev('meta[property="og:title"]').attr('content') ||
+            $ev('title').text() ||
+            $ev('h1').first().text() ||
+            '';
+          const title = cleanUhuuTitle(rawTitle);
+          if (!title || title.length < 3) return null;
 
-          const href = $el.is('a') ? $el.attr('href') : $el.find('a').first().attr('href');
-          const url = href
-            ? href.startsWith('http')
-              ? href
-              : new URL(href, 'https://teatroclaromaisrj.com.br/').toString()
-            : 'https://teatroclaromaisrj.com.br/';
+          const pageTitle = $ev('title').text();
+          const ogDesc = $ev('meta[property="og:description"]').attr('content') ?? '';
+          const bodyText = $ev('body').text().replace(/\s+/g, ' ').slice(0, 2000);
 
-          events.push({
-            id: `scraper-teatro-claro-${key}`,
-            title,
+          const parsed =
+            parseBrazilianDateRange(pageTitle, now) ??
+            parseBrazilianDateRange(rawTitle, now) ??
+            parseBrazilianDateRange(ogDesc, now) ??
+            parseBrazilianDateRange(bodyText, now);
+          if (!parsed) return null;
+
+          const cleanDesc =
+            ogDesc && !/garanta seu ingresso para os melhores eventos/i.test(ogDesc)
+              ? ogDesc.slice(0, 260)
+              : `Temporada oficial no Teatro Claro MAIS RJ (Copacabana). Consulte sessões e descontos Claro Clube na bilheteria Uhuu.`;
+
+          return {
+            id: `scraper-teatro-claro-uhuu-${slugify(title)}-${parsed.startDate}`,
+            title: title.slice(0, 140),
             brand: 'claro',
             sponsorshipType: 'fixo',
-            category: inferCategory(`${title} ${blockText}`, 'show'),
+            category: inferCategory(`${title} ${cleanDesc}`, 'teatro'),
             venueId: 'teatro-claro-rj',
             venueName: 'Teatro Claro MAIS RJ',
             neighborhood: 'Copacabana',
             region: 'zona-sul',
             startDate: parsed.startDate,
             ...(parsed.endDate ? { endDate: parsed.endDate } : {}),
-            priceInfo: 'Desconto Claro Clube (consulte bilheteria)',
-            description:
-              blockText.slice(0, 220) || 'Espetáculo publicado no site oficial do Teatro Claro MAIS RJ.',
+            priceInfo: 'Desconto Claro Clube (bilheteria Uhuu)',
+            description: cleanDesc,
             url,
-            tags: ['claro', 'teatro claro', 'copacabana'],
+            tags: ['claro', 'teatro claro', 'uhuu', 'copacabana'],
             status: 'confirmado',
             source: 'scraper',
             scrapedAt: nowISO,
-          });
-        },
+            discoverySource: 'Uhuu / Teatro Claro',
+            sponsorshipEvidence: 'Espaço com patrocínio fixo: Teatro Claro MAIS RJ (Claro Clube).',
+            confidence: 'alta',
+          };
+        } catch {
+          return null;
+        }
+      });
+
+      const events = fetched.filter((e): e is CulturalEvent => e !== null);
+      const deduped = Array.from(
+        new Map(events.map((e) => [`${slugify(e.title)}-${e.startDate}`, e])).values(),
       );
 
       return {
-        events: events.slice(0, 15),
-        report: buildReport(this.id, this.name, this.brand, startedAt, events.slice(0, 15)),
+        events: deduped,
+        report: buildReport(
+          this.id,
+          this.name,
+          this.brand,
+          this.group,
+          startedAt,
+          deduped,
+          undefined,
+          urls.length,
+        ),
       };
     } catch (error) {
       return {
@@ -86,6 +129,7 @@ export const teatroClaroScraper: ScraperAdapter = {
           this.id,
           this.name,
           this.brand,
+          this.group,
           startedAt,
           [],
           error instanceof Error ? error.message : 'Erro ao coletar Teatro Claro MAIS RJ',

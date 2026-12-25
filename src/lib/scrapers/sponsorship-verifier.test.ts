@@ -1,0 +1,80 @@
+import { describe, expect, it } from 'vitest';
+import {
+  detectBrandSponsorshipInText,
+  extractSignificantTokens,
+  isRioDeJaneiroEvent,
+  matchFixedVenue,
+  matchRouanetProject,
+} from './sponsorship-verifier';
+
+describe('detectBrandSponsorshipInText', () => {
+  it('avoids false positives for common Portuguese word "claro"', () => {
+    expect(detectBrandSponsorshipInText('Fica claro que o show será incrível na Lapa')).toBeNull();
+    expect(detectBrandSponsorshipInText('Noite em claro no Centro do Rio')).toBeNull();
+    expect(detectBrandSponsorshipInText('Um céu claro sobre a Marina da Glória')).toBeNull();
+  });
+
+  it('matches genuine Claro sponsorship contexts', () => {
+    expect(detectBrandSponsorshipInText('Pré-venda exclusiva para clientes Claro Clube')?.brand).toBe(
+      'claro',
+    );
+    expect(detectBrandSponsorshipInText('Patrocínio máster: Claro')?.brand).toBe('claro');
+    expect(detectBrandSponsorshipInText('Apresentado pela Claro no Jockey Club')?.brand).toBe(
+      'claro',
+    );
+    expect(detectBrandSponsorshipInText('Temporada no Teatro Claro MAIS RJ')?.brand).toBe('claro');
+  });
+
+  it('matches genuine Petrobras sponsorship contexts', () => {
+    expect(detectBrandSponsorshipInText('Selecionado no edital Petrobras Cultural')?.brand).toBe(
+      'petrobras',
+    );
+    expect(detectBrandSponsorshipInText('Show no Teatro Rival Petrobras')?.brand).toBe('petrobras');
+    expect(detectBrandSponsorshipInText('Patrocínio Petrobras na Marina da Glória')?.brand).toBe(
+      'petrobras',
+    );
+  });
+});
+
+describe('matchFixedVenue & matchRouanetProject', () => {
+  it('matches known fixed venue aliases', () => {
+    expect(matchFixedVenue('Exposição no antigo Oi Futuro no Flamengo')?.id).toBe(
+      'petrobras-futuros',
+    );
+    expect(matchFixedVenue('Peça em cartaz no Teatro Poeirinha')?.id).toBe('teatro-poeira');
+  });
+
+  it('cross-matches ticketing titles against SALIC Rouanet index', () => {
+    const index = [
+      {
+        pronac: '2612345',
+        nome: 'Circuito Carioca de Musica Instrumental Contemporanea',
+        normalizedTokens: extractSignificantTokens(
+          'Circuito Carioca de Musica Instrumental Contemporanea',
+        ),
+        brand: 'petrobras' as const,
+        valorCaptado: 500000,
+        municipio: 'Rio de Janeiro',
+      },
+    ];
+    const hit = matchRouanetProject('Circuito Carioca de Música Instrumental no Centro', index);
+    expect(hit?.pronac).toBe('2612345');
+    expect(hit?.brand).toBe('petrobras');
+  });
+});
+
+describe('isRioDeJaneiroEvent', () => {
+  it('accepts Rio de Janeiro capital venues and neighborhoods', () => {
+    expect(isRioDeJaneiroEvent('Festival na Marina da Glória, Rio de Janeiro')).toBe(true);
+    expect(isRioDeJaneiroEvent('Show gratuito em Copacabana')).toBe(true);
+    expect(isRioDeJaneiroEvent('Teatro Claro MAIS RJ')).toBe(true);
+  });
+
+  it('rejects other cities and states', () => {
+    expect(isRioDeJaneiroEvent('Petrobras anuncia patrocínio para o Festival de Parintins')).toBe(
+      false,
+    );
+    expect(isRioDeJaneiroEvent('Rio das Ostras Jazz & Blues Festival')).toBe(false);
+    expect(isRioDeJaneiroEvent('Festival em São Paulo no Ibirapuera')).toBe(false);
+  });
+});

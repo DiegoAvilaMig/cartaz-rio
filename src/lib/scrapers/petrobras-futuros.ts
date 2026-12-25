@@ -5,6 +5,7 @@ export const petrobrasFuturosScraper: ScraperAdapter = {
   id: 'petrobras-futuros',
   name: 'Petrobras Futuros',
   brand: 'petrobras',
+  group: 'espacos-fixos',
   async run() {
     const startedAt = Date.now();
     try {
@@ -27,7 +28,7 @@ export const petrobrasFuturosScraper: ScraperAdapter = {
       });
       return {
         events,
-        report: buildReport(this.id, this.name, this.brand, startedAt, events),
+        report: buildReport(this.id, this.name, this.brand, this.group, startedAt, events),
       };
     } catch (error) {
       return {
@@ -36,6 +37,7 @@ export const petrobrasFuturosScraper: ScraperAdapter = {
           this.id,
           this.name,
           this.brand,
+          this.group,
           startedAt,
           [],
           error instanceof Error ? error.message : 'Erro ao coletar Petrobras Futuros',

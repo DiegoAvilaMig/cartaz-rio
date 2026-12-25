@@ -5,6 +5,7 @@ export const salaCeciliaScraper: ScraperAdapter = {
   id: 'sala-cecilia',
   name: 'Sala Cecília Meireles',
   brand: 'petrobras',
+  group: 'espacos-fixos',
   async run() {
     const startedAt = Date.now();
     try {
@@ -22,7 +23,7 @@ export const salaCeciliaScraper: ScraperAdapter = {
       });
       return {
         events,
-        report: buildReport(this.id, this.name, this.brand, startedAt, events),
+        report: buildReport(this.id, this.name, this.brand, this.group, startedAt, events),
       };
     } catch (error) {
       return {
@@ -31,6 +32,7 @@ export const salaCeciliaScraper: ScraperAdapter = {
           this.id,
           this.name,
           this.brand,
+          this.group,
           startedAt,
           [],
           error instanceof Error ? error.message : 'Erro ao coletar Sala Cecília Meireles',

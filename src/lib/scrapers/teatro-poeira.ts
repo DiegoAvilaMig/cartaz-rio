@@ -13,6 +13,7 @@ export const teatroPoeiraScraper: ScraperAdapter = {
   id: 'teatro-poeira',
   name: 'Teatro Poeira / Poeirinha',
   brand: 'petrobras',
+  group: 'espacos-fixos',
   async run() {
     const startedAt = Date.now();
     try {
@@ -73,7 +74,7 @@ export const teatroPoeiraScraper: ScraperAdapter = {
 
       return {
         events: events.slice(0, 12),
-        report: buildReport(this.id, this.name, this.brand, startedAt, events.slice(0, 12)),
+        report: buildReport(this.id, this.name, this.brand, this.group, startedAt, events.slice(0, 12)),
       };
     } catch (error) {
       return {
@@ -82,6 +83,7 @@ export const teatroPoeiraScraper: ScraperAdapter = {
           this.id,
           this.name,
           this.brand,
+          this.group,
           startedAt,
           [],
           error instanceof Error ? error.message : 'Erro ao coletar Teatro Poeira',

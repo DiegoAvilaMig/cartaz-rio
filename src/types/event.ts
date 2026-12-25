@@ -20,6 +20,12 @@ export type EventStatus =
   | 'em-recesso'
   | 'pausa-2027';
 
+export type SyncSourceGroup =
+  | 'bilheterias'
+  | 'leis-incentivo'
+  | 'empresas-portais'
+  | 'espacos-fixos';
+
 export interface Venue {
   id: string;
   name: string;
@@ -57,13 +63,19 @@ export interface CulturalEvent {
   scrapedAt?: string;
   discoveredAt?: string;
   isNewToday?: boolean;
+  discoverySource?: string;
+  sponsorshipEvidence?: string;
+  pronac?: string;
+  confidence?: 'alta' | 'media';
 }
 
 export interface SyncSourceReport {
   sourceId: string;
   sourceName: string;
-  brand: Brand;
+  brand: Brand | 'ambas';
+  group: SyncSourceGroup;
   status: 'ok' | 'empty' | 'error';
+  checkedCount?: number;
   foundCount: number;
   addedCount: number;
   errorMessage?: string;
@@ -112,4 +124,11 @@ export const STATUS_LABELS: Record<EventStatus, string> = {
   'temporada-anual': 'Temporada anual',
   'em-recesso': 'Em recesso',
   'pausa-2027': 'Pausa em 2027',
+};
+
+export const SYNC_GROUP_LABELS: Record<SyncSourceGroup, string> = {
+  bilheterias: 'Bilheterias',
+  'leis-incentivo': 'Leis de Incentivo',
+  'empresas-portais': 'Empresas & Portais',
+  'espacos-fixos': 'Espaços Fixos',
 };
