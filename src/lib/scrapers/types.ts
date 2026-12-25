@@ -107,7 +107,7 @@ export function inferCategory(text: string, fallback: EventCategory = 'show'): E
   if (/(exposicao|mostra|cinemateca|cinema|filme|galeria|museu|instalacao|acervo|biblioteca|literat)/.test(lower)) {
     return 'exposicao-cinema';
   }
-  if (/(festival|feijoada|bloco|carnaval|festa|baile|reveillon|super sabados|gastronomia|verao|bossa|casabloco)/.test(lower)) {
+  if (/(festival|feijoada|bloco|carnaval|festa|baile|reveillon|super sabados|gastronomia|verao|bossa)/.test(lower)) {
     return 'festival';
   }
   if (/(esporte|tenis|rio open|summit|rio2c|conferencia|tecnologia|startup|hacktudo|games?)/.test(lower)) {
@@ -165,6 +165,7 @@ export function inferVenueAndNeighborhoodFromText(text: string): {
     { re: /\bqualistage\b/, venueName: 'Qualistage', neighborhood: 'Barra da Tijuca', region: 'barra-oeste' },
     { re: /\bmuseu do amanha\b/, venueName: 'Museu do Amanhã', neighborhood: 'Praça Mauá (Centro)', region: 'centro-lapa' },
     { re: /\bmaracana\b/, venueName: 'Estádio do Maracanã', neighborhood: 'Maracanã', region: 'centro-lapa' },
+    { re: /\bmis\s+(?:de\s+)?copacabana\b|\bmuseu da imagem e do som\b/, venueName: 'MIS Copacabana', neighborhood: 'Copacabana', region: 'zona-sul' },
     { re: /\bpraia de copacabana\b/, venueName: 'Praia de Copacabana', neighborhood: 'Copacabana', region: 'zona-sul' },
     { re: /\bpraia de ipanema\b/, venueName: 'Praia de Ipanema', neighborhood: 'Ipanema', region: 'zona-sul' },
     { re: /\bccbb\b/, venueName: 'CCBB Rio de Janeiro', neighborhood: 'Centro', region: 'centro-lapa' },
@@ -175,6 +176,26 @@ export function inferVenueAndNeighborhoodFromText(text: string): {
   for (const v of knownVenues) {
     if (v.re.test(lower)) {
       return { venueName: v.venueName, neighborhood: v.neighborhood, region: v.region };
+    }
+  }
+
+  const knownNeighborhoods: Array<{ re: RegExp; neighborhood: string; region: 'centro-lapa' | 'zona-sul' | 'barra-oeste' }> = [
+    { re: /\bcopacabana\b/, neighborhood: 'Copacabana', region: 'zona-sul' },
+    { re: /\bipanema\b/, neighborhood: 'Ipanema', region: 'zona-sul' },
+    { re: /\bleblon\b/, neighborhood: 'Leblon', region: 'zona-sul' },
+    { re: /\bgavea\b/, neighborhood: 'Gávea', region: 'zona-sul' },
+    { re: /\bbotafogo\b/, neighborhood: 'Botafogo', region: 'zona-sul' },
+    { re: /\bflamengo\b/, neighborhood: 'Flamengo', region: 'zona-sul' },
+    { re: /\blagoa\b/, neighborhood: 'Lagoa', region: 'zona-sul' },
+    { re: /\blapa\b/, neighborhood: 'Lapa', region: 'centro-lapa' },
+    { re: /\bcinelandia\b/, neighborhood: 'Centro (Cinelândia)', region: 'centro-lapa' },
+    { re: /\bsanta teresa\b/, neighborhood: 'Santa Teresa', region: 'centro-lapa' },
+    { re: /\bbarra da tijuca\b/, neighborhood: 'Barra da Tijuca', region: 'barra-oeste' },
+  ];
+
+  for (const n of knownNeighborhoods) {
+    if (n.re.test(lower)) {
+      return { venueName: 'Rio de Janeiro', neighborhood: n.neighborhood, region: n.region };
     }
   }
 

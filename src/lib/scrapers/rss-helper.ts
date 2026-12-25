@@ -66,7 +66,7 @@ const CORPORATE_NOISE =
   /\b(acoes?|b3|ibovespa|dividendos?|balanco|lucro|prejuizo|trimestre|petroleo|barril|brent|refinaria|plataforma|lula|bolsonaro|governo|greve|demissao|protesto|sindicato|operadora|banda larga|fibra|5g|anatel|planos? de celular|roaming|fatura|reclamacao|procon|lubrax|camisa do flamengo|manto do mengao|futebol|brasileirao|libertadores)\b/;
 
 const CULTURAL_SIGNAL =
-  /\b(show|festival|festa|teatro|espetaculo|peca|musical|concerto|orquestra|samba|bossa|mpb|rock|bloco|carnaval|exposicao|mostra|cinema|filme|museu|galeria|rio open|rio2c|web summit|gastronomia|edital|selecao|cultural|ingresso|pre-venda|palco|turne|apresenta|temporada|casabloco|baianasystem)\b/;
+  /\b(show|festival|festa|teatro|espetaculo|peca|musical|concerto|orquestra|samba|bossa|mpb|rock|bloco|carnaval|exposicao|mostra|cinema|filme|museu|galeria|rio open|rio2c|web summit|gastronomia|edital|selecao|cultural|ingresso|pre-venda|palco|turne|apresenta|temporada)\b/;
 
 export function rssItemsToEvents(options: {
   items: RssItem[];
@@ -93,7 +93,7 @@ export function rssItemsToEvents(options: {
 
     if (
       CORPORATE_NOISE.test(norm) &&
-      !/\b(festival|show|teatro|espetaculo|rio open|selecao petrobras cultural|casabloco)\b/.test(norm)
+      !/\b(festival|show|teatro|espetaculo|rio open|selecao petrobras cultural)\b/.test(norm)
     ) {
       continue;
     }

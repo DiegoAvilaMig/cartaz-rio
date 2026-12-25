@@ -16,6 +16,7 @@ export interface WpPostItem {
   excerpt?: { rendered?: string };
   content?: { rendered?: string };
   acf?: Record<string, unknown>;
+  [key: string]: unknown;
 }
 
 export interface WpScraperConfig {
@@ -30,15 +31,25 @@ export interface WpScraperConfig {
   defaultPriceInfo?: string;
   baseTags: string[];
   timeoutMs?: number;
+  maxDaysPast?: number;
+  allowPublishDateFallback?: boolean;
   filterItem?: (item: WpPostItem, title: string, text: string) => boolean;
   extractDateText?: (item: WpPostItem, title: string, text: string) => string;
 }
 
-function isRecentEnough(dateISO: string, maxDaysPast = 35): boolean {
+function isRecentEnough(dateISO: string, maxDaysPast = 2): boolean {
   const ts = Date.parse(`${dateISO}T12:00:00Z`);
   if (Number.isNaN(ts)) return false;
   const minTs = Date.now() - maxDaysPast * 24 * 60 * 60 * 1000;
   return ts >= minTs;
+}
+
+function getPublishReferenceDate(rawDate: string | undefined, now: Date): Date {
+  if (!rawDate) return now;
+  const isoDay = rawDate.slice(0, 10);
+  const parsedTs = Date.parse(`${isoDay}T12:00:00Z`);
+  if (Number.isNaN(parsedTs)) return now;
+  return parsedTs <= now.getTime() ? new Date(parsedTs) : now;
 }
 
 export async function scrapeWpJson(config: WpScraperConfig): Promise<{
@@ -89,17 +100,22 @@ export async function scrapeWpJson(config: WpScraperConfig): Promise<{
             ? rawItem.acf.data_inicio
             : '';
 
+    // Ancora datas sem ano (ex.: "28 de agosto") na data de publicação do post, evitando projetar posts antigos para o ano seguinte
+    const pubRef = getPublishReferenceDate(rawItem.date, now);
+
     const parsed =
-      parseBrazilianDateRange(customDateText, now) ??
-      parseBrazilianDateRange(acfDate, now) ??
-      parseBrazilianDateRange(title, now) ??
-      parseBrazilianDateRange(excerpt, now) ??
-      parseBrazilianDateRange(contentSnippet, now) ??
-      (rawItem.date ? parseBrazilianDateRange(rawItem.date.slice(0, 10), now) : null);
+      parseBrazilianDateRange(customDateText, pubRef) ??
+      parseBrazilianDateRange(acfDate, pubRef) ??
+      parseBrazilianDateRange(title, pubRef) ??
+      parseBrazilianDateRange(excerpt, pubRef) ??
+      parseBrazilianDateRange(contentSnippet, pubRef) ??
+      (config.allowPublishDateFallback && rawItem.date
+        ? parseBrazilianDateRange(rawItem.date.slice(0, 10), now)
+        : null);
 
     if (!parsed) continue;
     const checkDate = parsed.endDate ?? parsed.startDate;
-    if (!isRecentEnough(checkDate)) continue;
+    if (!isRecentEnough(checkDate, config.maxDaysPast ?? 2)) continue;
 
     const category = inferCategory(`${title} ${excerpt}`, config.defaultCategory);
     const rawDesc =

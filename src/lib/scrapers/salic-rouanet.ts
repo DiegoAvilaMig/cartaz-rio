@@ -258,7 +258,7 @@ export const salicRouanetScraper: ScraperAdapter = {
         if (detailCandidates.length >= 36) break;
         if (
           agg.latestRecibo >= '2026-09-01' ||
-          /(rio|carioca|casabloco|samba|flamengo|copacabana|lapa|vidigal|mam|municipal|poeira|rival|marina|jockey)/i.test(
+          /(rio|carioca|bloco|samba|carnaval|flamengo|copacabana|lapa|vidigal|mam|municipal|poeira|rival|marina|jockey)/i.test(
             agg.nome,
           )
         ) {

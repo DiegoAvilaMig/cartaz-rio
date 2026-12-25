@@ -107,6 +107,101 @@ describe('mergeEvents', () => {
     expect(merged[0].assumptionBaseYear).toBeUndefined();
     expect(merged[0].sponsorshipProofUrl).toBe('https://claro.com.br/claro-verao-2027');
   });
+
+  it('deduplicates seed and scraped events sharing canonical Bileto ticketing URL even with wording differences', () => {
+    const now = new Date('2026-12-25T15:00:00Z');
+    const seed = [
+      baseEvent({
+        id: 'seed-rival-jay',
+        title: 'Jay Vaquer e Banda',
+        startDate: '2026-12-26',
+        url: 'https://bileto.sympla.com.br/event/125961',
+        source: 'seed',
+      }),
+    ];
+    const scraped = [
+      baseEvent({
+        id: 'scraper-rival-jay',
+        title: 'Jay Vaquer',
+        startDate: '2026-12-26',
+        url: 'https://bileto.sympla.com.br/event/125961',
+        source: 'scraper',
+      }),
+    ];
+
+    const merged = mergeEvents(seed, scraped, [], now);
+    expect(merged).toHaveLength(1);
+    expect(merged[0].id).toBe('seed-rival-jay');
+  });
+
+  it('deduplicates multiple portal articles for the same PRONAC and keeps the direct ticket URL', () => {
+    const now = new Date('2026-12-25T15:00:00Z');
+    const scraped = [
+      baseEvent({
+        id: 'scraper-portal-abih',
+        title: 'BaianaSystem estreia show de carnaval na CasaBloco 2027, no Jockey Club',
+        venueId: undefined,
+        venueName: 'Jockey Club Brasileiro',
+        neighborhood: 'Gávea',
+        startDate: '2027-01-14',
+        endDate: '2027-01-16',
+        url: 'https://abihrj.com.br/noticias/casabloco',
+        pronac: '256201',
+        discoverySource: 'ABIH-RJ',
+        discoverySources: ['ABIH-RJ'],
+        source: 'scraper',
+      }),
+      baseEvent({
+        id: 'scraper-portal-sopa',
+        title: 'CasaBloco 2027 divulga programação completa no Jockey Club',
+        venueId: undefined,
+        venueName: 'Jockey Club Brasileiro',
+        neighborhood: 'Gávea',
+        startDate: '2027-01-14',
+        endDate: '2027-01-16',
+        url: 'https://shotgun.live/pt-br/festivals/casa-bloco-samba-pra-ti',
+        pronac: '256201',
+        discoverySource: 'Sopa Cultural',
+        discoverySources: ['Sopa Cultural'],
+        source: 'scraper',
+      }),
+    ];
+
+    const merged = mergeEvents([], scraped, [], now);
+    expect(merged).toHaveLength(1);
+    expect(merged[0].url).toBe('https://shotgun.live/pt-br/festivals/casa-bloco-samba-pra-ti');
+    expect(merged[0].discoverySources).toContain('ABIH-RJ');
+    expect(merged[0].discoverySources).toContain('Sopa Cultural');
+  });
+
+  it('does not collapse distinct ballet and facade projection events at Theatro Municipal', () => {
+    const now = new Date('2026-12-25T15:00:00Z');
+    const seed = [
+      baseEvent({
+        id: 'seed-ballet',
+        title: 'O Quebra-Nozes',
+        venueId: 'theatro-municipal',
+        venueName: 'Theatro Municipal do Rio de Janeiro',
+        startDate: '2026-12-25',
+        endDate: '2026-12-27',
+        source: 'seed',
+      }),
+    ];
+    const scraped = [
+      baseEvent({
+        id: 'scraper-projecao',
+        title: 'Projeção de O Quebra-Nozes volta a iluminar a fachada do Theatro Municipal',
+        venueId: 'theatro-municipal',
+        venueName: 'Theatro Municipal do Rio de Janeiro',
+        startDate: '2026-12-25',
+        endDate: '2026-12-27',
+        source: 'scraper',
+      }),
+    ];
+
+    const merged = mergeEvents(seed, scraped, [], now);
+    expect(merged).toHaveLength(2);
+  });
 });
 
 describe('isSyncStale', () => {

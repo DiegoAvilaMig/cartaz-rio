@@ -354,7 +354,7 @@ export const portaisCulturaisRjScraper: ScraperAdapter = {
 
         // Constrói descrição informativa preservando atrações citadas no corpo (ex.: programação/lineup)
         let richDescription = excerpt || fullBody.slice(0, 340);
-        const progIdx = fullBody.search(/Programação|Serviço|atrações|line-up|Noite dos Tambores|BaianaSystem/i);
+        const progIdx = fullBody.search(/Programação|Serviço|atrações|line-up|noites temáticas|horários/i);
         if (progIdx > 0) {
           const extra = fullBody.slice(progIdx, progIdx + 340).trim();
           if (extra && !richDescription.toLowerCase().includes(extra.slice(0, 24).toLowerCase())) {

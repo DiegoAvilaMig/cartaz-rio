@@ -45,6 +45,36 @@ describe('parseBrazilianDateRange', () => {
     });
   });
 
+  it('parses same-month slash ranges like "9 a 31/1" and "12 a 16/01/2027"', () => {
+    expect(parseBrazilianDateRange('Programação de 9 a 31/1 na Ilha', refDec2026)).toEqual({
+      startDate: '2027-01-09',
+      endDate: '2027-01-31',
+    });
+    expect(parseBrazilianDateRange('CasaBloco 12 a 16/01/2027 no Jockey Club', refDec2026)).toEqual({
+      startDate: '2027-01-12',
+      endDate: '2027-01-16',
+    });
+  });
+
+  it('preserves start date before "até <text date>" instead of returning only the end date', () => {
+    expect(
+      parseBrazilianDateRange(
+        'Centro cultural no Flamengo abre programação gratuita de férias em 9/1, com festival de música, peça infantil e duas exposições até 28 de fevereiro.',
+        refDec2026,
+      ),
+    ).toEqual({
+      startDate: '2027-01-09',
+      endDate: '2027-02-28',
+    });
+  });
+
+  it('anchors month-only dates to the provided publish reference date without projecting old posts into next year', () => {
+    const augRef = new Date('2026-08-06T12:00:00Z');
+    expect(parseBrazilianDateRange('Lança novo programa artístico no dia 28 de agosto', augRef)).toEqual({
+      startDate: '2026-08-28',
+    });
+  });
+
   it('returns null when no date is present', () => {
     expect(parseBrazilianDateRange('Programação especial sem data definida', refDec2026)).toBeNull();
   });

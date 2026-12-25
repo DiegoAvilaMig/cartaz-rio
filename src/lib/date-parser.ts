@@ -258,29 +258,70 @@ export function parseBrazilianDateRange(
     }
   }
 
-  // 5) "15 de janeiro (de 2027)?"
-  const singleTextDate = new RegExp(
-    `\\b(\\d{1,2})\\s*(?:de\\s*)?(${monthNamesPattern})\\b(?:\\s*(?:de|\\/)\\s*(\\d{4}|\\d{2}))?`,
+  // 4b) "9 a 31/1" ou "12 a 16/01/2027" (dia inicial sem barra + dia/mês final)
+  const sameMonthSlashRange = text.match(
+    /\b(\d{1,2})\s*(?:a|ate|-|–|—|e)\s*(\d{1,2})\/(\d{1,2})(?:\/(\d{4}|\d{2}))?\b/,
   );
-  const mSingleText = text.match(singleTextDate);
-  if (mSingleText) {
-    const d = Number(mSingleText[1]);
-    const mon = MONTH_MAP[mSingleText[2]];
-    if (mon) {
-      const y = normalizeYear(mSingleText[3], mon, d, referenceDate);
-      const startDate = formatISODate(y, mon, d);
-      if (startDate) return { startDate };
+  if (sameMonthSlashRange) {
+    const d1 = Number(sameMonthSlashRange[1]);
+    const d2 = Number(sameMonthSlashRange[2]);
+    const mon = Number(sameMonthSlashRange[3]);
+    const y = normalizeYear(sameMonthSlashRange[4], mon, d1, referenceDate);
+    const startDate = formatISODate(y, mon, d1);
+    const endDate = formatISODate(y, mon, d2);
+    if (startDate) {
+      return endDate && endDate > startDate ? { startDate, endDate } : { startDate };
     }
   }
 
-  // 6) "09/01/2027", "8/3/26" ou "26/12"
-  const singleSlash = text.match(/\b(\d{1,2})\/(\d{1,2})(?:\/(\d{4}|\d{2}))?\b/);
-  if (singleSlash) {
-    const d = Number(singleSlash[1]);
-    const mon = Number(singleSlash[2]);
-    const y = normalizeYear(singleSlash[3], mon, d, referenceDate);
-    const startDate = formatISODate(y, mon, d);
-    if (startDate) return { startDate };
+  // 5 & 6) Datas isoladas em ordem de aparição no texto (suporta "em 9/1 ... até 28 de fevereiro")
+  const singleTextRe = new RegExp(
+    `\\b(\\d{1,2})\\s*(?:de\\s*)?(${monthNamesPattern})\\b(?:\\s*(?:de|\\/)\\s*(\\d{4}|\\d{2}))?`,
+    'g',
+  );
+  const singleSlashRe = /\b(\d{1,2})\/(\d{1,2})(?:\/(\d{4}|\d{2}))?\b/g;
+
+  const candidates: Array<{ index: number; date: string; precededByAte: boolean }> = [];
+
+  for (const m of text.matchAll(singleTextRe)) {
+    const d = Number(m[1]);
+    const mon = MONTH_MAP[m[2]];
+    if (!mon) continue;
+    const y = normalizeYear(m[3], mon, d, referenceDate);
+    const iso = formatISODate(y, mon, d);
+    if (!iso) continue;
+    const idx = m.index ?? 0;
+    const before = text.slice(Math.max(0, idx - 12), idx);
+    candidates.push({ index: idx, date: iso, precededByAte: /\bate\s+(?:o\s+dia\s+|dia\s+)?$/.test(before) });
+  }
+
+  for (const m of text.matchAll(singleSlashRe)) {
+    const d = Number(m[1]);
+    const mon = Number(m[2]);
+    const y = normalizeYear(m[3], mon, d, referenceDate);
+    const iso = formatISODate(y, mon, d);
+    if (!iso) continue;
+    const idx = m.index ?? 0;
+    const before = text.slice(Math.max(0, idx - 12), idx);
+    candidates.push({ index: idx, date: iso, precededByAte: /\bate\s+(?:o\s+dia\s+|dia\s+)?$/.test(before) });
+  }
+
+  candidates.sort((a, b) => a.index - b.index);
+
+  if (candidates.length > 0) {
+    const first = candidates[0];
+    // Se existe um segundo candidato precedido por "até" dentro de ~200 caracteres e posterior à data inicial, forma intervalo
+    const ateEnd = candidates.find(
+      (c) =>
+        c.index > first.index &&
+        c.index - first.index <= 220 &&
+        c.precededByAte &&
+        c.date > first.date,
+    );
+    if (ateEnd) {
+      return { startDate: first.date, endDate: ateEnd.date };
+    }
+    return { startDate: first.date };
   }
 
   return null;

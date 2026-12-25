@@ -154,7 +154,14 @@ export function detectBrandSponsorshipInText(rawText: string): {
   if (!rawText) return null;
   const text = normalizeForMatch(rawText);
 
-  // 1) Petrobras — nome próprio inequívoco
+  // Remove referências biográficas, geográficas ou de espaços fora da capital que citam Petrobras sem patrocinar o evento
+  const sanitizedForPetrobras = text
+    .replace(/\bteatro\s+nova\s+iguacu\s+petrobras\b/g, ' ')
+    .replace(/\b(?:fundador(?:a)?|criador(?:a)?|ex-diretor(?:a)?|ex-presidente|ex-funcionario|ex-gerente|aposentad[oa])\b[^.,;]{0,50}\bpetrobras\b/g, ' ')
+    .replace(/\b(?:perto|proximo|em frente|ao lado|vizinho)\s+d[oa]\s+(?:sede|edificio|predio|posto)?\s*(?:da\s+)?petrobras\b/g, ' ')
+    .replace(/\bposto(?:s)?\s+(?:de\s+gasolina\s+)?petrobras\b/g, ' ');
+
+  // 1) Petrobras — exige vínculo com programa, espaço no RJ ou patrocínio/apoio/circulação cultural
   const petrobrasRules: Array<{ regex: RegExp; evidence: string; confidence: 'alta' | 'media' }> = [
     {
       regex: /\b(teatro rival petrobras|petrobras futuros|mam petrobras|orquestra petrobras|selecao petrobras cultural|petrobras cultural)\b/,
@@ -167,24 +174,19 @@ export function detectBrandSponsorshipInText(rawText: string): {
       confidence: 'alta',
     },
     {
-      regex: /\bpetrobras\b.{0,50}\b(patrocin\w*|apresenta\w*|realiza\w*|parceria|apoio|incentivo|cultural|edital)\b/,
+      regex: /\bpetrobras\b.{0,50}\b(patrocin\w*|apresenta\w*|realiza\w*|parceria|apoio|incentivo|cultural|edital|circulacao|premio|mostra)\b/,
       evidence: 'Patrocínio ou apoio Petrobras mencionado no texto',
       confidence: 'alta',
     },
     {
-      regex: /\b(patrocin\w*|apresenta\w*|apoio|oferecimento|parceria|incentivo)\b.{0,50}\bpetrobras\b/,
+      regex: /\b(patrocin\w*|apresenta\w*|apoio|oferecimento|parceria|incentivo|circulacao|premio|espaco|projeto)\b.{0,50}\bpetrobras\b/,
       evidence: 'Petrobras citada como patrocinadora/apoiadora',
       confidence: 'alta',
-    },
-    {
-      regex: /\b(petrobras|petroleo brasileiro)\b/,
-      evidence: 'Menção à Petrobras no evento (em verificação documental)',
-      confidence: 'media',
     },
   ];
 
   for (const rule of petrobrasRules) {
-    if (rule.regex.test(text)) {
+    if (rule.regex.test(sanitizedForPetrobras)) {
       return {
         brand: 'petrobras',
         evidence: rule.evidence,

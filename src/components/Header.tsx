@@ -52,10 +52,19 @@ export function Header({
         setSyncOpen(false);
       }
     }
+    function handleEsc(event: KeyboardEvent) {
+      if (event.key === 'Escape') {
+        setSyncOpen(false);
+      }
+    }
     if (syncOpen) {
       document.addEventListener('mousedown', handleOutside);
+      document.addEventListener('keydown', handleEsc);
     }
-    return () => document.removeEventListener('mousedown', handleOutside);
+    return () => {
+      document.removeEventListener('mousedown', handleOutside);
+      document.removeEventListener('keydown', handleEsc);
+    };
   }, [syncOpen]);
 
   const okSources = syncMeta.sources.filter((s) => s.status === 'ok').length;
@@ -124,28 +133,28 @@ export function Header({
               </button>
 
               {syncOpen && (
-                <div className="absolute right-0 z-40 mt-2 w-[380px] max-w-[calc(100vw-2rem)] rounded-lg border border-[var(--border)] bg-[var(--bg)] p-4 shadow-xl overscroll-contain">
+                <div className="fixed inset-x-4 top-[60px] z-40 rounded-lg border border-[var(--border)] bg-[var(--bg)] p-4 shadow-xl overscroll-contain sm:absolute sm:inset-x-auto sm:right-0 sm:top-auto sm:mt-2 sm:w-[380px] sm:max-w-[calc(100vw-2rem)]">
                   <div className="flex items-start justify-between gap-2">
-                    <div>
+                    <div className="min-w-0">
                       <p className="text-[13px] font-semibold text-[var(--text-primary)]">
                         Cobertura diária das fontes
                       </p>
                       <p className="mt-0.5 flex items-center gap-1 text-[12px] text-[var(--text-secondary)]">
-                        <Clock className="h-3 w-3" strokeWidth={1.6} />
-                        Todo dia às 07:00 (horário de Brasília)
+                        <Clock className="h-3 w-3 shrink-0" strokeWidth={1.6} />
+                        <span>Todo dia às 07:00 (horário de Brasília)</span>
                       </p>
                     </div>
                     {history.length > 0 && (
                       <button
                         type="button"
                         onClick={() => setShowHistory((prev) => !prev)}
-                        className={`inline-flex items-center gap-1 rounded border px-2 py-1 text-[11px] font-medium transition-colors ${
+                        className={`inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded border px-2 py-1 text-[11px] font-medium transition-colors ${
                           showHistory
                             ? 'border-[var(--text-primary)] bg-[var(--surface)] text-[var(--text-primary)]'
                             : 'border-[var(--border)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                         }`}
                       >
-                        <History className="h-3 w-3" strokeWidth={1.7} />
+                        <History className="h-3 w-3 shrink-0" strokeWidth={1.7} />
                         Histórico ({history.length})
                       </button>
                     )}

@@ -32,6 +32,19 @@ describe('detectBrandSponsorshipInText', () => {
     expect(detectBrandSponsorshipInText('Temporada no Teatro Claro MAIS RJ')?.brand).toBe('claro');
   });
 
+  it('rejects incidental/biographical Petrobras mentions that do not sponsor the event', () => {
+    expect(
+      detectBrandSponsorshipInText(
+        'Teatro da Ilha recebe Rafael Portugal em janeiro, sob direção do produtor Rômulo Sales, fundador do Teatro Nova Iguaçu Petrobras.',
+      ),
+    ).toBeNull();
+    expect(
+      detectBrandSponsorshipInText(
+        'Show independente perto da sede da Petrobras no Centro do Rio',
+      ),
+    ).toBeNull();
+  });
+
   it('matches genuine Petrobras sponsorship contexts', () => {
     expect(detectBrandSponsorshipInText('Selecionado no edital Petrobras Cultural')?.brand).toBe(
       'petrobras',
