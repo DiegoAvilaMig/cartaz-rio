@@ -11,7 +11,12 @@ import {
   ShieldAlert,
 } from 'lucide-react';
 import { formatRioDateTime } from '@/lib/format';
-import { SYNC_GROUP_LABELS, type SyncMetadata, type SyncSourceGroup } from '@/types/event';
+import {
+  SYNC_GROUP_LABELS,
+  type SyncMetadata,
+  type SyncMode,
+  type SyncSourceGroup,
+} from '@/types/event';
 
 export type ActiveTab = 'agenda' | 'espacos' | 'calendario';
 
@@ -22,7 +27,7 @@ interface HeaderProps {
   venuesCount: number;
   syncMeta: SyncMetadata;
   isSyncing: boolean;
-  onSyncNow: () => void;
+  onSyncNow: (mode: SyncMode) => void;
   onOpenNewEvent: () => void;
 }
 
@@ -137,11 +142,11 @@ export function Header({
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0">
                       <p className="text-[13px] font-semibold text-[var(--text-primary)]">
-                        Cobertura diária das fontes
+                        Cobertura das fontes
                       </p>
-                      <p className="mt-0.5 flex items-center gap-1 text-[12px] text-[var(--text-secondary)]">
+                      <p className="mt-0.5 flex items-center gap-1 text-[11px] text-[var(--text-secondary)]">
                         <Clock className="h-3 w-3 shrink-0" strokeWidth={1.6} />
-                        <span>Todo dia às 07:00 (horário de Brasília)</span>
+                        <span>Diária 07:00 BRT · Profunda toda quarta 07:00 BRT</span>
                       </p>
                     </div>
                     {history.length > 0 && (
@@ -163,15 +168,27 @@ export function Header({
                   {/* Métricas de cobertura */}
                   <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-1 border-y border-[var(--border)] py-2.5 text-[12px] tabular-nums">
                     <div className="flex justify-between gap-2">
-                      <dt className="text-[var(--text-tertiary)]">Última busca</dt>
+                      <dt className="text-[var(--text-tertiary)]">Última checagem</dt>
                       <dd className="font-medium text-[var(--text-primary)]">
-                        {formatRioDateTime(syncMeta.lastSyncAt)}
+                        {formatRioDateTime(syncMeta.lastDailyCheckAt ?? syncMeta.lastSyncAt)}
                       </dd>
                     </div>
                     <div className="flex justify-between gap-2">
                       <dt className="text-[var(--text-tertiary)]">Próxima 07h</dt>
                       <dd className="font-medium text-[var(--text-primary)]">
-                        {formatRioDateTime(syncMeta.nextScheduledSyncAt)}
+                        {formatRioDateTime(syncMeta.nextDailyCheckAt ?? syncMeta.nextScheduledSyncAt)}
+                      </dd>
+                    </div>
+                    <div className="flex justify-between gap-2">
+                      <dt className="text-[var(--text-tertiary)]">Última profunda</dt>
+                      <dd className="font-medium text-[var(--text-primary)]">
+                        {formatRioDateTime(syncMeta.lastWeeklyDeepSyncAt ?? syncMeta.lastScheduledSyncAt)}
+                      </dd>
+                    </div>
+                    <div className="flex justify-between gap-2">
+                      <dt className="text-[var(--text-tertiary)]">Próx. quarta</dt>
+                      <dd className="font-medium text-[var(--text-primary)]">
+                        {formatRioDateTime(syncMeta.nextWeeklyDeepSyncAt ?? null)}
                       </dd>
                     </div>
                     <div className="flex justify-between gap-2">
@@ -188,6 +205,17 @@ export function Header({
                       <div className="col-span-2 flex justify-between gap-2 pt-0.5 text-[var(--confirmed)]">
                         <dt>Promovidos a confirmado</dt>
                         <dd className="font-semibold">+{syncMeta.promotedCount}</dd>
+                      </div>
+                    )}
+                    {(syncMeta.verifiedUpcomingCount ?? 0) > 0 && (
+                      <div className="col-span-2 flex justify-between gap-2 pt-0.5 text-[var(--text-secondary)]">
+                        <dt>Próximos links verificados</dt>
+                        <dd className="font-medium">
+                          {syncMeta.verifiedUpcomingCount}
+                          {(syncMeta.flaggedEventsCount ?? 0) > 0
+                            ? ` (${syncMeta.flaggedEventsCount} alerta(s))`
+                            : ' (OK)'}
+                        </dd>
                       </div>
                     )}
                   </dl>
@@ -237,14 +265,23 @@ export function Header({
                             <span className="font-medium text-[var(--text-primary)]">
                               {formatRioDateTime(run.runAt)}
                             </span>
-                            <span className="rounded bg-[var(--bg)] px-1.5 py-0.5 text-[10px] uppercase tracking-[0.05em] text-[var(--text-secondary)]">
-                              {run.scheduled ? 'Cron 07h' : 'Manual'}
+                            <span className="rounded bg-[var(--bg)] px-1.5 py-0.5 text-[10px] uppercase tracking-[0.05em] text-[var(--text-secondary)] whitespace-nowrap">
+                              {run.mode === 'daily-light'
+                                ? 'Diária (rápida)'
+                                : run.mode === 'weekly-deep'
+                                  ? 'Semanal (profunda)'
+                                  : run.scheduled
+                                    ? 'Cron 07h'
+                                    : 'Manual'}
                             </span>
                           </div>
                           <p className="mt-1 text-[var(--text-secondary)]">
                             {run.okSources}/{run.totalSources} com dados · {run.totalChecked} checados ·{' '}
                             +{run.newEventsCount} novos
                             {run.promotedCount > 0 ? ` · +${run.promotedCount} promovidos` : ''}
+                            {(run.verifiedUpcomingCount ?? 0) > 0
+                              ? ` · ${run.verifiedUpcomingCount} verificados`
+                              : ''}
                           </p>
                           {(run.blockedSources > 0 || run.errorSources > 0) && (
                             <p className="mt-0.5 text-[10px] text-[var(--blocked)]">
@@ -356,20 +393,32 @@ export function Header({
                     </p>
                   )}
 
-                  <button
-                    type="button"
-                    disabled={isSyncing}
-                    onClick={() => {
-                      onSyncNow();
-                    }}
-                    className="mt-3 inline-flex h-8 w-full items-center justify-center gap-1.5 rounded-md bg-[var(--text-primary)] px-3 text-[12px] font-medium text-white transition-opacity hover:opacity-90 disabled:opacity-50"
-                  >
-                    <RefreshCw
-                      className={`h-3.5 w-3.5 ${isSyncing ? 'animate-spin' : ''}`}
-                      strokeWidth={1.8}
-                    />
-                    {isSyncing ? 'Varrendo todas as fontes…' : 'Atualizar fontes agora'}
-                  </button>
+                  <div className="mt-3 grid grid-cols-2 gap-2">
+                    <button
+                      type="button"
+                      disabled={isSyncing}
+                      onClick={() => onSyncNow('daily-light')}
+                      className="inline-flex h-8 items-center justify-center gap-1.5 rounded-md border border-[var(--border)] bg-[var(--bg)] px-2.5 text-[12px] font-medium text-[var(--text-primary)] transition-colors hover:bg-[var(--surface)] disabled:opacity-50 whitespace-nowrap"
+                    >
+                      <RefreshCw
+                        className={`h-3 w-3 ${isSyncing ? 'animate-spin' : ''}`}
+                        strokeWidth={1.8}
+                      />
+                      Checagem rápida
+                    </button>
+                    <button
+                      type="button"
+                      disabled={isSyncing}
+                      onClick={() => onSyncNow('weekly-deep')}
+                      className="inline-flex h-8 items-center justify-center gap-1.5 rounded-md bg-[var(--text-primary)] px-2.5 text-[12px] font-medium text-white transition-opacity hover:opacity-90 disabled:opacity-50 whitespace-nowrap"
+                    >
+                      <RefreshCw
+                        className={`h-3 w-3 ${isSyncing ? 'animate-spin' : ''}`}
+                        strokeWidth={1.8}
+                      />
+                      {isSyncing ? 'Buscando…' : 'Busca profunda'}
+                    </button>
+                  </div>
                 </div>
               )}
             </div>

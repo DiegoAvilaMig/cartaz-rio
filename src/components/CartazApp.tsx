@@ -8,7 +8,7 @@ import {
   filterAndSortEvents,
   type SearchFilters,
 } from '@/lib/search';
-import type { CatalogSnapshot, CulturalEvent } from '@/types/event';
+import type { CatalogSnapshot, CulturalEvent, SyncMode } from '@/types/event';
 import { AgendaList } from './AgendaList';
 import { CalendarView } from './CalendarView';
 import { EventDetailDrawer } from './EventDetailDrawer';
@@ -188,34 +188,41 @@ export function CartazApp({ initialSnapshot }: CartazAppProps) {
     });
   }, []);
 
-  const handleSyncNow = useCallback(async () => {
-    setIsSyncing(true);
-    try {
-      const res = await fetch('/api/sync', { method: 'POST' });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || 'Erro ao atualizar fontes');
+  const handleSyncNow = useCallback(
+    async (mode: SyncMode = 'weekly-deep') => {
+      setIsSyncing(true);
+      try {
+        const res = await fetch(`/api/sync?mode=${mode}`, { method: 'POST' });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Erro ao atualizar fontes');
 
-      setSyncMeta(data.syncMeta);
-      setEvents((prev) => {
-        const localOnly = prev.filter((e) => e.source === 'manual');
-        const serverIds = new Set((data.events as CulturalEvent[]).map((e) => e.id));
-        const missingLocal = localOnly.filter((e) => !serverIds.has(e.id));
-        return [...(data.events as CulturalEvent[]), ...missingLocal];
-      });
+        setSyncMeta(data.syncMeta);
+        setEvents((prev) => {
+          const localOnly = prev.filter((e) => e.source === 'manual');
+          const serverIds = new Set((data.events as CulturalEvent[]).map((e) => e.id));
+          const missingLocal = localOnly.filter((e) => !serverIds.has(e.id));
+          return [...(data.events as CulturalEvent[]), ...missingLocal];
+        });
 
-      const news = data.syncMeta.newEventsCount as number;
-      const promoted = (data.syncMeta.promotedCount as number | undefined) ?? 0;
-      const parts = ['Fontes atualizadas'];
-      if (news > 0) parts.push(`${news} ${news === 1 ? 'novo' : 'novos'}`);
-      if (promoted > 0) parts.push(`${promoted} promovido(s) a confirmado`);
-      if (news === 0 && promoted === 0) parts.push('nenhuma novidade no momento');
-      showToast(parts.join(' · '));
-    } catch {
-      showToast('Não foi possível concluir a atualização agora.');
-    } finally {
-      setIsSyncing(false);
-    }
-  }, [showToast]);
+        const news = data.syncMeta.newEventsCount as number;
+        const promoted = (data.syncMeta.promotedCount as number | undefined) ?? 0;
+        const verified = (data.syncMeta.verifiedUpcomingCount as number | undefined) ?? 0;
+        const parts = [mode === 'daily-light' ? 'Checagem diária concluída' : 'Busca aprofundada concluída'];
+        if (news > 0) parts.push(`${news} ${news === 1 ? 'novo' : 'novos'}`);
+        if (promoted > 0) parts.push(`${promoted} promovido(s) a confirmado`);
+        if (mode === 'daily-light' && verified > 0) parts.push(`${verified} verificados`);
+        if (news === 0 && promoted === 0 && (mode !== 'daily-light' || verified === 0)) {
+          parts.push('nenhuma novidade no momento');
+        }
+        showToast(parts.join(' · '));
+      } catch {
+        showToast('Não foi possível concluir a atualização agora.');
+      } finally {
+        setIsSyncing(false);
+      }
+    },
+    [showToast],
+  );
 
   const handleSaveManualEvent = useCallback(
     async (payload: Record<string, unknown>, existingId?: string): Promise<string | null> => {
@@ -365,7 +372,7 @@ export function CartazApp({ initialSnapshot }: CartazAppProps) {
           <p>
             Cartaz Rio · Curadoria independente de patrocínios Claro e Petrobras no Rio de Janeiro.
           </p>
-          <p>Atualização automática diária às 07:00 (horário de Brasília).</p>
+          <p>Checagem diária às 07:00 BRT · Busca aprofundada toda quarta às 07:00 BRT.</p>
         </div>
       </footer>
 

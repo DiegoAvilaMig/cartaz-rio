@@ -123,6 +123,33 @@ export function EventRow({
                 Novo
               </span>
             )}
+
+            {event.availabilityStatus && event.availabilityStatus !== 'ativo' && (
+              <span
+                className="rounded border px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.05em] whitespace-nowrap"
+                style={{
+                  backgroundColor:
+                    event.availabilityStatus === 'cancelado'
+                      ? 'var(--claro-bg)'
+                      : 'var(--blocked-bg)',
+                  borderColor:
+                    event.availabilityStatus === 'cancelado'
+                      ? '#fecaca'
+                      : 'var(--blocked-border)',
+                  color:
+                    event.availabilityStatus === 'cancelado'
+                      ? 'var(--claro-text)'
+                      : 'var(--blocked)',
+                }}
+                title={event.availabilityNote}
+              >
+                {event.availabilityStatus === 'cancelado'
+                  ? 'Cancelado'
+                  : event.availabilityStatus === 'adiado'
+                    ? 'Adiado'
+                    : 'Esgotado'}
+              </span>
+            )}
           </div>
 
           <p className="mt-0.5 text-[13px] leading-[1.45] text-[var(--text-secondary)]">

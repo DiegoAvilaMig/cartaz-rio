@@ -8,7 +8,9 @@
     "start": "./node_modules/.bin/next start -H 0.0.0.0 -p ${PORT:-3000}",
     "lint": "./node_modules/.bin/eslint src scripts",
     "test": "./node_modules/.bin/vitest run",
-    "sync": "./node_modules/.bin/tsx scripts/run-sync.ts"
+    "sync": "./node_modules/.bin/tsx scripts/run-sync.ts",
+    "sync:daily": "./node_modules/.bin/tsx scripts/run-sync.ts --mode=daily-light",
+    "sync:weekly": "./node_modules/.bin/tsx scripts/run-sync.ts --mode=weekly-deep"
   },
   "dependencies": {
     "cheerio": "^1.0.0",

@@ -174,6 +174,11 @@ export function EventDetailDrawer({
                 ? event.assumptionNote
                 : CERTAINTY_DESCRIPTIONS[certeza]}
             </p>
+            {event.availabilityNote && (
+              <p className="mt-2 rounded border border-[var(--border)] bg-[var(--bg)] px-2.5 py-1.5 text-[11px] font-medium text-[var(--text-primary)]">
+                Status diário: {event.availabilityNote}
+              </p>
+            )}
           </div>
 
           <dl className="mt-5 space-y-3.5 border-y border-[var(--border)] py-5 text-[13px]">

@@ -4,8 +4,10 @@ import type {
   CatalogSnapshot,
   CulturalEvent,
   SyncMetadata,
+  SyncMode,
   SyncRunHistoryEntry,
   SyncRunIssue,
+  SyncSourceReport,
 } from '@/types/event';
 import {
   certaintyRank,
@@ -13,8 +15,15 @@ import {
   mergeDiscoverySources,
   normalizeEventCertainty,
 } from './certainty';
-import { getNextScheduled7amBRT, getTodayCutoff7amBRT } from './date-parser';
-import { runAllScrapers } from './scrapers';
+import {
+  getLastWednesdayCutoff7amBRT,
+  getNextScheduled7amBRT,
+  getNextWednesday7amBRT,
+  getRioTodayISO,
+  getTodayCutoff7amBRT,
+  isRioWednesday,
+} from './date-parser';
+import { runScrapersByMode } from './scrapers';
 import { normalizeText } from './search';
 import {
   appendSyncHistory,
@@ -379,23 +388,105 @@ export function mergeEvents(
 }
 
 function defaultSyncMeta(now: Date = new Date(), history: SyncRunHistoryEntry[] = []): SyncMetadata {
+  const nextDaily = getNextScheduled7amBRT(now).toISOString();
+  const nextWed = getNextWednesday7amBRT(now).toISOString();
   return {
     lastSyncAt: null,
     lastScheduledSyncAt: null,
-    nextScheduledSyncAt: getNextScheduled7amBRT(now).toISOString(),
+    lastDailyCheckAt: null,
+    lastWeeklyDeepSyncAt: null,
+    nextScheduledSyncAt: nextDaily,
+    nextDailyCheckAt: nextDaily,
+    nextWeeklyDeepSyncAt: nextWed,
     totalScraped: 0,
     totalChecked: 0,
     newEventsCount: 0,
     promotedCount: 0,
     promotedTitles: [],
+    verifiedUpcomingCount: 0,
+    flaggedEventsCount: 0,
     sources: [],
     history,
   };
 }
 
+function addDaysISO(baseISO: string, days: number): string {
+  const [y, m, d] = baseISO.split('-').map(Number);
+  const dt = new Date(Date.UTC(y, m - 1, d + days));
+  return `${dt.getUTCFullYear()}-${String(dt.getUTCMonth() + 1).padStart(2, '0')}-${String(
+    dt.getUTCDate(),
+  ).padStart(2, '0')}`;
+}
+
+export function mergeSourcesReports(
+  previous: SyncSourceReport[],
+  current: SyncSourceReport[],
+  mode: SyncMode,
+): SyncSourceReport[] {
+  if (mode === 'weekly-deep') {
+    return current;
+  }
+  const byId = new Map<string, SyncSourceReport>();
+  for (const prev of previous) {
+    byId.set(prev.sourceId, prev);
+  }
+  for (const cur of current) {
+    byId.set(cur.sourceId, cur);
+  }
+  return Array.from(byId.values());
+}
+
+/**
+ * Mescla eventos coletados na checagem diária leve com o cache semanal anterior,
+ * preservando todos os eventos vigentes descobertos na busca aprofundada de quarta-feira.
+ */
+export function preserveWeeklyEventsWithDailyUpdates(
+  previousEvents: CulturalEvent[],
+  freshFixedVenueEvents: CulturalEvent[],
+  now: Date = new Date(),
+): CulturalEvent[] {
+  const minKeepISO = addDaysISO(getRioTodayISO(now), -2);
+  const byKey = new Map<string, CulturalEvent>();
+
+  for (const prev of previousEvents) {
+    const end = prev.endDate ?? prev.startDate;
+    if (end < minKeepISO) continue;
+    byKey.set(buildDedupeKey(prev), hydrateCertainty(prev));
+  }
+
+  for (const fresh of freshFixedVenueEvents) {
+    const hydrated = hydrateCertainty(fresh);
+    const matchedKey = findMatchingKey(byKey, hydrated);
+    const key = matchedKey ?? buildDedupeKey(hydrated);
+    const existing = matchedKey ? byKey.get(matchedKey) : undefined;
+    if (existing) {
+      const mergedSources = mergeDiscoverySources(
+        existing.discoverySources,
+        existing.discoverySource,
+        hydrated.discoverySources,
+        hydrated.discoverySource,
+      );
+      byKey.set(key, {
+        ...existing,
+        ...hydrated,
+        discoveredAt: existing.discoveredAt ?? hydrated.discoveredAt,
+        discoverySources: mergedSources,
+        discoverySource: mergedSources[0] ?? hydrated.discoverySource,
+        pronac: hydrated.pronac ?? existing.pronac,
+        sponsorshipProofUrl: hydrated.sponsorshipProofUrl ?? existing.sponsorshipProofUrl,
+      });
+    } else {
+      byKey.set(key, hydrated);
+    }
+  }
+
+  return Array.from(byKey.values());
+}
+
 export async function runFullSync(options?: {
   scheduled?: boolean;
   executionId?: string;
+  mode?: SyncMode;
 }): Promise<{ events: CulturalEvent[]; syncMeta: SyncMetadata }> {
   if (inFlightSyncPromise) {
     return inFlightSyncPromise;
@@ -405,9 +496,13 @@ export async function runFullSync(options?: {
     const runStartedAt = Date.now();
     const now = new Date();
     const nowISO = now.toISOString();
-    const [previousCache, existingHistory] = await Promise.all([
+    const mode: SyncMode =
+      options?.mode ?? (options?.scheduled ? (isRioWednesday(now) ? 'weekly-deep' : 'daily-light') : 'weekly-deep');
+
+    const [previousCache, existingHistory, customEvents] = await Promise.all([
       readSyncCache(),
       readSyncHistory(),
+      readCustomEvents(),
     ]);
 
     // Idempotência para execuções agendadas
@@ -415,12 +510,15 @@ export async function runFullSync(options?: {
       options?.executionId &&
       previousCache?.meta.lastExecutionId === options.executionId
     ) {
-      const customEvents = await readCustomEvents();
+      const nextDaily = getNextScheduled7amBRT(now).toISOString();
+      const nextWed = getNextWednesday7amBRT(now).toISOString();
       return {
         events: mergeEvents(SEED_EVENTS, previousCache.events, customEvents, now),
         syncMeta: {
           ...previousCache.meta,
-          nextScheduledSyncAt: getNextScheduled7amBRT(now).toISOString(),
+          nextScheduledSyncAt: nextDaily,
+          nextDailyCheckAt: nextDaily,
+          nextWeeklyDeepSyncAt: nextWed,
           history: existingHistory.slice(0, 10),
         },
       };
@@ -436,7 +534,20 @@ export async function runFullSync(options?: {
       previousScrapedByKey.set(buildDedupeKey(prev), hydrateCertainty(prev));
     }
 
-    const { scrapedEvents, sources } = await runAllScrapers();
+    const currentCatalogPool = mergeEvents(
+      SEED_EVENTS,
+      previousCache?.events ?? [],
+      customEvents,
+      now,
+    );
+
+    const {
+      scrapedEvents: rawScrapedEvents,
+      sources: runSources,
+      healthUpdates,
+      verifiedUpcomingCount,
+      flaggedEventsCount,
+    } = await runScrapersByMode(mode, currentCatalogPool);
 
     const addedCountBySource = new Map<string, number>();
     const promotedCountBySource = new Map<string, number>();
@@ -445,7 +556,7 @@ export async function runFullSync(options?: {
     let newEventsCount = 0;
 
     const findMatchingSourceId = (ev: CulturalEvent): string | undefined => {
-      const matched = sources.find(
+      const matched = runSources.find(
         (s) =>
           ev.id.startsWith(`scraper-${s.sourceId}-`) ||
           (s.sourceId === 'salic-rouanet' && ev.id.startsWith('scraper-salic-')) ||
@@ -457,7 +568,7 @@ export async function runFullSync(options?: {
       return matched?.sourceId;
     };
 
-    const annotatedScraped: CulturalEvent[] = scrapedEvents.map((rawEv) => {
+    const annotatedFresh: CulturalEvent[] = rawScrapedEvents.map((rawEv) => {
       const ev = hydrateCertainty(rawEv);
       const matchedPrevKey = findMatchingKey(previousScrapedByKey, ev);
       const matchedSeedKey = findMatchingKey(seedByKey, ev);
@@ -467,7 +578,6 @@ export async function runFullSync(options?: {
       const alreadyInSeed = Boolean(seedMatch);
       const srcId = findMatchingSourceId(ev);
 
-      // Verifica se houve promoção de suposição/provável -> confirmado
       const priorCertainty = prevScraped?.certeza ?? seedMatch?.certeza;
       if (
         priorCertainty &&
@@ -495,27 +605,56 @@ export async function runFullSync(options?: {
         }
       }
 
+      const healthPatch = healthUpdates.get(ev.id) ?? (seedMatch ? healthUpdates.get(seedMatch.id) : undefined);
+
       return {
         ...ev,
+        ...(healthPatch ?? {}),
         discoveredAt,
-        verifiedAt: ev.verifiedAt ?? nowISO,
+        verifiedAt: healthPatch?.verifiedAt ?? ev.verifiedAt ?? nowISO,
         isNewToday: !alreadyInSeed && isNewWithinWindow(discoveredAt, now),
       };
     });
 
-    const enrichedSources = sources.map((src) => ({
+    // No modo daily-light, preserva todos os eventos vigentes da última busca semanal aprofundada
+    // e aplica as atualizações de saúde/disponibilidade nos itens verificados!
+    const combinedScrapedRaw =
+      mode === 'daily-light'
+        ? preserveWeeklyEventsWithDailyUpdates(
+            previousCache?.events ?? [],
+            annotatedFresh,
+            now,
+          )
+        : annotatedFresh;
+
+    const finalScraped: CulturalEvent[] = combinedScrapedRaw.map((ev) => {
+      const healthPatch = healthUpdates.get(ev.id);
+      if (!healthPatch) return ev;
+      return {
+        ...ev,
+        ...healthPatch,
+      };
+    });
+
+    const enrichedRunSources = runSources.map((src) => ({
       ...src,
       addedCount: addedCountBySource.get(src.sourceId) ?? 0,
       promotedCount: promotedCountBySource.get(src.sourceId) ?? 0,
     }));
 
-    const totalChecked = enrichedSources.reduce((acc, s) => acc + (s.checkedCount ?? 0), 0);
-    const okSources = enrichedSources.filter((s) => s.status === 'ok').length;
-    const emptySources = enrichedSources.filter((s) => s.status === 'empty').length;
-    const blockedSources = enrichedSources.filter((s) => s.status === 'blocked').length;
-    const errorSources = enrichedSources.filter((s) => s.status === 'error').length;
+    const mergedSources = mergeSourcesReports(
+      previousCache?.meta.sources ?? [],
+      enrichedRunSources,
+      mode,
+    );
 
-    const issues: SyncRunIssue[] = enrichedSources
+    const totalChecked = enrichedRunSources.reduce((acc, s) => acc + (s.checkedCount ?? 0), 0);
+    const okSources = enrichedRunSources.filter((s) => s.status === 'ok').length;
+    const emptySources = enrichedRunSources.filter((s) => s.status === 'empty').length;
+    const blockedSources = enrichedRunSources.filter((s) => s.status === 'blocked').length;
+    const errorSources = enrichedRunSources.filter((s) => s.status === 'error').length;
+
+    const issues: SyncRunIssue[] = enrichedRunSources
       .filter((s) => s.status === 'blocked' || s.status === 'error')
       .map((s) => ({
         sourceId: s.sourceId,
@@ -527,46 +666,64 @@ export async function runFullSync(options?: {
     const historyEntry: SyncRunHistoryEntry = {
       runAt: nowISO,
       scheduled: Boolean(options?.scheduled),
+      mode,
       durationMs: Date.now() - runStartedAt,
-      totalSources: enrichedSources.length,
+      totalSources: enrichedRunSources.length,
       okSources,
       emptySources,
       blockedSources,
       errorSources,
       totalChecked,
-      totalScraped: annotatedScraped.length,
+      totalScraped: finalScraped.length,
       newEventsCount,
       promotedCount: promotedTitles.length,
       promotedTitles,
+      verifiedUpcomingCount,
+      flaggedEventsCount,
       issues,
     };
 
     const updatedHistory = await appendSyncHistory(historyEntry);
+    const nextDaily = getNextScheduled7amBRT(now).toISOString();
+    const nextWed = getNextWednesday7amBRT(now).toISOString();
 
     const syncMeta: SyncMetadata = {
       lastSyncAt: nowISO,
       lastScheduledSyncAt: options?.scheduled
         ? nowISO
         : (previousCache?.meta.lastScheduledSyncAt ?? null),
-      nextScheduledSyncAt: getNextScheduled7amBRT(now).toISOString(),
+      lastMode: mode,
+      lastDailyCheckAt: nowISO,
+      lastWeeklyDeepSyncAt:
+        mode === 'weekly-deep'
+          ? nowISO
+          : (previousCache?.meta.lastWeeklyDeepSyncAt ?? previousCache?.meta.lastScheduledSyncAt ?? null),
+      nextScheduledSyncAt: nextDaily,
+      nextDailyCheckAt: nextDaily,
+      nextWeeklyDeepSyncAt: nextWed,
       ...(options?.executionId
         ? { lastExecutionId: options.executionId }
         : previousCache?.meta.lastExecutionId
           ? { lastExecutionId: previousCache.meta.lastExecutionId }
           : {}),
-      totalScraped: annotatedScraped.length,
+      totalScraped: finalScraped.length,
       totalChecked,
       newEventsCount,
       promotedCount: promotedTitles.length,
       promotedTitles,
-      sources: enrichedSources,
+      verifiedUpcomingCount,
+      flaggedEventsCount,
+      sources: mergedSources,
       history: updatedHistory.slice(0, 10),
     };
 
-    await writeSyncCache({ events: annotatedScraped, meta: syncMeta });
+    await writeSyncCache({ events: finalScraped, meta: syncMeta });
 
-    const customEvents = await readCustomEvents();
-    const merged = mergeEvents(SEED_EVENTS, annotatedScraped, customEvents, now);
+    const merged = mergeEvents(SEED_EVENTS, finalScraped, customEvents, now).map((ev) => {
+      const patch = healthUpdates.get(ev.id);
+      return patch ? { ...ev, ...patch } : ev;
+    });
+
     return { events: merged, syncMeta };
   })();
 
@@ -584,19 +741,35 @@ export function isSyncStale(lastSyncAt: string | null, now: Date = new Date()): 
   return lastTs < getTodayCutoff7amBRT(now).getTime();
 }
 
+export function isWeeklyDeepSyncStale(
+  lastWeeklyDeepSyncAt: string | null | undefined,
+  now: Date = new Date(),
+): boolean {
+  if (!lastWeeklyDeepSyncAt) return true;
+  const lastTs = Date.parse(lastWeeklyDeepSyncAt);
+  if (Number.isNaN(lastTs)) return true;
+  return lastTs < getLastWednesdayCutoff7amBRT(now).getTime();
+}
+
 /**
- * Garante que a agenda esteja atualizada após o corte diário das 07:00 America/Sao_Paulo.
- * Se já passou das 07:00 BRT e ainda não houve sync hoje, dispara coleta coalescida.
+ * Garante a cadência em 2 níveis mesmo sem cron externo:
+ * - Se não houve busca aprofundada desde a última quarta-feira 07:00 BRT -> dispara `weekly-deep`.
+ * - Senão, se não houve checagem hoje desde 07:00 BRT -> dispara `daily-light`.
  */
 export async function ensureDailyFreshness(options?: {
   waitMs?: number;
 }): Promise<boolean> {
   const cache = await readSyncCache();
-  if (!isSyncStale(cache?.meta.lastSyncAt ?? null)) {
+  const weeklyRef = cache?.meta.lastWeeklyDeepSyncAt ?? cache?.meta.lastScheduledSyncAt ?? null;
+  const needWeekly = isWeeklyDeepSyncStale(weeklyRef);
+  const needDaily = isSyncStale(cache?.meta.lastDailyCheckAt ?? cache?.meta.lastSyncAt ?? null);
+
+  if (!needWeekly && !needDaily) {
     return false;
   }
 
-  const syncTask = runFullSync({ scheduled: true }).catch(() => null);
+  const mode: SyncMode = needWeekly ? 'weekly-deep' : 'daily-light';
+  const syncTask = runFullSync({ scheduled: true, mode }).catch(() => null);
   const waitMs = options?.waitMs ?? 0;
   if (waitMs > 0) {
     await Promise.race([
@@ -615,10 +788,17 @@ export async function getCatalogSnapshot(): Promise<CatalogSnapshot> {
     readSyncHistory(),
   ]);
   const scrapedEvents = cache?.events ?? [];
+  const nextDaily = getNextScheduled7amBRT(now).toISOString();
+  const nextWed = getNextWednesday7amBRT(now).toISOString();
   const syncMeta: SyncMetadata = cache?.meta
     ? {
         ...cache.meta,
-        nextScheduledSyncAt: getNextScheduled7amBRT(now).toISOString(),
+        lastDailyCheckAt: cache.meta.lastDailyCheckAt ?? cache.meta.lastSyncAt,
+        lastWeeklyDeepSyncAt:
+          cache.meta.lastWeeklyDeepSyncAt ?? cache.meta.lastScheduledSyncAt ?? null,
+        nextScheduledSyncAt: nextDaily,
+        nextDailyCheckAt: nextDaily,
+        nextWeeklyDeepSyncAt: nextWed,
         history: history.slice(0, 10),
       }
     : defaultSyncMeta(now, history.slice(0, 10));

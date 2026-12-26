@@ -1,6 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import type { CulturalEvent } from '@/types/event';
-import { isSyncStale, mergeEvents } from './events-service';
+import {
+  isSyncStale,
+  isWeeklyDeepSyncStale,
+  mergeEvents,
+  mergeSourcesReports,
+  preserveWeeklyEventsWithDailyUpdates,
+} from './events-service';
 
 const baseEvent = (overrides: Partial<CulturalEvent>): CulturalEvent => ({
   id: 'id-1',
@@ -210,5 +216,94 @@ describe('isSyncStale', () => {
     expect(isSyncStale('2026-12-25T09:30:00.000Z', now)).toBe(true); // 06:30 BRT
     expect(isSyncStale('2026-12-25T10:05:00.000Z', now)).toBe(false); // 07:05 BRT
     expect(isSyncStale(null, now)).toBe(true);
+  });
+
+  it('detects stale weekly deep sync relative to last Wednesday 07:00 BRT', () => {
+    const sat = new Date('2026-12-26T15:00:00Z');
+    expect(isWeeklyDeepSyncStale('2026-12-23T10:05:00.000Z', sat)).toBe(false); // Wed 07:05 BRT
+    expect(isWeeklyDeepSyncStale('2026-12-23T09:30:00.000Z', sat)).toBe(true); // Wed 06:30 BRT
+    expect(isWeeklyDeepSyncStale(null, sat)).toBe(true);
+  });
+});
+
+describe('2-tier daily-light cache preservation', () => {
+  it('preserves active weekly deep discovery events during daily-light updates', () => {
+    const now = new Date('2026-12-26T10:05:00Z');
+    const previousWeekly = [
+      baseEvent({
+        id: 'scraper-portal-abih-rj-104023',
+        title: 'CasaBloco 2027 no Jockey Club',
+        venueId: undefined,
+        venueName: 'Jockey Club Brasileiro',
+        neighborhood: 'Gávea',
+        startDate: '2027-01-14',
+        endDate: '2027-01-16',
+        pronac: '256201',
+        source: 'scraper',
+        discoverySource: 'ABIH-RJ',
+      }),
+      baseEvent({
+        id: 'scraper-expired',
+        title: 'Show Antigo',
+        startDate: '2026-12-10',
+        source: 'scraper',
+      }),
+    ];
+    const freshFixed = [
+      baseEvent({
+        id: 'scraper-rival-new',
+        title: 'Novo Show no Rival',
+        venueId: 'teatro-rival',
+        startDate: '2027-01-20',
+        source: 'scraper',
+      }),
+    ];
+
+    const kept = preserveWeeklyEventsWithDailyUpdates(previousWeekly, freshFixed, now);
+    expect(kept.some((e) => e.id === 'scraper-portal-abih-rj-104023')).toBe(true);
+    expect(kept.some((e) => e.id === 'scraper-rival-new')).toBe(true);
+    expect(kept.some((e) => e.id === 'scraper-expired')).toBe(false);
+  });
+
+  it('merges source reports without erasing weekly deep sources on daily-light runs', () => {
+    const prev = [
+      {
+        sourceId: 'salic-rouanet',
+        sourceName: 'Lei Rouanet',
+        brand: 'ambas' as const,
+        group: 'leis-incentivo' as const,
+        status: 'ok' as const,
+        foundCount: 5,
+        addedCount: 2,
+        durationMs: 1200,
+      },
+      {
+        sourceId: 'teatro-rival',
+        sourceName: 'Teatro Rival',
+        brand: 'petrobras' as const,
+        group: 'espacos-fixos' as const,
+        status: 'ok' as const,
+        foundCount: 10,
+        addedCount: 0,
+        durationMs: 500,
+      },
+    ];
+    const cur = [
+      {
+        sourceId: 'teatro-rival',
+        sourceName: 'Teatro Rival',
+        brand: 'petrobras' as const,
+        group: 'espacos-fixos' as const,
+        status: 'ok' as const,
+        foundCount: 22,
+        addedCount: 12,
+        durationMs: 450,
+      },
+    ];
+
+    const merged = mergeSourcesReports(prev, cur, 'daily-light');
+    expect(merged).toHaveLength(2);
+    expect(merged.find((s) => s.sourceId === 'salic-rouanet')?.foundCount).toBe(5);
+    expect(merged.find((s) => s.sourceId === 'teatro-rival')?.foundCount).toBe(22);
   });
 });

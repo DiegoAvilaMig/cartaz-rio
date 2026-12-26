@@ -1,5 +1,6 @@
-import type { CulturalEvent, SyncSourceReport } from '@/types/event';
+import type { CulturalEvent, SyncMode, SyncSourceReport } from '@/types/event';
 import { empresasOficiaisScraper } from './empresas-oficiais';
+import { verifyUpcomingEventsHealth } from './event-health-check';
 import { eventimDiscoveryScraper } from './eventim-discovery';
 import { googleNewsRjScraper } from './google-news-rj';
 import { ingressoRjScraper } from './ingresso-rj';
@@ -25,6 +26,17 @@ import type {
   SpcProjectEntry,
 } from './types';
 
+export const FIXED_VENUE_ADAPTERS: ScraperAdapter[] = [
+  teatroClaroScraper,
+  teatroRivalScraper,
+  petrobrasFuturosScraper,
+  mamRioScraper,
+  opesScraper,
+  theatroMunicipalScraper,
+  salaCeciliaScraper,
+  teatroPoeiraScraper,
+];
+
 export const SCRAPER_ADAPTERS: ScraperAdapter[] = [
   // Bilheterias
   symplaRjScraper,
@@ -40,14 +52,7 @@ export const SCRAPER_ADAPTERS: ScraperAdapter[] = [
   portaisCulturaisRjScraper,
   googleNewsRjScraper,
   // Espaços fixos
-  teatroClaroScraper,
-  teatroRivalScraper,
-  petrobrasFuturosScraper,
-  mamRioScraper,
-  opesScraper,
-  theatroMunicipalScraper,
-  salaCeciliaScraper,
-  teatroPoeiraScraper,
+  ...FIXED_VENUE_ADAPTERS,
 ];
 
 function collectResult(
@@ -80,15 +85,41 @@ function collectResult(
   return { rouanet: [], spc: [] };
 }
 
-export async function runAllScrapers(): Promise<{
+export interface RunScrapersResult {
   scrapedEvents: CulturalEvent[];
   sources: SyncSourceReport[];
-}> {
+  healthUpdates: Map<string, Partial<CulturalEvent>>;
+  verifiedUpcomingCount: number;
+  flaggedEventsCount: number;
+}
+
+export async function runScrapersByMode(
+  mode: SyncMode,
+  existingEvents: CulturalEvent[] = [],
+): Promise<RunScrapersResult> {
   const scrapedEvents: CulturalEvent[] = [];
   const sources: SyncSourceReport[] = [];
 
-  // Fase 1: consulta oficial SALIC (Lei Rouanet) + Seleção Petrobras Cultural 2026 (PDF)
-  // para construir os índices oficiais de cruzamento antes de varrer bilheterias e portais.
+  if (mode === 'daily-light') {
+    const settled = await Promise.allSettled(FIXED_VENUE_ADAPTERS.map((a) => a.run()));
+    settled.forEach((res, idx) => {
+      collectResult(FIXED_VENUE_ADAPTERS[idx], res, scrapedEvents, sources);
+    });
+
+    const healthPool = [...existingEvents, ...scrapedEvents];
+    const health = await verifyUpcomingEventsHealth(healthPool);
+    sources.push(health.report);
+
+    return {
+      scrapedEvents,
+      sources,
+      healthUpdates: health.updatesById,
+      verifiedUpcomingCount: health.verifiedCount,
+      flaggedEventsCount: health.flaggedCount,
+    };
+  }
+
+  // Modo weekly-deep: pipeline completo de descoberta nas 18 fontes em 2 fases + verificação de disponibilidade
   const phase1Adapters = [salicRouanetScraper, spcPetrobrasScraper];
   const phase1Settled = await Promise.allSettled(phase1Adapters.map((a) => a.run()));
   let rouanetIndex: RouanetProjectEntry[] = [];
@@ -100,7 +131,6 @@ export async function runAllScrapers(): Promise<{
     spcIndex = spcIndex.concat(collected.spc);
   });
 
-  // Fase 2: todas as bilheterias, leis estaduais/municipais, canais oficiais, portais RJ e espaços fixos em paralelo
   const context: ScraperContext = { rouanetIndex, spcIndex };
   const phase1Ids = new Set(phase1Adapters.map((a) => a.id));
   const phase2Adapters = SCRAPER_ADAPTERS.filter((a) => !phase1Ids.has(a.id));
@@ -110,9 +140,27 @@ export async function runAllScrapers(): Promise<{
     collectResult(phase2Adapters[idx], res, scrapedEvents, sources);
   });
 
-  // Ordena o relatório na ordem canônica dos grupos
+  const healthPool = [...existingEvents, ...scrapedEvents];
+  const health = await verifyUpcomingEventsHealth(healthPool);
+  sources.push(health.report);
+
   const orderIndex = new Map(SCRAPER_ADAPTERS.map((a, i) => [a.id, i]));
+  orderIndex.set('event-health-check', SCRAPER_ADAPTERS.length);
   sources.sort((a, b) => (orderIndex.get(a.sourceId) ?? 99) - (orderIndex.get(b.sourceId) ?? 99));
 
+  return {
+    scrapedEvents,
+    sources,
+    healthUpdates: health.updatesById,
+    verifiedUpcomingCount: health.verifiedCount,
+    flaggedEventsCount: health.flaggedCount,
+  };
+}
+
+export async function runAllScrapers(): Promise<{
+  scrapedEvents: CulturalEvent[];
+  sources: SyncSourceReport[];
+}> {
+  const { scrapedEvents, sources } = await runScrapersByMode('weekly-deep');
   return { scrapedEvents, sources };
 }

@@ -1,8 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import {
+  getLastWednesdayCutoff7amBRT,
   getNextScheduled7amBRT,
+  getNextWednesday7amBRT,
   getRioTodayISO,
   getTodayCutoff7amBRT,
+  isRioWednesday,
   parseBrazilianDateRange,
 } from './date-parser';
 
@@ -96,5 +99,25 @@ describe('America/Sao_Paulo 07:00 BRT scheduling helpers', () => {
     const now = new Date('2026-12-25T09:00:00Z'); // 06:00 BRT
     expect(getTodayCutoff7amBRT(now).toISOString()).toBe('2026-12-24T10:00:00.000Z');
     expect(getNextScheduled7amBRT(now).toISOString()).toBe('2026-12-25T10:00:00.000Z');
+  });
+
+  it('computes Wednesday weekly deep sync schedule in America/Sao_Paulo', () => {
+    // 2026-12-26 is Saturday 01:36 BRT (04:36 UTC)
+    const sat = new Date('2026-12-26T04:36:00Z');
+    expect(isRioWednesday(sat)).toBe(false);
+    expect(getNextWednesday7amBRT(sat).toISOString()).toBe('2026-12-30T10:00:00.000Z');
+    expect(getLastWednesdayCutoff7amBRT(sat).toISOString()).toBe('2026-12-23T10:00:00.000Z');
+
+    // Wednesday 2026-12-30 06:00 BRT (before 07:00)
+    const wedEarly = new Date('2026-12-30T09:00:00Z');
+    expect(isRioWednesday(wedEarly)).toBe(true);
+    expect(getNextWednesday7amBRT(wedEarly).toISOString()).toBe('2026-12-30T10:00:00.000Z');
+    expect(getLastWednesdayCutoff7amBRT(wedEarly).toISOString()).toBe('2026-12-23T10:00:00.000Z');
+
+    // Wednesday 2026-12-30 08:00 BRT (after 07:00)
+    const wedLate = new Date('2026-12-30T11:00:00Z');
+    expect(isRioWednesday(wedLate)).toBe(true);
+    expect(getNextWednesday7amBRT(wedLate).toISOString()).toBe('2027-01-06T10:00:00.000Z');
+    expect(getLastWednesdayCutoff7amBRT(wedLate).toISOString()).toBe('2026-12-30T10:00:00.000Z');
   });
 });

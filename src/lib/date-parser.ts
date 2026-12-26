@@ -147,6 +147,73 @@ export function getNextScheduled7amBRT(now: Date = new Date()): Date {
   return zonedTimeToUtc(next.getUTCFullYear(), next.getUTCMonth() + 1, next.getUTCDate(), 7, 0, 0);
 }
 
+/**
+ * Dia da semana no horário do Rio de Janeiro (0 = dom, 1 = seg, ..., 3 = quarta, ..., 6 = sáb).
+ */
+export function getRioWeekday(now: Date = new Date()): number {
+  const { year, month, day } = getRioParts(now);
+  return new Date(Date.UTC(year, month - 1, day, 12)).getUTCDay();
+}
+
+export function isRioWednesday(now: Date = new Date()): boolean {
+  return getRioWeekday(now) === 3;
+}
+
+/**
+ * Retorna a próxima quarta-feira às 07:00 America/Sao_Paulo após `now`.
+ * Se hoje for quarta antes das 07:00 BRT, retorna hoje às 07:00 BRT.
+ */
+export function getNextWednesday7amBRT(now: Date = new Date()): Date {
+  const parts = getRioParts(now);
+  const weekday = new Date(Date.UTC(parts.year, parts.month - 1, parts.day, 12)).getUTCDay();
+  let daysAhead = (3 - weekday + 7) % 7;
+
+  if (daysAhead === 0) {
+    const todayAt7 = zonedTimeToUtc(parts.year, parts.month, parts.day, 7, 0, 0);
+    if (now.getTime() < todayAt7.getTime()) {
+      return todayAt7;
+    }
+    daysAhead = 7;
+  }
+
+  const target = new Date(Date.UTC(parts.year, parts.month - 1, parts.day + daysAhead));
+  return zonedTimeToUtc(
+    target.getUTCFullYear(),
+    target.getUTCMonth() + 1,
+    target.getUTCDate(),
+    7,
+    0,
+    0,
+  );
+}
+
+/**
+ * Retorna a quarta-feira às 07:00 America/Sao_Paulo mais recente já ocorrida (<= `now`).
+ */
+export function getLastWednesdayCutoff7amBRT(now: Date = new Date()): Date {
+  const parts = getRioParts(now);
+  const weekday = new Date(Date.UTC(parts.year, parts.month - 1, parts.day, 12)).getUTCDay();
+  let daysBack = (weekday - 3 + 7) % 7;
+
+  if (daysBack === 0) {
+    const todayAt7 = zonedTimeToUtc(parts.year, parts.month, parts.day, 7, 0, 0);
+    if (now.getTime() >= todayAt7.getTime()) {
+      return todayAt7;
+    }
+    daysBack = 7;
+  }
+
+  const target = new Date(Date.UTC(parts.year, parts.month - 1, parts.day - daysBack));
+  return zonedTimeToUtc(
+    target.getUTCFullYear(),
+    target.getUTCMonth() + 1,
+    target.getUTCDate(),
+    7,
+    0,
+    0,
+  );
+}
+
 function inferYear(month: number, day: number, referenceDate: Date): number {
   const ref = getRioParts(referenceDate);
   // Se a data sem ano está mais de 3 meses no passado em relação ao mês de referência, assume próximo ano

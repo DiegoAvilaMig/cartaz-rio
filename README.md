@@ -11,10 +11,11 @@ Aplicativo web minimalista para compilar, buscar e organizar eventos culturais, 
 - **Eventos Pontuais e Anuais** (Rio Open, Claro Verão Rio, Rio2C, Web Summit Rio, Rio Gastronomia, Spanta Neném & Spantinha, Festival do Rio).
 - **Calendário mensal** com marcadores por marca.
 - **Cadastro manual rápido** para adicionar novos eventos pontuais descobertos no dia a dia.
-- **Atualização automática diária às 07:00 (horário de Brasília)** com 3 camadas:
-  1. **Railway Cron Service (`daily-sync-cron`)**: agenda `0 10 * * *` (10:00 UTC = **07:00 `America/Sao_Paulo`**) chamando `POST /api/cron/daily-sync` com `Authorization: Bearer <SYNC_CRON_SECRET>`.
-  2. **Checagem automática de frescor** em `GET /api/events`: se já passou das 07:00 BRT e ainda não houve busca hoje, dispara coleta automaticamente e adiciona os novos eventos à lista.
-  3. **CLI local** (`npm run sync`) para rodar manualmente ou agendar no seu Mac (`crontab` / `launchd`).
+- **Cadência automática em 2 níveis (horário de Brasília):**
+  1. **Checagem diária leve (07:00 BRT — quinta a terça):** `daily-sync-cron` (`0 10 * * 0,1,2,4,5,6` UTC → `POST /api/cron/daily-sync?mode=daily-light`). Atualiza os 8 espaços fixos e verifica a disponibilidade/saúde dos links dos próximos 14 dias (sinais de cancelamento, adiamento ou esgotamento), **preservando intactos os eventos da busca semanal**.
+  2. **Busca aprofundada semanal (toda quarta-feira às 07:00 BRT):** `weekly-deep-sync-cron` (`0 10 * * 3` UTC → `POST /api/cron/weekly-deep-sync`). Executa o pipeline completo nas **18 fontes** (SALIC/Lei Rouanet, Seleção Petrobras Cultural PDF, ICMS-RJ/ISS, bilheterias, canais das empresas, portais cariocas e espaços fixos) + checagem de saúde dos eventos.
+  3. **Checagem automática de frescor** em `GET /api/events` (dispara `weekly-deep` se não houve busca profunda desde a última quarta 07:00 BRT, ou `daily-light` se não houve checagem hoje às 07:00 BRT).
+  4. **CLI local:** `npm run sync:daily` ou `npm run sync:weekly`.
 
 ## Rodando localmente
 

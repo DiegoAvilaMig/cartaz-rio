@@ -30,6 +30,10 @@ export type SyncSourceGroup =
 
 export type SyncSourceStatus = 'ok' | 'empty' | 'blocked' | 'error';
 
+export type SyncMode = 'daily-light' | 'weekly-deep';
+
+export type EventAvailabilityStatus = 'ativo' | 'esgotado' | 'cancelado' | 'adiado';
+
 export interface Venue {
   id: string;
   name: string;
@@ -77,6 +81,8 @@ export interface CulturalEvent {
   sponsorshipEvidence?: string;
   pronac?: string;
   confidence?: 'alta' | 'media';
+  availabilityStatus?: EventAvailabilityStatus;
+  availabilityNote?: string;
 }
 
 export interface SyncSourceReport {
@@ -107,6 +113,7 @@ export interface SyncRunIssue {
 export interface SyncRunHistoryEntry {
   runAt: string;
   scheduled: boolean;
+  mode?: SyncMode;
   durationMs: number;
   totalSources: number;
   okSources: number;
@@ -118,19 +125,28 @@ export interface SyncRunHistoryEntry {
   newEventsCount: number;
   promotedCount: number;
   promotedTitles: string[];
+  verifiedUpcomingCount?: number;
+  flaggedEventsCount?: number;
   issues: SyncRunIssue[];
 }
 
 export interface SyncMetadata {
   lastSyncAt: string | null;
   lastScheduledSyncAt: string | null;
+  lastMode?: SyncMode;
+  lastDailyCheckAt?: string | null;
+  lastWeeklyDeepSyncAt?: string | null;
   nextScheduledSyncAt: string;
+  nextDailyCheckAt?: string;
+  nextWeeklyDeepSyncAt?: string;
   lastExecutionId?: string;
   totalScraped: number;
   totalChecked?: number;
   newEventsCount: number;
   promotedCount?: number;
   promotedTitles?: string[];
+  verifiedUpcomingCount?: number;
+  flaggedEventsCount?: number;
   sources: SyncSourceReport[];
   history?: SyncRunHistoryEntry[];
 }
